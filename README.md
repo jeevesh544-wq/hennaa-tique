@@ -48,3 +48,4 @@ npm run dev                   # http://localhost:3000  ·  admin at /admin
 ## Product images
 
 The seed uses illustrated SVG product images in `public/products/`. Replace them with real photographs from **Admin → Products → Edit → Images** (uploads go to Cloudinary when configured).
+jeevesh has reded this projet
