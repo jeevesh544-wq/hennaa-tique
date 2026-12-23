@@ -1,10 +1,11 @@
 import nodemailer from "nodemailer";
+import type { Transporter } from "nodemailer";
 import type { Order, OrderItem } from "@prisma/client";
 import { formatMoney, ORDER_STATUS_LABEL } from "./format";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
-let transporter: nodemailer.Transporter | null = null;
+let transporter: Transporter | null = null;
 function getTransport() {
   if (!process.env.SMTP_HOST) return null;
   transporter ??= nodemailer.createTransport({
