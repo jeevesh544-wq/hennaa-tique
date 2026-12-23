@@ -54,10 +54,10 @@ export default async function SettingsPage() {
             <div><label className="label">Domestic delivery fee ₹</label><input name="domesticShippingFee" type="number" step="0.01" min="0" defaultValue={rupees(checkout.domesticShippingFee)} className="input py-2" /></div>
             <div><label className="label">Free delivery above ₹</label><input name="freeShippingThreshold" type="number" step="0.01" min="0" defaultValue={rupees(checkout.freeShippingThreshold)} className="input py-2" /></div>
             <div><label className="label">International delivery fee ₹</label><input name="internationalShippingFee" type="number" step="0.01" min="0" defaultValue={rupees(checkout.internationalShippingFee)} className="input py-2" /></div>
-            <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="codEnabled" defaultChecked={checkout.codEnabled} className="accent-brown" /> Enable Cash on Delivery (India only)</label>
+            <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="codEnabled" defaultChecked={checkout.codEnabled} className="accent-plum" /> Enable Cash on Delivery (India only)</label>
             <div><label className="label">COD handling fee ₹</label><input name="codFee" type="number" step="0.01" min="0" defaultValue={rupees(checkout.codFee)} className="input py-2" /></div>
             <div><label className="label">COD max order value ₹</label><input name="codMaxOrder" type="number" step="0.01" min="0" defaultValue={rupees(checkout.codMaxOrder)} className="input py-2" /></div>
-            <label className="flex items-center gap-2 text-sm sm:col-span-3"><input type="checkbox" name="reviewsAutoApprove" defaultChecked={checkout.reviewsAutoApprove} className="accent-brown" /> Publish customer reviews immediately (otherwise they wait for approval)</label>
+            <label className="flex items-center gap-2 text-sm sm:col-span-3"><input type="checkbox" name="reviewsAutoApprove" defaultChecked={checkout.reviewsAutoApprove} className="accent-plum" /> Publish customer reviews immediately (otherwise they wait for approval)</label>
           </div>
         </Panel>
         <Submit>Save settings</Submit>
@@ -66,9 +66,9 @@ export default async function SettingsPage() {
       <Panel title="Integrations">
         <ul className="grid gap-2 text-sm sm:grid-cols-2">
           {integrations.map(([k, v]) => (
-            <li key={k} className="flex items-center justify-between rounded-lg bg-cream/50 px-3 py-2">
+            <li key={k} className="flex items-center justify-between rounded-lg bg-blush/50 px-3 py-2">
               <span>{k}</span>
-              <Badge tone={v.startsWith("Not") || v.startsWith("Local") || v.startsWith("Showing") ? "gold" : "green"}>{v}</Badge>
+              <Badge tone={v.startsWith("Not") || v.startsWith("Local") || v.startsWith("Showing") ? "rose" : "green"}>{v}</Badge>
             </li>
           ))}
         </ul>
@@ -76,12 +76,12 @@ export default async function SettingsPage() {
       </Panel>
 
       <Panel title="Admin accounts">
-        <ul className="divide-y divide-brown/10 text-sm">
+        <ul className="divide-y divide-plum/10 text-sm">
           {admins.map((a) => (
             <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
               <span>{a.name} · {a.email} <span className="text-charcoal-400">(@{a.username})</span></span>
               <span className="flex items-center gap-2">
-                <Badge tone="brown">{a.role}</Badge>
+                <Badge tone="plum">{a.role}</Badge>
                 {!a.isActive && <Badge tone="red">Disabled</Badge>}
                 <span className="text-xs text-charcoal-400">{a.lastLoginAt ? `Last login ${formatDate(a.lastLoginAt, true)}` : "Never logged in"}</span>
               </span>
@@ -89,7 +89,7 @@ export default async function SettingsPage() {
           ))}
         </ul>
         <p className="mt-3 text-xs text-charcoal-400">
-          For security, admin accounts are created only from the server: <code className="rounded bg-cream px-1">npm run admin:create -- --email staff@hennaatique.com --role STAFF</code>
+          For security, admin accounts are created only from the server: <code className="rounded bg-blush px-1">npm run admin:create -- --email staff@hennaatique.com --role STAFF</code>
         </p>
       </Panel>
 

@@ -33,14 +33,14 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
       </form>
       <Table head={["Customer", "Phone", "Joined", "Orders", "Total spent", "Status", ""]}>
         {users.map((u) => (
-          <tr key={u.id} className="hover:bg-cream/40">
+          <tr key={u.id} className="hover:bg-blush/40">
             <td className="px-4 py-3">
-              <p className="font-medium text-brown">{u.name}</p>
+              <p className="font-medium text-plum">{u.name}</p>
               <p className="text-xs text-charcoal-400">{u.email}</p>
             </td>
             <td className="px-4 py-3 text-charcoal-400">{u.phone ?? "—"}</td>
             <td className="px-4 py-3 text-charcoal-400">{formatDate(u.createdAt)}</td>
-            <td className="px-4 py-3"><Link href={`/admin/orders?q=${encodeURIComponent(u.email)}`} className="text-brown hover:underline">{u._count.orders}</Link></td>
+            <td className="px-4 py-3"><Link href={`/admin/orders?q=${encodeURIComponent(u.email)}`} className="text-plum hover:underline">{u._count.orders}</Link></td>
             <td className="px-4 py-3 font-medium">{formatMoney(spentBy.get(u.id) ?? 0)}</td>
             <td className="px-4 py-3"><Badge tone={u.isBlocked ? "red" : "green"}>{u.isBlocked ? "Blocked" : "Active"}</Badge></td>
             <td className="px-4 py-3">

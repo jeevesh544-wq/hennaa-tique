@@ -38,8 +38,8 @@ export default async function OrderAdmin({ params }: { params: Promise<{ id: str
         subtitle={`Placed ${formatDate(order.createdAt, true)}`}
         action={
           <div className="flex flex-wrap gap-2">
-            <Badge tone="brown">{ORDER_STATUS_LABEL[order.status]}</Badge>
-            <Badge tone={order.paymentStatus === "PAID" ? "green" : order.paymentStatus === "FAILED" ? "red" : "gold"}>{PAYMENT_STATUS_LABEL[order.paymentStatus]}</Badge>
+            <Badge tone="plum">{ORDER_STATUS_LABEL[order.status]}</Badge>
+            <Badge tone={order.paymentStatus === "PAID" ? "green" : order.paymentStatus === "FAILED" ? "red" : "rose"}>{PAYMENT_STATUS_LABEL[order.paymentStatus]}</Badge>
             <Link href="/admin/orders" className="btn-ghost py-1">← Orders</Link>
           </div>
         }
@@ -48,12 +48,12 @@ export default async function OrderAdmin({ params }: { params: Promise<{ id: str
       <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
         <div className="space-y-6">
           <Panel title="Items">
-            <div className="divide-y divide-brown/10">
+            <div className="divide-y divide-plum/10">
               {order.items.map((i) => (
                 <div key={i.id} className="flex items-center gap-4 py-3 text-sm">
-                  <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-cream">{i.image && <Image src={i.image} alt="" fill sizes="56px" className="object-cover" />}</span>
+                  <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-blush">{i.image && <Image src={i.image} alt="" fill sizes="56px" className="object-cover" />}</span>
                   <span className="flex-1">
-                    {i.productId ? <Link href={`/admin/products/${i.productId}`} className="font-medium text-brown hover:underline">{i.name}</Link> : <span className="font-medium">{i.name}</span>}
+                    {i.productId ? <Link href={`/admin/products/${i.productId}`} className="font-medium text-plum hover:underline">{i.name}</Link> : <span className="font-medium">{i.name}</span>}
                     {i.variantName && <span className="block text-xs text-charcoal-400">{i.variantName}</span>}
                   </span>
                   <span className="text-charcoal-400">{formatMoney(i.unitPrice)} × {i.quantity}</span>
@@ -66,7 +66,7 @@ export default async function OrderAdmin({ params }: { params: Promise<{ id: str
               {order.discount > 0 && <div className="flex justify-between"><dt className="text-charcoal-400">Coupon {order.couponCode}</dt><dd>− {formatMoney(order.discount)}</dd></div>}
               <div className="flex justify-between"><dt className="text-charcoal-400">Shipping</dt><dd>{formatMoney(order.shippingFee)}</dd></div>
               {order.codFee > 0 && <div className="flex justify-between"><dt className="text-charcoal-400">COD fee</dt><dd>{formatMoney(order.codFee)}</dd></div>}
-              <div className="flex justify-between border-t border-brown/10 pt-1 font-display text-lg text-brown"><dt>Total</dt><dd>{formatMoney(order.total)}</dd></div>
+              <div className="flex justify-between border-t border-plum/10 pt-1 font-display text-lg text-plum"><dt>Total</dt><dd>{formatMoney(order.total)}</dd></div>
               {refunded > 0 && <div className="flex justify-between text-red-600"><dt>Refunded</dt><dd>− {formatMoney(refunded)}</dd></div>}
             </dl>
           </Panel>
@@ -111,11 +111,11 @@ export default async function OrderAdmin({ params }: { params: Promise<{ id: str
           </Panel>
 
           <Panel title="Timeline">
-            <ol className="space-y-3 border-l-2 border-gold/40 pl-5 text-sm">
+            <ol className="space-y-3 border-l-2 border-rose/40 pl-5 text-sm">
               {order.events.map((e) => (
                 <li key={e.id} className="relative">
-                  <span className="absolute -left-[27px] top-1 h-3 w-3 rounded-full bg-gold" />
-                  <span className="font-medium text-brown">{ORDER_STATUS_LABEL[e.status]}</span> <span className="text-charcoal-400">· {formatDate(e.createdAt, true)}</span>
+                  <span className="absolute -left-[27px] top-1 h-3 w-3 rounded-full bg-rose" />
+                  <span className="font-medium text-plum">{ORDER_STATUS_LABEL[e.status]}</span> <span className="text-charcoal-400">· {formatDate(e.createdAt, true)}</span>
                   {e.note && <p className="text-charcoal-400">{e.note}</p>}
                 </li>
               ))}
@@ -126,7 +126,7 @@ export default async function OrderAdmin({ params }: { params: Promise<{ id: str
 
         <div className="space-y-6">
           <Panel title="Customer">
-            <p className="font-medium text-brown">{order.customerName}</p>
+            <p className="font-medium text-plum">{order.customerName}</p>
             <p className="text-sm"><a href={`mailto:${order.email}`} className="hover:underline">{order.email}</a></p>
             <p className="text-sm"><a href={`tel:${order.phone}`} className="hover:underline">{order.phone}</a></p>
             {order.user && <p className="mt-2 text-xs text-charcoal-400">Customer since {formatDate(order.user.createdAt)} · {order.user._count.orders} orders</p>}
@@ -136,13 +136,13 @@ export default async function OrderAdmin({ params }: { params: Promise<{ id: str
               {order.shipCity}, {order.shipState} {order.shipPostalCode}<br />
               {order.shipCountry}
             </p>
-            {order.notes && <p className="mt-3 rounded-lg bg-cream px-3 py-2 text-sm"><b>Customer note:</b> {order.notes}</p>}
+            {order.notes && <p className="mt-3 rounded-lg bg-blush px-3 py-2 text-sm"><b>Customer note:</b> {order.notes}</p>}
           </Panel>
 
           <Panel title="Payment">
             <p className="text-sm">Method: <b>{order.paymentMethod === "COD" ? "Cash on Delivery" : `Razorpay (${order.preferredMethod?.replace("_", " ") ?? "online"})`}</b></p>
             {order.payments.map((p) => (
-              <div key={p.id} className="mt-3 rounded-lg bg-cream/60 p-3 text-xs">
+              <div key={p.id} className="mt-3 rounded-lg bg-blush/60 p-3 text-xs">
                 <p>Status: <b>{PAYMENT_STATUS_LABEL[p.status]}</b> · {formatMoney(p.amount)}</p>
                 {p.method && <p>Paid via: {p.method.toUpperCase()}</p>}
                 <p className="break-all text-charcoal-400">Razorpay order: {p.razorpayOrderId}</p>
@@ -166,7 +166,7 @@ export default async function OrderAdmin({ params }: { params: Promise<{ id: str
                 <input type="hidden" name="id" value={order.id} />
                 <input name="reason" className="input py-2" placeholder="Reason (shown to customer)" />
                 {order.paymentStatus === "PAID" && (
-                  <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="refund" defaultChecked className="accent-brown" /> Refund full amount via Razorpay</label>
+                  <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="refund" defaultChecked className="accent-plum" /> Refund full amount via Razorpay</label>
                 )}
                 <Submit variant="danger">Cancel order</Submit>
               </ActionForm>

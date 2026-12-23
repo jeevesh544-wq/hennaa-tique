@@ -15,24 +15,24 @@ function PinterestIcon({ size = 18 }: { size?: number }) {
 export function Footer({ store }: { store: StoreSettings }) {
   const year = new Date().getFullYear();
   return (
-    <footer className="relative mt-24 overflow-hidden bg-forest text-cream">
+    <footer className="relative mt-24 overflow-hidden bg-wine text-blush">
       <div className="pointer-events-none absolute inset-0 bg-mehndi opacity-40" />
       <div className="container-lux relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <div className="inline-block rounded-full bg-ivory p-2 shadow-luxe">
             <Logo size={110} />
           </div>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-cream/80">
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-blush/80">
             Hennaa Tique crafts organic henna and hand-finished press-on nails for brides, artists and everyday elegance — made fresh in small batches and delivered worldwide.
           </p>
           <div className="mt-6 flex gap-3">
-            <a href={store.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-gold/40 text-gold transition hover:bg-gold hover:text-forest">
+            <a href={store.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-rose/40 text-rose transition hover:bg-rose hover:text-wine">
               <Instagram size={18} />
             </a>
-            <a href={store.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="grid h-10 w-10 place-items-center rounded-full border border-gold/40 text-gold transition hover:bg-gold hover:text-forest">
+            <a href={store.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="grid h-10 w-10 place-items-center rounded-full border border-rose/40 text-rose transition hover:bg-rose hover:text-wine">
               <Facebook size={18} />
             </a>
-            <a href={store.pinterest} target="_blank" rel="noopener noreferrer" aria-label="Pinterest" className="grid h-10 w-10 place-items-center rounded-full border border-gold/40 text-gold transition hover:bg-gold hover:text-forest">
+            <a href={store.pinterest} target="_blank" rel="noopener noreferrer" aria-label="Pinterest" className="grid h-10 w-10 place-items-center rounded-full border border-rose/40 text-rose transition hover:bg-rose hover:text-wine">
               <PinterestIcon />
             </a>
           </div>
@@ -56,24 +56,24 @@ export function Footer({ store }: { store: StoreSettings }) {
         </FooterCol>
 
         <FooterCol title="Contact">
-          <p className="flex items-start gap-2 text-sm text-cream/80"><Mail size={16} className="mt-0.5 shrink-0 text-gold" /> <a href={`mailto:${store.email}`} className="hover:text-gold">{store.email}</a></p>
-          <p className="flex items-start gap-2 text-sm text-cream/80"><Phone size={16} className="mt-0.5 shrink-0 text-gold" /> <a href={`tel:${store.phone.replace(/\s/g, "")}`} className="hover:text-gold">{store.phone}</a></p>
-          <p className="flex items-start gap-2 text-sm text-cream/80"><MapPin size={16} className="mt-0.5 shrink-0 text-gold" /> {store.address}</p>
+          <p className="flex items-start gap-2 text-sm text-blush/80"><Mail size={16} className="mt-0.5 shrink-0 text-rose" /> <a href={`mailto:${store.email}`} className="hover:text-rose">{store.email}</a></p>
+          <p className="flex items-start gap-2 text-sm text-blush/80"><Phone size={16} className="mt-0.5 shrink-0 text-rose" /> <a href={`tel:${store.phone.replace(/\s/g, "")}`} className="hover:text-rose">{store.phone}</a></p>
+          <p className="flex items-start gap-2 text-sm text-blush/80"><MapPin size={16} className="mt-0.5 shrink-0 text-rose" /> {store.address}</p>
           <FooterLink href="/contact">Contact form →</FooterLink>
         </FooterCol>
       </div>
 
-      <div className="relative border-y border-gold/20 bg-forest-700/60">
+      <div className="relative border-y border-rose/20 bg-wine-700/60">
         <div className="container-lux flex flex-col items-center justify-between gap-4 py-8 md:flex-row">
           <div>
-            <p className="font-display text-xl text-gold">Join the Hennaa Tique circle</p>
-            <p className="text-sm text-cream/70">New collections, bridal guides and members-only offers.</p>
+            <p className="font-display text-xl text-rose">Join the Hennaa Tique circle</p>
+            <p className="text-sm text-blush/70">New collections, bridal guides and members-only offers.</p>
           </div>
           <NewsletterForm dark />
         </div>
       </div>
 
-      <div className="container-lux relative flex flex-col items-center justify-between gap-2 py-6 text-xs text-cream/60 sm:flex-row">
+      <div className="container-lux relative flex flex-col items-center justify-between gap-2 py-6 text-xs text-blush/60 sm:flex-row">
         <p>© {year} Hennaa Tique · HennaaTique.com · All rights reserved.</p>
         <p>Secure payments by Razorpay · UPI · Cards · Net Banking</p>
       </div>
@@ -84,7 +84,7 @@ export function Footer({ store }: { store: StoreSettings }) {
 function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h3 className="mb-4 font-display text-lg text-gold">{title}</h3>
+      <h3 className="mb-4 font-display text-lg text-rose">{title}</h3>
       <div className="flex flex-col gap-2.5">{children}</div>
     </div>
   );
@@ -92,7 +92,7 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
 
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="text-sm text-cream/80 transition hover:translate-x-1 hover:text-gold">
+    <Link href={href} className="text-sm text-blush/80 transition hover:translate-x-1 hover:text-rose">
       {children}
     </Link>
   );

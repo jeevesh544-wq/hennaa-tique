@@ -39,7 +39,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
         <Stat label="Revenue" value={formatMoney(r.revenue)} tone="green" />
         <Stat label="Orders" value={r.count} />
         <Stat label="Average order" value={formatMoney(r.aov)} />
-        <Stat label="Coupon discounts" value={formatMoney(r.discounts)} tone="gold" />
+        <Stat label="Coupon discounts" value={formatMoney(r.discounts)} tone="rose" />
       </div>
       <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
         <Panel title="Daily sales"><DailyChart data={r.daily} /></Panel>

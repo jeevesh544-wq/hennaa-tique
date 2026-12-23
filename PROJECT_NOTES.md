@@ -12,7 +12,7 @@ Everything about how this website was built, tested and what to do next. Keep th
 
 A premium e-commerce website for Hennaa Tique, which sells organic henna and press-on nails to customers worldwide. It has a luxury, feminine design and a 3D homepage.
 
-- **Brand colours:** Brown `#5C3A21`, Gold `#D4AF37`, Cream `#F5E9DA`, Dark Green `#2E4A3D`, Charcoal `#2C2C2C`, White `#FFFDF9`
+- **Brand colours (from the logo):** Plum `#7A1452`, Rose `#E26C9C`, Blush `#F9E9F0`, Wine `#4A1236`, Charcoal `#2C2C2C`, White `#FFFCFD`. Green `#2E6B4F` is used only for success messages. Tailwind names: `plum`, `rose`, `blush`, `wine`, `forest`.
 - **Fonts:** Playfair Display for headings, Poppins for body text
 - **Logo:** `public/brand/logo.png` is the original company logo, used unchanged throughout
 

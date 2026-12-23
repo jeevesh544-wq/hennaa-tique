@@ -16,7 +16,7 @@ export function PasswordInput({ id, value, onChange, autoComplete, placeholder }
   return (
     <div className="relative">
       <input id={id} type={show ? "text" : "password"} className="input pr-11" value={value} onChange={(e) => onChange(e.target.value)} autoComplete={autoComplete} placeholder={placeholder} required />
-      <button type="button" onClick={() => setShow(!show)} className="absolute right-3 top-1/2 -translate-y-1/2 text-charcoal-300 hover:text-brown" aria-label={show ? "Hide password" : "Show password"}>
+      <button type="button" onClick={() => setShow(!show)} className="absolute right-3 top-1/2 -translate-y-1/2 text-charcoal-300 hover:text-plum" aria-label={show ? "Hide password" : "Show password"}>
         {show ? <EyeOff size={18} /> : <Eye size={18} />}
       </button>
     </div>
@@ -58,7 +58,7 @@ export function LoginForm() {
       <div>
         <div className="flex items-center justify-between">
           <label className="label" htmlFor="password">Password</label>
-          <Link href="/forgot-password" className="mb-1.5 text-xs text-brown underline decoration-gold underline-offset-4">
+          <Link href="/forgot-password" className="mb-1.5 text-xs text-plum underline decoration-rose underline-offset-4">
             Forgot password?
           </Link>
         </div>
@@ -70,7 +70,7 @@ export function LoginForm() {
       </button>
       <p className="text-center text-sm text-charcoal-400">
         New to Hennaa Tique?{" "}
-        <Link href={`/register${params.get("next") ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-medium text-brown underline decoration-gold underline-offset-4">
+        <Link href={`/register${params.get("next") ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-medium text-plum underline decoration-rose underline-offset-4">
           Create an account
         </Link>
       </p>
@@ -126,7 +126,7 @@ export function RegisterForm() {
       </button>
       <p className="text-center text-sm text-charcoal-400">
         Already have an account?{" "}
-        <Link href="/login" className="font-medium text-brown underline decoration-gold underline-offset-4">
+        <Link href="/login" className="font-medium text-plum underline decoration-rose underline-offset-4">
           Sign in
         </Link>
       </p>
@@ -163,7 +163,7 @@ export function ForgotForm({ endpoint, backHref }: { endpoint: string; backHref:
         {busy ? "Sending…" : "Send reset link"}
       </button>
       <p className="text-center text-sm">
-        <Link href={backHref} className="text-brown underline decoration-gold underline-offset-4">
+        <Link href={backHref} className="text-plum underline decoration-rose underline-offset-4">
           Back to sign in
         </Link>
       </p>

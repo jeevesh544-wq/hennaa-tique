@@ -42,7 +42,7 @@ export function AdminLoginForm() {
         <ShieldCheck size={16} /> {busy ? "Verifying…" : "Sign in securely"}
       </button>
       <p className="text-center text-sm">
-        <Link href="/admin/forgot-password" className="text-brown underline decoration-gold underline-offset-4">Forgot password?</Link>
+        <Link href="/admin/forgot-password" className="text-plum underline decoration-rose underline-offset-4">Forgot password?</Link>
       </p>
     </form>
   );

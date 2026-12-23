@@ -61,7 +61,7 @@ export function ProfileForm({ initial }: { initial: { name: string; phone: strin
         </div>
         <div className="sm:col-span-2">
           <label className="label">Email</label>
-          <input className="input bg-cream/50" value={initial.email} disabled />
+          <input className="input bg-blush/50" value={initial.email} disabled />
         </div>
       </div>
       <Msg m={m} />
@@ -128,11 +128,11 @@ export function AddressManager({ initial }: { initial: Address[] }) {
         {list.map((a) => (
           <div key={a.id} className="card p-5 text-sm">
             <div className="mb-2 flex items-center justify-between">
-              <span className="flex items-center gap-2 font-medium text-brown">
-                <MapPin size={14} /> {a.label} {a.isDefault && <span className="text-[10px] uppercase tracking-wider text-gold-700">Default</span>}
+              <span className="flex items-center gap-2 font-medium text-plum">
+                <MapPin size={14} /> {a.label} {a.isDefault && <span className="text-[10px] uppercase tracking-wider text-rose-700">Default</span>}
               </span>
               <span className="flex gap-1">
-                <button className="p-1.5 text-charcoal-400 hover:text-brown" onClick={() => start(a)} aria-label="Edit address">
+                <button className="p-1.5 text-charcoal-400 hover:text-plum" onClick={() => start(a)} aria-label="Edit address">
                   <Pencil size={15} />
                 </button>
                 <button
@@ -153,7 +153,7 @@ export function AddressManager({ initial }: { initial: Address[] }) {
           </div>
         ))}
         {editing === null && list.length < 10 && (
-          <button onClick={() => start()} className="flex min-h-32 items-center justify-center gap-2 rounded-3xl border border-dashed border-brown/25 text-sm text-charcoal-400 transition hover:border-gold hover:text-brown">
+          <button onClick={() => start()} className="flex min-h-32 items-center justify-center gap-2 rounded-3xl border border-dashed border-plum/25 text-sm text-charcoal-400 transition hover:border-rose hover:text-plum">
             <Plus size={16} /> Add a new address
           </button>
         )}
@@ -195,7 +195,7 @@ export function AddressManager({ initial }: { initial: Address[] }) {
             </div>
           ))}
           <label className="flex items-center gap-2 text-sm sm:col-span-2">
-            <input type="checkbox" className="accent-brown" checked={form.isDefault} onChange={(e) => setForm({ ...form, isDefault: e.target.checked })} /> Make this my default address
+            <input type="checkbox" className="accent-plum" checked={form.isDefault} onChange={(e) => setForm({ ...form, isDefault: e.target.checked })} /> Make this my default address
           </label>
           <div className="flex gap-3 sm:col-span-2">
             <button className="btn-primary">Save address</button>

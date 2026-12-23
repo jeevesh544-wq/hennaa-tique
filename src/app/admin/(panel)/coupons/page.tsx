@@ -33,8 +33,8 @@ function CouponFields({ c }: { c?: Coupon }) {
       <div><label className="label">Starts</label><input name="startsAt" type="datetime-local" defaultValue={d(c?.startsAt ?? null)} className="input py-2" /></div>
       <div><label className="label">Expires</label><input name="expiresAt" type="datetime-local" defaultValue={d(c?.expiresAt ?? null)} className="input py-2" /></div>
       <div className="flex flex-col justify-end gap-1 text-sm">
-        <label className="flex items-center gap-2"><input type="checkbox" name="isActive" defaultChecked={c?.isActive ?? true} className="accent-brown" /> Active</label>
-        <label className="flex items-center gap-2"><input type="checkbox" name="showOnHomepage" defaultChecked={c?.showOnHomepage ?? false} className="accent-brown" /> Show on homepage</label>
+        <label className="flex items-center gap-2"><input type="checkbox" name="isActive" defaultChecked={c?.isActive ?? true} className="accent-plum" /> Active</label>
+        <label className="flex items-center gap-2"><input type="checkbox" name="showOnHomepage" defaultChecked={c?.showOnHomepage ?? false} className="accent-plum" /> Show on homepage</label>
       </div>
     </div>
   );

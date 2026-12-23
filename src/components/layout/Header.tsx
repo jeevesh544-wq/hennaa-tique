@@ -43,7 +43,7 @@ export function Header({ categories }: { categories: NavCategory[] }) {
   const collectionHref = (slug: string) => (slug === "henna" ? "/collections/henna" : slug === "press-on-nails" ? "/collections/press-on-nails" : `/shop?category=${slug}`);
 
   return (
-    <header className={clsx("sticky top-0 z-40 transition-all duration-500", scrolled ? "bg-ivory/85 shadow-[0_8px_30px_-20px_rgba(92,58,33,.5)] backdrop-blur-xl" : "bg-ivory/60 backdrop-blur")}>
+    <header className={clsx("sticky top-0 z-40 transition-all duration-500", scrolled ? "bg-ivory/85 shadow-[0_8px_30px_-20px_rgba(122,20,82,.45)] backdrop-blur-xl" : "bg-ivory/60 backdrop-blur")}>
       <div className="container-lux flex h-20 items-center justify-between gap-4">
         <button className="btn-ghost lg:hidden" aria-label="Open menu" onClick={() => setMobile(true)}>
           <Menu size={22} />
@@ -51,7 +51,7 @@ export function Header({ categories }: { categories: NavCategory[] }) {
 
         <Link href="/" className="flex items-center gap-2" aria-label="Hennaa Tique home">
           <Logo size={scrolled ? 56 : 68} className="transition-all duration-500" />
-          <span className="hidden font-display text-xl tracking-wide text-brown sm:block">Hennaa Tique</span>
+          <span className="hidden font-display text-xl tracking-wide text-plum sm:block">Hennaa Tique</span>
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" onMouseLeave={() => setMenu(null)}>
@@ -59,7 +59,7 @@ export function Header({ categories }: { categories: NavCategory[] }) {
           <NavLink href="/shop" active={pathname === "/shop"}>Shop All</NavLink>
           {categories.map((c) => (
             <div key={c.slug} className="relative" onMouseEnter={() => setMenu(c.slug)}>
-              <Link href={collectionHref(c.slug)} className={clsx("flex items-center gap-1 rounded-full px-4 py-2 text-sm transition hover:text-gold-700", pathname.includes(c.slug) ? "text-gold-700" : "text-brown")}>
+              <Link href={collectionHref(c.slug)} className={clsx("flex items-center gap-1 rounded-full px-4 py-2 text-sm transition hover:text-rose-700", pathname.includes(c.slug) ? "text-rose-700" : "text-plum")}>
                 {c.name} <ChevronDown size={14} />
               </Link>
               <AnimatePresence>
@@ -74,11 +74,11 @@ export function Header({ categories }: { categories: NavCategory[] }) {
                   >
                     <div className="card overflow-hidden p-2">
                       {c.children.map((ch) => (
-                        <Link key={ch.slug} href={`/shop?category=${ch.slug}`} className="block rounded-xl px-4 py-2.5 text-sm text-charcoal transition hover:bg-cream hover:text-brown">
+                        <Link key={ch.slug} href={`/shop?category=${ch.slug}`} className="block rounded-xl px-4 py-2.5 text-sm text-charcoal transition hover:bg-blush hover:text-plum">
                           {ch.name}
                         </Link>
                       ))}
-                      <Link href={collectionHref(c.slug)} className="mt-1 block rounded-xl bg-cream/60 px-4 py-2.5 text-sm font-medium text-brown">
+                      <Link href={collectionHref(c.slug)} className="mt-1 block rounded-xl bg-blush/60 px-4 py-2.5 text-sm font-medium text-plum">
                         View all {c.name} →
                       </Link>
                     </div>
@@ -105,7 +105,7 @@ export function Header({ categories }: { categories: NavCategory[] }) {
           <button className="btn-ghost relative" aria-label={`Cart, ${count} items`} onClick={() => openDrawer(true)}>
             <ShoppingBag size={20} />
             {count > 0 && (
-              <motion.span key={count} initial={{ scale: 0.4 }} animate={{ scale: 1 }} className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[10px] font-semibold text-brown-900">
+              <motion.span key={count} initial={{ scale: 0.4 }} animate={{ scale: 1 }} className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-rose px-1 text-[10px] font-semibold text-plum-900">
                 {count}
               </motion.span>
             )}
@@ -134,12 +134,12 @@ export function Header({ categories }: { categories: NavCategory[] }) {
               <MobileLink href="/">Home</MobileLink>
               <MobileLink href="/shop">Shop All</MobileLink>
               {categories.map((c) => (
-                <details key={c.slug} className="border-b border-brown/10 py-1">
-                  <summary className="flex cursor-pointer list-none items-center justify-between py-3 font-display text-lg text-brown">
+                <details key={c.slug} className="border-b border-plum/10 py-1">
+                  <summary className="flex cursor-pointer list-none items-center justify-between py-3 font-display text-lg text-plum">
                     {c.name} <ChevronDown size={16} />
                   </summary>
                   <div className="pb-3 pl-3">
-                    <Link className="block py-2 text-sm font-medium text-brown" href={collectionHref(c.slug)}>All {c.name}</Link>
+                    <Link className="block py-2 text-sm font-medium text-plum" href={collectionHref(c.slug)}>All {c.name}</Link>
                     {c.children.map((ch) => (
                       <Link key={ch.slug} className="block py-2 text-sm text-charcoal-400" href={`/shop?category=${ch.slug}`}>
                         {ch.name}
@@ -170,16 +170,16 @@ export function Header({ categories }: { categories: NavCategory[] }) {
 
 function NavLink({ href, active, children }: { href: string; active?: boolean; children: React.ReactNode }) {
   return (
-    <Link href={href} className={clsx("relative rounded-full px-4 py-2 text-sm transition hover:text-gold-700", active ? "text-gold-700" : "text-brown")}>
+    <Link href={href} className={clsx("relative rounded-full px-4 py-2 text-sm transition hover:text-rose-700", active ? "text-rose-700" : "text-plum")}>
       {children}
-      {active && <motion.span layoutId="nav-underline" className="absolute inset-x-4 -bottom-0.5 h-px bg-gold" />}
+      {active && <motion.span layoutId="nav-underline" className="absolute inset-x-4 -bottom-0.5 h-px bg-rose" />}
     </Link>
   );
 }
 
 function MobileLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="border-b border-brown/10 py-3 font-display text-lg text-brown">
+    <Link href={href} className="border-b border-plum/10 py-3 font-display text-lg text-plum">
       {children}
     </Link>
   );
@@ -233,17 +233,17 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
                 if (q.trim()) router.push(`/shop?q=${encodeURIComponent(q.trim())}`);
               }}
             >
-              <Search className="ml-2 text-gold-700" size={20} />
+              <Search className="ml-2 text-rose-700" size={20} />
               <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search henna cones, bridal nails, kits…" className="flex-1 bg-transparent py-2 text-base outline-none" aria-label="Search products" />
               <button className="btn-primary px-5 py-2">Search</button>
             </form>
             {results.length > 0 && (
               <div className="card mt-2 overflow-hidden p-2">
                 {results.map((r) => (
-                  <Link key={r.slug} href={`/product/${r.slug}`} className="flex items-center gap-3 rounded-xl p-2 hover:bg-cream">
-                    {r.image && <Image src={r.image} alt="" width={48} height={48} className="rounded-lg bg-cream" />}
+                  <Link key={r.slug} href={`/product/${r.slug}`} className="flex items-center gap-3 rounded-xl p-2 hover:bg-blush">
+                    {r.image && <Image src={r.image} alt="" width={48} height={48} className="rounded-lg bg-blush" />}
                     <span className="flex-1 text-sm">{r.name}</span>
-                    <span className="text-sm font-medium text-brown">{formatMoney(r.price)}</span>
+                    <span className="text-sm font-medium text-plum">{formatMoney(r.price)}</span>
                   </Link>
                 ))}
               </div>

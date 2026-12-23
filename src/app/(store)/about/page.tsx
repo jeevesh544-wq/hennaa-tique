@@ -30,7 +30,7 @@ export default function AboutPage() {
           <p>Whether it is your wedding day or an ordinary Tuesday, we believe you deserve something made with care.</p>
         </Reveal>
       </section>
-      <section className="bg-cream py-16">
+      <section className="bg-blush py-16">
         <div className="container-lux grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {[
             [Leaf, "Organic always", "Triple-sifted Rajasthani henna, essential oils and sugar. No PPD, no chemicals, ever."],
@@ -41,7 +41,7 @@ export default function AboutPage() {
             const Icon = I as typeof Leaf;
             return (
               <Reveal key={t as string} delay={i * 0.08} className="card p-6">
-                <Icon className="text-gold-700" />
+                <Icon className="text-rose-700" />
                 <h3 className="mt-3 text-xl">{t as string}</h3>
                 <p className="mt-2 text-sm text-charcoal-400">{d as string}</p>
               </Reveal>

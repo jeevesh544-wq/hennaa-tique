@@ -36,7 +36,7 @@ export function AdminShell({ admin, children }: { admin: { name: string; email: 
       <Link href="/admin" className="mb-4 flex items-center gap-3 rounded-2xl bg-ivory p-2">
         <Logo size={52} />
         <span>
-          <span className="block font-display text-lg leading-tight text-brown">Hennaa Tique</span>
+          <span className="block font-display text-lg leading-tight text-plum">Hennaa Tique</span>
           <span className="text-[10px] uppercase tracking-[0.25em] text-charcoal-400">Admin</span>
         </span>
       </Link>
@@ -47,14 +47,14 @@ export function AdminShell({ admin, children }: { admin: { name: string; email: 
             key={n.href}
             href={n.href}
             onClick={() => setOpen(false)}
-            className={clsx("flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm transition", active ? "bg-gold text-brown-900" : "text-cream/80 hover:bg-white/10 hover:text-cream")}
+            className={clsx("flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm transition", active ? "bg-rose text-plum-900" : "text-blush/80 hover:bg-white/10 hover:text-blush")}
           >
             <n.icon size={18} /> {n.label}
           </Link>
         );
       })}
       <div className="mt-auto space-y-1 border-t border-white/10 pt-4">
-        <a href="/" target="_blank" className="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm text-cream/80 hover:bg-white/10">
+        <a href="/" target="_blank" className="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm text-blush/80 hover:bg-white/10">
           <ExternalLink size={18} /> View store
         </a>
         <button
@@ -63,11 +63,11 @@ export function AdminShell({ admin, children }: { admin: { name: string; email: 
             router.replace("/admin/login");
             router.refresh();
           }}
-          className="flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-left text-sm text-cream/80 hover:bg-white/10"
+          className="flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-left text-sm text-blush/80 hover:bg-white/10"
         >
           <LogOut size={18} /> Sign out
         </button>
-        <p className="px-4 pt-2 text-xs text-cream/50">
+        <p className="px-4 pt-2 text-xs text-blush/50">
           {admin.name} · {admin.role.toLowerCase()}
         </p>
       </div>
@@ -75,23 +75,23 @@ export function AdminShell({ admin, children }: { admin: { name: string; email: 
   );
 
   return (
-    <div className="min-h-screen bg-[#F7F3EE]">
-      <aside className="fixed inset-y-0 left-0 hidden w-64 overflow-y-auto bg-forest lg:block">{nav}</aside>
+    <div className="min-h-screen bg-[#FBF4F8]">
+      <aside className="fixed inset-y-0 left-0 hidden w-64 overflow-y-auto bg-wine lg:block">{nav}</aside>
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-charcoal/50" onClick={() => setOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-72 overflow-y-auto bg-forest">{nav}</aside>
+          <aside className="absolute inset-y-0 left-0 w-72 overflow-y-auto bg-wine">{nav}</aside>
         </div>
       )}
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-brown/10 bg-ivory/90 px-4 backdrop-blur sm:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-plum/10 bg-ivory/90 px-4 backdrop-blur sm:px-8">
           <button className="lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
             {open ? <X /> : <Menu />}
           </button>
           <p className="hidden text-sm text-charcoal-400 sm:block">
-            <MessageSquareQuote size={14} className="mr-1 inline text-gold-700" /> Changes you save here appear on the store immediately.
+            <MessageSquareQuote size={14} className="mr-1 inline text-rose-700" /> Changes you save here appear on the store immediately.
           </p>
-          <span className="text-sm text-brown">{admin.email}</span>
+          <span className="text-sm text-plum">{admin.email}</span>
         </header>
         <main className="p-4 sm:p-8">{children}</main>
       </div>

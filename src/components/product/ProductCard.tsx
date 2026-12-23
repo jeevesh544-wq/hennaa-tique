@@ -21,8 +21,8 @@ export function ProductCard({ p, priority }: { p: CardData; priority?: boolean }
 
   return (
     <Tilt className="group h-full" max={7}>
-      <article className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-brown/10 bg-white shadow-[0_10px_40px_-28px_rgba(92,58,33,.6)] transition-shadow duration-500 hover:shadow-luxe">
-        <Link href={`/product/${p.slug}`} className="relative block aspect-square overflow-hidden bg-cream" style={{ transform: "translateZ(30px)" }}>
+      <article className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-plum/10 bg-white shadow-[0_10px_40px_-28px_rgba(122,20,82,.55)] transition-shadow duration-500 hover:shadow-luxe">
+        <Link href={`/product/${p.slug}`} className="relative block aspect-square overflow-hidden bg-blush" style={{ transform: "translateZ(30px)" }}>
           {p.image && (
             <Image
               src={p.image}
@@ -35,11 +35,11 @@ export function ProductCard({ p, priority }: { p: CardData; priority?: boolean }
           )}
           {p.hoverImage && <Image src={p.hoverImage} alt="" fill sizes="25vw" className="object-cover opacity-0 transition duration-700 group-hover:scale-105 group-hover:opacity-100" />}
           <div className="absolute left-3 top-3 flex flex-col gap-1.5">
-            {off > 0 && <Badge tone="brown">{off}% off</Badge>}
+            {off > 0 && <Badge tone="plum">{off}% off</Badge>}
             {p.isBestSeller && <Badge>Best seller</Badge>}
             {p.isNew && <Badge tone="green">New</Badge>}
           </div>
-          {soldOut && <div className="absolute inset-0 grid place-items-center bg-ivory/60 font-display text-lg text-brown">Sold out</div>}
+          {soldOut && <div className="absolute inset-0 grid place-items-center bg-ivory/60 font-display text-lg text-plum">Sold out</div>}
         </Link>
 
         <button
@@ -48,14 +48,14 @@ export function ProductCard({ p, priority }: { p: CardData; priority?: boolean }
           }}
           aria-label={wished ? "Remove from wishlist" : "Add to wishlist"}
           aria-pressed={wished}
-          className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-brown shadow-md transition hover:scale-110"
+          className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-plum shadow-md transition hover:scale-110"
         >
           <Heart size={18} className={wished ? "fill-red-500 text-red-500" : ""} />
         </button>
 
         <div className="flex flex-1 flex-col p-4 sm:p-5">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-gold-700">{p.category}</p>
-          <Link href={`/product/${p.slug}`} className="mt-1 line-clamp-2 font-display text-base text-brown transition hover:text-gold-700 sm:text-lg">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-rose-700">{p.category}</p>
+          <Link href={`/product/${p.slug}`} className="mt-1 line-clamp-2 font-display text-base text-plum transition hover:text-rose-700 sm:text-lg">
             {p.name}
           </Link>
           {p.ratingCount > 0 && (

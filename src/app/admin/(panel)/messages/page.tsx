@@ -16,13 +16,13 @@ export default async function MessagesPage() {
       <AdminTitle title="Contact messages" subtitle="Messages sent through the Contact Us page." />
       <div className="space-y-3">
         {messages.map((m) => (
-          <div key={m.id} className={`rounded-2xl border bg-white p-4 ${m.isRead ? "border-brown/10" : "border-gold"}`}>
+          <div key={m.id} className={`rounded-2xl border bg-white p-4 ${m.isRead ? "border-plum/10" : "border-rose"}`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-medium text-brown">{m.subject} {!m.isRead && <Badge>New</Badge>}</p>
+              <p className="font-medium text-plum">{m.subject} {!m.isRead && <Badge>New</Badge>}</p>
               <span className="text-xs text-charcoal-400">{formatDate(m.createdAt, true)}</span>
             </div>
             <p className="text-xs text-charcoal-400">
-              {m.name} · <a href={`mailto:${m.email}?subject=Re: ${encodeURIComponent(m.subject)}`} className="text-brown underline">{m.email}</a>
+              {m.name} · <a href={`mailto:${m.email}?subject=Re: ${encodeURIComponent(m.subject)}`} className="text-plum underline">{m.email}</a>
               {m.phone ? ` · ${m.phone}` : ""}
             </p>
             <p className="mt-2 whitespace-pre-line text-sm">{m.message}</p>

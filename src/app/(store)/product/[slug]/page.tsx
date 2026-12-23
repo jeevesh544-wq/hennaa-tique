@@ -91,16 +91,16 @@ export default async function ProductPage({ params }: Props) {
           <div className="mb-3 flex flex-wrap gap-2">
             <Badge tone="green">{p.category.name}</Badge>
             {p.isBestSeller && <Badge>Best seller</Badge>}
-            {p.isFeatured && <Badge tone="brown">Featured</Badge>}
+            {p.isFeatured && <Badge tone="plum">Featured</Badge>}
           </div>
           <h1 className="text-3xl leading-tight md:text-5xl">{p.name}</h1>
           {p.ratingCount > 0 && (
-            <a href="#reviews" className="mt-3 inline-flex items-center gap-2 text-sm text-charcoal-400 hover:text-brown">
+            <a href="#reviews" className="mt-3 inline-flex items-center gap-2 text-sm text-charcoal-400 hover:text-plum">
               <Stars value={p.ratingAvg} /> {p.ratingAvg.toFixed(1)} · {p.ratingCount} reviews
             </a>
           )}
           {p.shortDescription && <p className="mt-4 text-lg text-charcoal-400">{p.shortDescription}</p>}
-          <div className="my-8 h-px bg-gradient-to-r from-gold/50 to-transparent" />
+          <div className="my-8 h-px bg-gradient-to-r from-rose/50 to-transparent" />
           <ProductPurchase
             product={{ id: p.id, slug: p.slug, name: p.name, image: p.images[0]?.url ?? null, price: base.unit, mrp: base.regular, stock: p.stock, variants }}
           />
@@ -129,15 +129,15 @@ export default async function ProductPage({ params }: Props) {
         <div className="grid gap-10 lg:grid-cols-[320px_1fr]">
           <div className="space-y-6">
             <div className="card p-6 text-center">
-              <p className="font-display text-5xl text-brown">{p.ratingAvg.toFixed(1)}</p>
+              <p className="font-display text-5xl text-plum">{p.ratingAvg.toFixed(1)}</p>
               <Stars value={p.ratingAvg} size={18} />
               <p className="mt-1 text-xs text-charcoal-400">{p.ratingCount} ratings</p>
               <div className="mt-4 space-y-1.5">
                 {breakdown.map((b) => (
                   <div key={b.n} className="flex items-center gap-2 text-xs">
                     <span className="w-6">{b.n}★</span>
-                    <span className="h-2 flex-1 overflow-hidden rounded-full bg-cream">
-                      <span className="block h-full rounded-full bg-gold" style={{ width: `${p.reviews.length ? (b.count / p.reviews.length) * 100 : 0}%` }} />
+                    <span className="h-2 flex-1 overflow-hidden rounded-full bg-blush">
+                      <span className="block h-full rounded-full bg-rose" style={{ width: `${p.reviews.length ? (b.count / p.reviews.length) * 100 : 0}%` }} />
                     </span>
                     <span className="w-6 text-right text-charcoal-400">{b.count}</span>
                   </div>

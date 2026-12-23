@@ -5,7 +5,7 @@ import clsx from "clsx";
 import { discountPercent, formatMoney } from "@/lib/format";
 
 export function Logo({ size = 64, className }: { size?: number; className?: string }) {
-  // The original logo has a white background; multiply blends it naturally into cream/ivory surfaces.
+  // The original logo has a white background; multiply blends it naturally into blush/ivory surfaces.
   return (
     <Image
       src="/brand/logo.png"
@@ -36,7 +36,7 @@ export function Stars({ value, count, size = 14 }: { value: number; count?: numb
   return (
     <span className="inline-flex items-center gap-1" aria-label={`Rated ${value.toFixed(1)} out of 5`}>
       {[1, 2, 3, 4, 5].map((i) => (
-        <Star key={i} width={size} height={size} className={i <= Math.round(value) ? "fill-gold text-gold" : "text-gold/30"} />
+        <Star key={i} width={size} height={size} className={i <= Math.round(value) ? "fill-rose text-rose" : "text-rose/30"} />
       ))}
       {count != null && <span className="ml-1 text-xs text-charcoal-400">({count})</span>}
     </span>
@@ -47,7 +47,7 @@ export function Price({ price, mrp, size = "md" }: { price: number; mrp?: number
   const off = mrp ? discountPercent(mrp, price) : 0;
   return (
     <span className="inline-flex flex-wrap items-baseline gap-2">
-      <span className={clsx("font-semibold text-brown", size === "lg" ? "text-3xl" : "text-base")}>{formatMoney(price)}</span>
+      <span className={clsx("font-semibold text-plum", size === "lg" ? "text-3xl" : "text-base")}>{formatMoney(price)}</span>
       {off > 0 && (
         <>
           <span className={clsx("text-charcoal-300 line-through", size === "lg" ? "text-lg" : "text-sm")}>{formatMoney(mrp!)}</span>
@@ -58,11 +58,11 @@ export function Price({ price, mrp, size = "md" }: { price: number; mrp?: number
   );
 }
 
-export function Badge({ children, tone = "gold" }: { children: React.ReactNode; tone?: "gold" | "green" | "brown" | "red" | "grey" }) {
+export function Badge({ children, tone = "rose" }: { children: React.ReactNode; tone?: "rose" | "green" | "plum" | "red" | "grey" }) {
   const tones = {
-    gold: "bg-gold/15 text-gold-700 ring-gold/30",
+    rose: "bg-rose/15 text-rose-700 ring-rose/30",
     green: "bg-forest/10 text-forest ring-forest/20",
-    brown: "bg-brown text-ivory ring-brown",
+    plum: "bg-plum text-ivory ring-plum",
     red: "bg-red-50 text-red-700 ring-red-200",
     grey: "bg-charcoal/5 text-charcoal-400 ring-charcoal/10",
   };
@@ -76,13 +76,13 @@ export function Breadcrumbs({ items }: { items: { label: string; href?: string }
         {items.map((it, i) => (
           <li key={i} className="flex items-center gap-2">
             {it.href ? (
-              <Link href={it.href} className="hover:text-brown">
+              <Link href={it.href} className="hover:text-plum">
                 {it.label}
               </Link>
             ) : (
-              <span className="text-brown">{it.label}</span>
+              <span className="text-plum">{it.label}</span>
             )}
-            {i < items.length - 1 && <span className="text-gold">/</span>}
+            {i < items.length - 1 && <span className="text-rose">/</span>}
           </li>
         ))}
       </ol>
@@ -92,8 +92,8 @@ export function Breadcrumbs({ items }: { items: { label: string; href?: string }
 
 export function PageHero({ eyebrow, title, subtitle }: { eyebrow?: string; title: string; subtitle?: string }) {
   return (
-    <section className="relative overflow-hidden bg-cream bg-mehndi">
-      <div className="absolute inset-0 bg-gradient-to-b from-cream/40 to-cream" />
+    <section className="relative overflow-hidden bg-blush bg-mehndi">
+      <div className="absolute inset-0 bg-gradient-to-b from-blush/40 to-blush" />
       <div className="container-lux relative py-16 text-center md:py-20">
         {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
         <h1 className="text-4xl md:text-5xl">{title}</h1>
@@ -107,7 +107,7 @@ export function PageHero({ eyebrow, title, subtitle }: { eyebrow?: string; title
 export function EmptyState({ title, text, action }: { title: string; text?: string; action?: React.ReactNode }) {
   return (
     <div className="card mx-auto flex max-w-lg flex-col items-center px-8 py-14 text-center">
-      <span className="mb-4 text-4xl text-gold">✦</span>
+      <span className="mb-4 text-4xl text-rose">✦</span>
       <h2 className="text-2xl">{title}</h2>
       {text && <p className="mt-2 text-sm text-charcoal-400">{text}</p>}
       {action && <div className="mt-6">{action}</div>}

@@ -29,17 +29,17 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
       <AdminTitle title="Stock management" subtitle={`${rows.length} stock lines · ${rows.filter((r) => r.stock === 0).length} sold out`} />
       <form className="flex flex-wrap gap-2">
         <input name="q" defaultValue={sp.q} placeholder="Search product" className="input w-64 py-2" />
-        <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="low" value="1" defaultChecked={!!sp.low} className="accent-brown" /> Low stock only (≤ 5)</label>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="low" value="1" defaultChecked={!!sp.low} className="accent-plum" /> Low stock only (≤ 5)</label>
         <button className="btn-outline px-4 py-2">Filter</button>
       </form>
       <Table head={["Product", "Option", "SKU", "Category", "Stock", "Set new stock"]}>
         {shown.map((r) => (
-          <tr key={r.key} className={r.stock === 0 ? "bg-red-50/50" : r.stock <= 5 ? "bg-gold/5" : ""}>
-            <td className="px-4 py-2"><Link href={`/admin/products/${r.productId}`} className="text-brown hover:underline">{r.name}</Link>{!r.active && <span className="ml-2 text-xs text-charcoal-400">(inactive)</span>}</td>
+          <tr key={r.key} className={r.stock === 0 ? "bg-red-50/50" : r.stock <= 5 ? "bg-rose/5" : ""}>
+            <td className="px-4 py-2"><Link href={`/admin/products/${r.productId}`} className="text-plum hover:underline">{r.name}</Link>{!r.active && <span className="ml-2 text-xs text-charcoal-400">(inactive)</span>}</td>
             <td className="px-4 py-2">{r.option}</td>
             <td className="px-4 py-2 text-charcoal-400">{r.sku}</td>
             <td className="px-4 py-2 text-charcoal-400">{r.category}</td>
-            <td className={`px-4 py-2 font-medium ${r.stock === 0 ? "text-red-600" : r.stock <= 5 ? "text-gold-700" : "text-forest"}`}>{r.stock}</td>
+            <td className={`px-4 py-2 font-medium ${r.stock === 0 ? "text-red-600" : r.stock <= 5 ? "text-rose-700" : "text-forest"}`}>{r.stock}</td>
             <td className="px-4 py-2">
               <ActionForm action={adjustStock} className="flex items-center gap-2">
                 <input type="hidden" name="productId" value={r.productId} />

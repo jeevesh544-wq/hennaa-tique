@@ -43,10 +43,10 @@ export function Hero({ headline, subheadline }: { headline: string; subheadline:
   const [first, ...rest] = headline.split("–");
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-cream via-ivory to-cream-200">
+    <section className="relative overflow-hidden bg-gradient-to-br from-blush via-ivory to-blush-200">
       <div className="pointer-events-none absolute inset-0 bg-mehndi opacity-60" />
-      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-gold/20 blur-3xl" />
-      <div className="pointer-events-none absolute -right-20 bottom-0 h-[28rem] w-[28rem] rounded-full bg-forest/10 blur-3xl" />
+      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-rose/20 blur-3xl" />
+      <div className="pointer-events-none absolute -right-20 bottom-0 h-[28rem] w-[28rem] rounded-full bg-rose/10 blur-3xl" />
 
       <div className="container-lux relative grid min-h-[calc(100svh-7rem)] items-center gap-8 py-12 lg:grid-cols-2">
         <motion.div style={{ y, opacity }} className="relative z-10 order-2 text-center lg:order-1 lg:text-left">
@@ -62,9 +62,9 @@ export function Hero({ headline, subheadline }: { headline: string; subheadline:
             {first.trim()}
             {rest.length > 0 && (
               <>
-                <span className="text-gold"> –</span>
+                <span className="text-rose"> –</span>
                 <br />
-                <span className="gold-text italic">{rest.join("–").trim()}</span>
+                <span className="sheen-text italic">{rest.join("–").trim()}</span>
               </>
             )}
           </motion.h1>
@@ -86,7 +86,7 @@ export function Hero({ headline, subheadline }: { headline: string; subheadline:
               ["30+", "Countries shipped"],
             ].map(([n, l]) => (
               <div key={l}>
-                <p className="font-display text-2xl text-brown">{n}</p>
+                <p className="font-display text-2xl text-plum">{n}</p>
                 <p className="text-xs uppercase tracking-widest text-charcoal-400">{l}</p>
               </div>
             ))}
@@ -100,8 +100,8 @@ export function Hero({ headline, subheadline }: { headline: string; subheadline:
           className="relative order-1 h-[360px] sm:h-[460px] lg:order-2 lg:h-[640px]"
           aria-hidden
         >
-          <div className="absolute inset-[12%] rounded-full border border-gold/30" />
-          <div className="absolute inset-[22%] rounded-full border border-dashed border-gold/25" />
+          <div className="absolute inset-[12%] rounded-full border border-rose/30" />
+          <div className="absolute inset-[22%] rounded-full border border-dashed border-rose/25" />
           {gl === null ? <HeroFallback /> : gl ? <HeroScene reduced={reduced} /> : <HeroFallback />}
         </motion.div>
       </div>

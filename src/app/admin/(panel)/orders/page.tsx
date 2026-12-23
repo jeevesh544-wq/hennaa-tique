@@ -54,7 +54,7 @@ export default async function OrdersAdmin({ searchParams }: { searchParams: Prom
       <AdminTitle title="Orders" subtitle={`${total} orders`} />
       <div className="mb-4 flex flex-wrap gap-2">
         {tabs.map(([k, l]) => (
-          <Link key={k} href={k ? `/admin/orders?status=${k}` : "/admin/orders"} className={`rounded-full px-4 py-1.5 text-xs ${(sp.status ?? "") === k ? "bg-brown text-ivory" : "bg-white text-brown ring-1 ring-brown/15"}`}>
+          <Link key={k} href={k ? `/admin/orders?status=${k}` : "/admin/orders"} className={`rounded-full px-4 py-1.5 text-xs ${(sp.status ?? "") === k ? "bg-plum text-ivory" : "bg-white text-plum ring-1 ring-plum/15"}`}>
             {l}
             {k && k !== "open" ? ` (${countOf(k)})` : ""}
           </Link>
@@ -73,17 +73,17 @@ export default async function OrdersAdmin({ searchParams }: { searchParams: Prom
       </form>
       <Table head={["Order", "Date", "Customer", "Items", "Total", "Payment", "Status"]}>
         {orders.map((o) => (
-          <tr key={o.id} className="hover:bg-cream/40">
-            <td className="px-4 py-3"><Link href={`/admin/orders/${o.id}`} className="font-medium text-brown hover:underline">{o.orderNumber}</Link></td>
+          <tr key={o.id} className="hover:bg-blush/40">
+            <td className="px-4 py-3"><Link href={`/admin/orders/${o.id}`} className="font-medium text-plum hover:underline">{o.orderNumber}</Link></td>
             <td className="px-4 py-3 text-charcoal-400">{formatDate(o.createdAt, true)}</td>
             <td className="px-4 py-3">{o.customerName}<p className="text-xs text-charcoal-400">{o.email}</p></td>
             <td className="px-4 py-3">{o._count.items}</td>
             <td className="px-4 py-3 font-medium">{formatMoney(o.total)}</td>
             <td className="px-4 py-3">
-              <Badge tone={o.paymentStatus === "PAID" ? "green" : o.paymentStatus === "FAILED" ? "red" : "gold"}>{PAYMENT_STATUS_LABEL[o.paymentStatus]}</Badge>
+              <Badge tone={o.paymentStatus === "PAID" ? "green" : o.paymentStatus === "FAILED" ? "red" : "rose"}>{PAYMENT_STATUS_LABEL[o.paymentStatus]}</Badge>
               <p className="mt-1 text-[11px] text-charcoal-400">{o.paymentMethod === "COD" ? "COD" : o.preferredMethod?.replace("_", " ")}</p>
             </td>
-            <td className="px-4 py-3"><Badge tone={o.status === "CANCELLED" ? "red" : o.status === "DELIVERED" ? "green" : "brown"}>{ORDER_STATUS_LABEL[o.status]}</Badge></td>
+            <td className="px-4 py-3"><Badge tone={o.status === "CANCELLED" ? "red" : o.status === "DELIVERED" ? "green" : "plum"}>{ORDER_STATUS_LABEL[o.status]}</Badge></td>
           </tr>
         ))}
         {orders.length === 0 && (

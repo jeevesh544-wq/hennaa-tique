@@ -83,7 +83,7 @@ function TrackInner() {
               <p className="text-sm">
                 {data.courier} · <b>{data.trackingNumber}</b>{" "}
                 {data.trackingUrl && (
-                  <a className="text-brown underline decoration-gold underline-offset-4" href={data.trackingUrl} target="_blank" rel="noopener noreferrer">
+                  <a className="text-plum underline decoration-rose underline-offset-4" href={data.trackingUrl} target="_blank" rel="noopener noreferrer">
                     Courier tracking
                   </a>
                 )}
@@ -93,10 +93,10 @@ function TrackInner() {
           <div className="card p-6">
             <OrderTimeline status={data.status} cod={data.cod} events={data.events} />
           </div>
-          <div className="card divide-y divide-brown/10">
+          <div className="card divide-y divide-plum/10">
             {data.items.map((i, idx) => (
               <div key={idx} className="flex items-center gap-4 p-4 text-sm">
-                <span className="relative h-14 w-14 overflow-hidden rounded-xl bg-cream">{i.image && <Image src={i.image} alt="" fill sizes="56px" className="object-cover" />}</span>
+                <span className="relative h-14 w-14 overflow-hidden rounded-xl bg-blush">{i.image && <Image src={i.image} alt="" fill sizes="56px" className="object-cover" />}</span>
                 <span className="flex-1">
                   {i.name} {i.variantName && <span className="text-charcoal-400">({i.variantName})</span>}
                 </span>

@@ -118,7 +118,7 @@ export default function CheckoutPage() {
         <div className="space-y-8">
           {/* Contact */}
           <section className="card p-6">
-            <h2 className="mb-4 flex items-center gap-2 text-2xl"><span className="grid h-8 w-8 place-items-center rounded-full bg-brown text-sm text-ivory">1</span> Contact</h2>
+            <h2 className="mb-4 flex items-center gap-2 text-2xl"><span className="grid h-8 w-8 place-items-center rounded-full bg-plum text-sm text-ivory">1</span> Contact</h2>
             <label className="label" htmlFor="email">Email address</label>
             <input id="email" type="email" className="input" value={email} onChange={(e) => setEmail(e.target.value)} required />
             <p className="mt-2 text-xs text-charcoal-400">Order updates are sent here and by SMS to your mobile number.</p>
@@ -126,7 +126,7 @@ export default function CheckoutPage() {
 
           {/* Address */}
           <section className="card p-6">
-            <h2 className="mb-4 flex items-center gap-2 text-2xl"><span className="grid h-8 w-8 place-items-center rounded-full bg-brown text-sm text-ivory">2</span> Delivery address</h2>
+            <h2 className="mb-4 flex items-center gap-2 text-2xl"><span className="grid h-8 w-8 place-items-center rounded-full bg-plum text-sm text-ivory">2</span> Delivery address</h2>
             {addresses.length > 0 && (
               <div className="mb-4 grid gap-3 sm:grid-cols-2">
                 {addresses.map((a) => (
@@ -134,14 +134,14 @@ export default function CheckoutPage() {
                     key={a.id}
                     type="button"
                     onClick={() => setSelected(a.id)}
-                    className={clsx("rounded-2xl border p-4 text-left text-sm transition", selected === a.id ? "border-gold bg-gold/5 ring-2 ring-gold/30" : "border-brown/15 hover:border-gold/60")}
+                    className={clsx("rounded-2xl border p-4 text-left text-sm transition", selected === a.id ? "border-rose bg-rose/5 ring-2 ring-rose/30" : "border-plum/15 hover:border-rose/60")}
                   >
-                    <span className="mb-1 flex items-center gap-2 font-medium text-brown"><MapPin size={14} /> {a.label}{a.isDefault && <span className="text-[10px] uppercase text-gold-700">Default</span>}</span>
+                    <span className="mb-1 flex items-center gap-2 font-medium text-plum"><MapPin size={14} /> {a.label}{a.isDefault && <span className="text-[10px] uppercase text-rose-700">Default</span>}</span>
                     <span className="block text-charcoal-400">{a.fullName}, {a.phone}</span>
                     <span className="block text-charcoal-400">{a.line1}{a.line2 ? `, ${a.line2}` : ""}, {a.city}, {a.state} {a.postalCode}, {a.country}</span>
                   </button>
                 ))}
-                <button type="button" onClick={() => setSelected("new")} className={clsx("flex items-center justify-center gap-2 rounded-2xl border border-dashed p-4 text-sm transition", selected === "new" ? "border-gold bg-gold/5 text-brown" : "border-brown/25 text-charcoal-400 hover:border-gold")}>
+                <button type="button" onClick={() => setSelected("new")} className={clsx("flex items-center justify-center gap-2 rounded-2xl border border-dashed p-4 text-sm transition", selected === "new" ? "border-rose bg-rose/5 text-plum" : "border-plum/25 text-charcoal-400 hover:border-rose")}>
                   <Plus size={16} /> New address
                 </button>
               </div>
@@ -157,7 +157,7 @@ export default function CheckoutPage() {
                 <Field label="Country" value={form.country} onChange={(v) => setForm({ ...form, country: v })} autoComplete="country-name" />
                 <Field label="Postal code" value={form.postalCode} onChange={(v) => setForm({ ...form, postalCode: v })} autoComplete="postal-code" />
                 <label className="flex items-center gap-2 text-sm sm:col-span-2">
-                  <input type="checkbox" checked={saveAddress} onChange={(e) => setSaveAddress(e.target.checked)} className="accent-brown" /> Save this address to my account
+                  <input type="checkbox" checked={saveAddress} onChange={(e) => setSaveAddress(e.target.checked)} className="accent-plum" /> Save this address to my account
                 </label>
               </div>
             )}
@@ -169,14 +169,14 @@ export default function CheckoutPage() {
 
           {/* Payment */}
           <section className="card p-6">
-            <h2 className="mb-4 flex items-center gap-2 text-2xl"><span className="grid h-8 w-8 place-items-center rounded-full bg-brown text-sm text-ivory">3</span> Payment method</h2>
+            <h2 className="mb-4 flex items-center gap-2 text-2xl"><span className="grid h-8 w-8 place-items-center rounded-full bg-plum text-sm text-ivory">3</span> Payment method</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {PAYMENT_OPTIONS.filter((o) => o.key !== "cod" || quote?.codAvailable).map((o) => (
-                <label key={o.key} className={clsx("flex cursor-pointer items-center gap-3 rounded-2xl border p-4 transition", choice === o.key ? "border-gold bg-gold/5 ring-2 ring-gold/30" : "border-brown/15 hover:border-gold/60")}>
-                  <input type="radio" name="payment" value={o.key} checked={choice === o.key} onChange={() => setChoice(o.key)} className="accent-brown" />
-                  <o.icon size={20} className="text-gold-700" />
+                <label key={o.key} className={clsx("flex cursor-pointer items-center gap-3 rounded-2xl border p-4 transition", choice === o.key ? "border-rose bg-rose/5 ring-2 ring-rose/30" : "border-plum/15 hover:border-rose/60")}>
+                  <input type="radio" name="payment" value={o.key} checked={choice === o.key} onChange={() => setChoice(o.key)} className="accent-plum" />
+                  <o.icon size={20} className="text-rose-700" />
                   <span>
-                    <span className="block text-sm font-medium text-brown">{o.label}</span>
+                    <span className="block text-sm font-medium text-plum">{o.label}</span>
                     <span className="text-xs text-charcoal-400">{o.hint}</span>
                   </span>
                 </label>
@@ -193,12 +193,12 @@ export default function CheckoutPage() {
           <ul className="max-h-72 space-y-3 overflow-y-auto pr-1" data-lenis-prevent>
             {items.map((i) => (
               <li key={`${i.productId}:${i.variantId}`} className="flex items-center gap-3 text-sm">
-                <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-cream">
+                <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-blush">
                   {i.image && <Image src={i.image} alt="" fill sizes="56px" className="object-cover" />}
-                  <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-brown text-[10px] text-ivory">{i.quantity}</span>
+                  <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-plum text-[10px] text-ivory">{i.quantity}</span>
                 </span>
                 <span className="flex-1">
-                  <span className="block text-brown">{i.name}</span>
+                  <span className="block text-plum">{i.name}</span>
                   {i.variantName && <span className="text-xs text-charcoal-400">{i.variantName}</span>}
                 </span>
                 <span>{formatMoney(i.price * i.quantity)}</span>
@@ -206,9 +206,9 @@ export default function CheckoutPage() {
             ))}
           </ul>
           <CouponBox key={couponCode} code={couponCode} applied={!!quote?.coupon} error={quote?.couponError ?? null} onApply={setCoupon} />
-          {quote ? <SummaryRows quote={quote} /> : <div className="h-40 animate-pulse rounded-xl bg-cream" />}
+          {quote ? <SummaryRows quote={quote} /> : <div className="h-40 animate-pulse rounded-xl bg-blush" />}
           {quote?.issues.map((m) => (
-            <p key={m} className="rounded-xl bg-gold/10 px-3 py-2 text-xs text-gold-700">{m}</p>
+            <p key={m} className="rounded-xl bg-rose/10 px-3 py-2 text-xs text-rose-700">{m}</p>
           ))}
           {error && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{error}</p>}
           <button className="btn-primary w-full py-4" disabled={!valid || busy || loading} onClick={placeOrder}>

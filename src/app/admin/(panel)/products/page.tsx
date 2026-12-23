@@ -68,12 +68,12 @@ export default async function ProductsAdmin({ searchParams }: { searchParams: Pr
         {products.map((p) => {
           const stock = totalStock(p);
           return (
-            <tr key={p.id} className="hover:bg-cream/40">
+            <tr key={p.id} className="hover:bg-blush/40">
               <td className="px-4 py-2">
-                <span className="relative block h-12 w-12 overflow-hidden rounded-lg bg-cream">{p.images[0] && <Image src={p.images[0].url} alt="" fill sizes="48px" className="object-cover" />}</span>
+                <span className="relative block h-12 w-12 overflow-hidden rounded-lg bg-blush">{p.images[0] && <Image src={p.images[0].url} alt="" fill sizes="48px" className="object-cover" />}</span>
               </td>
               <td className="px-4 py-2">
-                <Link href={`/admin/products/${p.id}`} className="font-medium text-brown hover:underline">{p.name}</Link>
+                <Link href={`/admin/products/${p.id}`} className="font-medium text-plum hover:underline">{p.name}</Link>
                 <p className="text-xs text-charcoal-400">{p.sku}{p.variants.length ? ` · ${p.variants.length} variants` : ""}</p>
               </td>
               <td className="px-4 py-2 text-charcoal-400">{p.category.name}</td>
@@ -81,13 +81,13 @@ export default async function ProductsAdmin({ searchParams }: { searchParams: Pr
                 {formatMoney(p.salePrice ?? p.price)}
                 {p.salePrice && <span className="ml-1 text-xs text-charcoal-300 line-through">{formatMoney(p.price)}</span>}
               </td>
-              <td className="px-4 py-2"><Badge tone={stock === 0 ? "red" : stock <= 5 ? "gold" : "green"}>{stock}</Badge></td>
+              <td className="px-4 py-2"><Badge tone={stock === 0 ? "red" : stock <= 5 ? "rose" : "green"}>{stock}</Badge></td>
               {(["isActive", "isFeatured", "isBestSeller"] as const).map((flag) => (
                 <td key={flag} className="px-4 py-2">
                   <ActionForm action={toggleProductFlag}>
                     <input type="hidden" name="id" value={p.id} />
                     <input type="hidden" name="flag" value={flag} />
-                    <button className={`h-6 w-11 rounded-full p-0.5 transition ${p[flag] ? "bg-forest" : "bg-charcoal/20"}`} aria-label={`Toggle ${flag}`} aria-pressed={p[flag]}>
+                    <button className={`h-6 w-11 rounded-full p-0.5 transition ${p[flag] ? "bg-plum" : "bg-charcoal/20"}`} aria-label={`Toggle ${flag}`} aria-pressed={p[flag]}>
                       <span className={`block h-5 w-5 rounded-full bg-white shadow transition ${p[flag] ? "translate-x-5" : ""}`} />
                     </button>
                   </ActionForm>

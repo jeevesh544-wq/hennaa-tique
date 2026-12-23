@@ -14,10 +14,10 @@ export function SummaryRows({ quote }: { quote: Quote }) {
       {quote.coupon && <Row label={`Coupon (${quote.coupon.code})`} value={`− ${formatMoney(quote.discount)}`} tone="green" />}
       <Row label="Delivery" value={quote.shippingFee === 0 ? "FREE" : formatMoney(quote.shippingFee)} tone={quote.shippingFee === 0 ? "green" : undefined} />
       {quote.codFee > 0 && <Row label="Cash on Delivery fee" value={formatMoney(quote.codFee)} />}
-      <div className="h-px bg-brown/10" />
+      <div className="h-px bg-plum/10" />
       <div className="flex items-baseline justify-between">
-        <dt className="font-display text-lg text-brown">Total payable</dt>
-        <dd className="font-display text-2xl text-brown">{formatMoney(quote.total)}</dd>
+        <dt className="font-display text-lg text-plum">Total payable</dt>
+        <dd className="font-display text-2xl text-plum">{formatMoney(quote.total)}</dd>
       </div>
       {quote.productSavings + quote.discount > 0 && (
         <p className="rounded-xl bg-forest/10 px-3 py-2 text-center text-xs font-medium text-forest">You save {formatMoney(quote.productSavings + quote.discount)} on this order ✦</p>

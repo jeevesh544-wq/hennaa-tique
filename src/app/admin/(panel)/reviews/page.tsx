@@ -23,17 +23,17 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
       <AdminTitle title="Customer reviews" subtitle="Publish, hide or delete reviews. Ratings are recalculated automatically." />
       <div className="mb-4 flex gap-2 text-xs">
         {[["", "All"], ["hidden", "Awaiting / hidden"], ["live", "Published"]].map(([k, l]) => (
-          <Link key={k} href={k ? `/admin/reviews?show=${k}` : "/admin/reviews"} className={`rounded-full px-4 py-1.5 ${(show ?? "") === k ? "bg-brown text-ivory" : "bg-white ring-1 ring-brown/15"}`}>{l}</Link>
+          <Link key={k} href={k ? `/admin/reviews?show=${k}` : "/admin/reviews"} className={`rounded-full px-4 py-1.5 ${(show ?? "") === k ? "bg-plum text-ivory" : "bg-white ring-1 ring-plum/15"}`}>{l}</Link>
         ))}
       </div>
       <div className="space-y-3">
         {reviews.map((r) => (
-          <div key={r.id} className="rounded-2xl border border-brown/10 bg-white p-4">
+          <div key={r.id} className="rounded-2xl border border-plum/10 bg-white p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-3">
                 <Stars value={r.rating} />
-                <Link href={`/product/${r.product.slug}`} target="_blank" className="text-sm font-medium text-brown hover:underline">{r.product.name}</Link>
-                <Badge tone={r.isApproved ? "green" : "gold"}>{r.isApproved ? "Published" : "Hidden"}</Badge>
+                <Link href={`/product/${r.product.slug}`} target="_blank" className="text-sm font-medium text-plum hover:underline">{r.product.name}</Link>
+                <Badge tone={r.isApproved ? "green" : "rose"}>{r.isApproved ? "Published" : "Hidden"}</Badge>
                 {r.verifiedPurchase && <Badge tone="green">Verified</Badge>}
               </div>
               <span className="text-xs text-charcoal-400">{r.user.name} · {r.user.email} · {formatDate(r.createdAt)}</span>

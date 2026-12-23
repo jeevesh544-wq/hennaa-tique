@@ -49,7 +49,7 @@ export function SortBar({ total }: { total: number }) {
             onClick={() => set({ filter: q.key || null })}
             className={clsx(
               "whitespace-nowrap rounded-full border px-4 py-2 text-xs transition",
-              (params.get("filter") ?? "") === q.key ? "border-brown bg-brown text-ivory" : "border-brown/15 bg-white text-brown hover:border-gold",
+              (params.get("filter") ?? "") === q.key ? "border-plum bg-plum text-ivory" : "border-plum/15 bg-white text-plum hover:border-rose",
             )}
           >
             {q.label}
@@ -119,7 +119,7 @@ function FilterPanel({ categories, rootSlug, onDone }: { categories: Cat[]; root
         className="relative"
       >
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products" className="input pr-10" aria-label="Search products" />
-        <button className="absolute right-3 top-1/2 -translate-y-1/2 text-gold-700" aria-label="Search">
+        <button className="absolute right-3 top-1/2 -translate-y-1/2 text-rose-700" aria-label="Search">
           <Search size={18} />
         </button>
       </form>
@@ -129,7 +129,7 @@ function FilterPanel({ categories, rootSlug, onDone }: { categories: Cat[]; root
         <ul className="space-y-1 text-sm">
           {!rootSlug && (
             <li>
-              <button onClick={() => (set({ category: null }), onDone())} className={clsx("w-full rounded-lg px-3 py-2 text-left transition hover:bg-cream", !active && "bg-cream font-medium text-brown")}>
+              <button onClick={() => (set({ category: null }), onDone())} className={clsx("w-full rounded-lg px-3 py-2 text-left transition hover:bg-blush", !active && "bg-blush font-medium text-plum")}>
                 All products
               </button>
             </li>
@@ -138,14 +138,14 @@ function FilterPanel({ categories, rootSlug, onDone }: { categories: Cat[]; root
             <li key={c.slug}>
               <button
                 onClick={() => (set({ category: rootSlug ? null : c.slug }), onDone())}
-                className={clsx("w-full rounded-lg px-3 py-2 text-left font-display text-base transition hover:bg-cream", (active === c.slug || (rootSlug && !active)) && "bg-cream text-brown")}
+                className={clsx("w-full rounded-lg px-3 py-2 text-left font-display text-base transition hover:bg-blush", (active === c.slug || (rootSlug && !active)) && "bg-blush text-plum")}
               >
                 {c.name}
               </button>
-              <ul className="ml-3 border-l border-gold/30 pl-2">
+              <ul className="ml-3 border-l border-rose/30 pl-2">
                 {c.children.map((ch) => (
                   <li key={ch.slug}>
-                    <button onClick={() => (set({ category: ch.slug }), onDone())} className={clsx("w-full rounded-lg px-3 py-1.5 text-left text-charcoal-400 transition hover:text-brown", active === ch.slug && "font-medium text-brown")}>
+                    <button onClick={() => (set({ category: ch.slug }), onDone())} className={clsx("w-full rounded-lg px-3 py-1.5 text-left text-charcoal-400 transition hover:text-plum", active === ch.slug && "font-medium text-plum")}>
                       {ch.name}
                     </button>
                   </li>
@@ -175,7 +175,7 @@ function FilterPanel({ categories, rootSlug, onDone }: { categories: Cat[]; root
             ["₹500–₹1,500", "500", "1500"],
             ["Above ₹1,500", "1500", ""],
           ].map(([l, a, b]) => (
-            <button key={l} type="button" onClick={() => (setMin(a), setMax(b), set({ min: a || null, max: b || null }), onDone())} className="rounded-full border border-brown/15 px-3 py-1 text-xs hover:border-gold">
+            <button key={l} type="button" onClick={() => (setMin(a), setMax(b), set({ min: a || null, max: b || null }), onDone())} className="rounded-full border border-plum/15 px-3 py-1 text-xs hover:border-rose">
               {l}
             </button>
           ))}
@@ -192,7 +192,7 @@ function FilterPanel({ categories, rootSlug, onDone }: { categories: Cat[]; root
             set({ q: null, min: null, max: null, category: null, filter: null, sort: null });
             onDone();
           }}
-          className="text-sm text-brown underline decoration-gold underline-offset-4"
+          className="text-sm text-plum underline decoration-rose underline-offset-4"
         >
           Clear all filters
         </button>

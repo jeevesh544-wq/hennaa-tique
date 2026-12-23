@@ -31,7 +31,7 @@ export default async function OrderPage({ params }: { params: Promise<{ orderNum
         </div>
       </div>
       {order.refunds.length > 0 && (
-        <p className="rounded-xl bg-cream px-4 py-3 text-sm">
+        <p className="rounded-xl bg-blush px-4 py-3 text-sm">
           Refund{order.refunds.length > 1 ? "s" : ""}: {order.refunds.map((r) => `₹${(r.amount / 100).toFixed(2)} (${r.status})`).join(", ")}. Online refunds reach your account in 5–7 business days.
         </p>
       )}

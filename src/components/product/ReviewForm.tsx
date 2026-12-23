@@ -18,7 +18,7 @@ export function ReviewForm({ productId, slug }: { productId: string; slug: strin
   if (!user) {
     return (
       <div className="card p-6 text-center text-sm">
-        <Link href={`/login?next=/product/${slug}`} className="font-medium text-brown underline decoration-gold underline-offset-4">
+        <Link href={`/login?next=/product/${slug}`} className="font-medium text-plum underline decoration-rose underline-offset-4">
           Sign in
         </Link>{" "}
         to write a review.
@@ -56,7 +56,7 @@ export function ReviewForm({ productId, slug }: { productId: string; slug: strin
             onMouseLeave={() => setHover(0)}
             onClick={() => setRating(i)}
           >
-            <Star size={26} className={(hover || rating) >= i ? "fill-gold text-gold" : "text-gold/30"} />
+            <Star size={26} className={(hover || rating) >= i ? "fill-rose text-rose" : "text-rose/30"} />
           </button>
         ))}
       </div>

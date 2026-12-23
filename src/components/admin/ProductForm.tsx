@@ -136,8 +136,8 @@ export function ProductForm({ initial, categories }: { initial: ProductFormValue
   return (
     <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
       <div className="space-y-6">
-        <section className="rounded-2xl border border-brown/10 bg-white p-5">
-          <h2 className="mb-4 font-display text-xl text-brown">Details</h2>
+        <section className="rounded-2xl border border-plum/10 bg-white p-5">
+          <h2 className="mb-4 font-display text-xl text-plum">Details</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <L htmlFor="name">Product name</L>
@@ -166,16 +166,16 @@ export function ProductForm({ initial, categories }: { initial: ProductFormValue
           </div>
         </section>
 
-        <section className="rounded-2xl border border-brown/10 bg-white p-5">
+        <section className="rounded-2xl border border-plum/10 bg-white p-5">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-display text-xl text-brown">Images</h2>
+            <h2 className="font-display text-xl text-plum">Images</h2>
             <span className="text-xs text-charcoal-400">First image is the main photo · JPG/PNG/WebP up to 5 MB</span>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {v.images.map((img, i) => (
-              <div key={img.url + i} className="group relative aspect-square overflow-hidden rounded-xl bg-cream">
+              <div key={img.url + i} className="group relative aspect-square overflow-hidden rounded-xl bg-blush">
                 <Image src={img.url} alt="" fill sizes="200px" className="object-cover" />
-                {i === 0 && <span className="absolute left-2 top-2 rounded-full bg-brown px-2 py-0.5 text-[10px] text-ivory">Main</span>}
+                {i === 0 && <span className="absolute left-2 top-2 rounded-full bg-plum px-2 py-0.5 text-[10px] text-ivory">Main</span>}
                 <div className="absolute inset-x-0 bottom-0 flex justify-between bg-gradient-to-t from-charcoal/70 p-2 opacity-0 transition group-hover:opacity-100">
                   <span className="flex gap-1">
                     <button type="button" onClick={() => moveImage(i, -1)} className="rounded bg-white/90 p-1" aria-label="Move left"><ArrowUp size={14} className="-rotate-90" /></button>
@@ -185,7 +185,7 @@ export function ProductForm({ initial, categories }: { initial: ProductFormValue
                 </div>
               </div>
             ))}
-            <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading} className="flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-brown/20 text-sm text-charcoal-400 transition hover:border-gold hover:text-brown">
+            <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading} className="flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-plum/20 text-sm text-charcoal-400 transition hover:border-rose hover:text-plum">
               {uploading ? <Upload className="animate-bounce" /> : <ImagePlus />}
               {uploading ? "Uploading…" : "Upload images"}
             </button>
@@ -208,9 +208,9 @@ export function ProductForm({ initial, categories }: { initial: ProductFormValue
           </div>
         </section>
 
-        <section className="rounded-2xl border border-brown/10 bg-white p-5">
+        <section className="rounded-2xl border border-plum/10 bg-white p-5">
           <div className="mb-2 flex items-center justify-between">
-            <h2 className="font-display text-xl text-brown">Variants</h2>
+            <h2 className="font-display text-xl text-plum">Variants</h2>
             <button type="button" className="btn-outline px-3 py-1.5 text-xs" onClick={() => set("variants", [...v.variants, { name: "", size: "", color: "", colorHex: "", sku: "", price: "", salePrice: "", stock: "0", isActive: true }])}>
               <Plus size={14} /> Add variant
             </button>
@@ -237,7 +237,7 @@ export function ProductForm({ initial, categories }: { initial: ProductFormValue
                       <td className="p-1"><input type="number" step="0.01" min="0" className="input w-24 px-2 py-1.5 text-xs" value={x.price} onChange={(e) => setVariant(i, { price: e.target.value })} /></td>
                       <td className="p-1"><input type="number" step="0.01" min="0" className="input w-24 px-2 py-1.5 text-xs" value={x.salePrice} onChange={(e) => setVariant(i, { salePrice: e.target.value })} /></td>
                       <td className="p-1"><input type="number" min="0" className="input w-20 px-2 py-1.5 text-xs" value={x.stock} onChange={(e) => setVariant(i, { stock: e.target.value })} /></td>
-                      <td className="p-1 text-center"><input type="checkbox" className="accent-brown" checked={x.isActive} onChange={(e) => setVariant(i, { isActive: e.target.checked })} /></td>
+                      <td className="p-1 text-center"><input type="checkbox" className="accent-plum" checked={x.isActive} onChange={(e) => setVariant(i, { isActive: e.target.checked })} /></td>
                       <td className="p-1"><button type="button" onClick={() => set("variants", v.variants.filter((_, j) => j !== i))} className="p-1 text-red-600" aria-label="Remove variant"><Trash2 size={14} /></button></td>
                     </tr>
                   ))}
@@ -249,8 +249,8 @@ export function ProductForm({ initial, categories }: { initial: ProductFormValue
       </div>
 
       <div className="space-y-6">
-        <section className="space-y-4 rounded-2xl border border-brown/10 bg-white p-5 xl:sticky xl:top-24">
-          <h2 className="font-display text-xl text-brown">Pricing & stock</h2>
+        <section className="space-y-4 rounded-2xl border border-plum/10 bg-white p-5 xl:sticky xl:top-24">
+          <h2 className="font-display text-xl text-plum">Pricing & stock</h2>
           <div className="grid grid-cols-2 gap-3">
             <div>
               <L htmlFor="price">Price (₹)</L>
@@ -287,7 +287,7 @@ export function ProductForm({ initial, categories }: { initial: ProductFormValue
               ] as const
             ).map(([k, l]) => (
               <label key={k} className="flex items-center gap-2">
-                <input type="checkbox" className="accent-brown" checked={v[k]} onChange={(e) => set(k, e.target.checked)} /> {l}
+                <input type="checkbox" className="accent-plum" checked={v[k]} onChange={(e) => set(k, e.target.checked)} /> {l}
               </label>
             ))}
           </div>

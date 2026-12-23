@@ -88,7 +88,7 @@ export function ProductPurchase({
                       onClick={() => pick(s, null)}
                       className={clsx(
                         "min-w-12 rounded-full border px-4 py-2 text-sm transition",
-                        variant?.size === s ? "border-brown bg-brown text-ivory" : "border-brown/20 bg-white hover:border-gold",
+                        variant?.size === s ? "border-plum bg-plum text-ivory" : "border-plum/20 bg-white hover:border-rose",
                         out && "line-through opacity-50",
                       )}
                     >
@@ -109,7 +109,7 @@ export function ProductPurchase({
                     onClick={() => pick(null, v.color)}
                     title={v.color ?? ""}
                     aria-label={v.color ?? ""}
-                    className={clsx("h-9 w-9 rounded-full ring-2 ring-offset-2 transition", variant?.color === v.color ? "ring-gold" : "ring-transparent hover:ring-gold/40")}
+                    className={clsx("h-9 w-9 rounded-full ring-2 ring-offset-2 transition", variant?.color === v.color ? "ring-rose" : "ring-transparent hover:ring-rose/40")}
                     style={{ background: v.colorHex ?? "#ccc" }}
                   />
                 ))}
@@ -126,7 +126,7 @@ export function ProductPurchase({
                     onClick={() => (setVariantId(v.id), setQty(1))}
                     className={clsx(
                       "rounded-full border px-4 py-2 text-sm transition",
-                      variantId === v.id ? "border-brown bg-brown text-ivory" : "border-brown/20 bg-white hover:border-gold",
+                      variantId === v.id ? "border-plum bg-plum text-ivory" : "border-plum/20 bg-white hover:border-rose",
                       v.stock <= 0 && "line-through opacity-50",
                     )}
                   >
@@ -139,7 +139,7 @@ export function ProductPurchase({
         </div>
       )}
 
-      <p className={clsx("text-sm font-medium", stock <= 0 ? "text-red-600" : stock <= 5 ? "text-gold-700" : "text-forest")}>
+      <p className={clsx("text-sm font-medium", stock <= 0 ? "text-red-600" : stock <= 5 ? "text-rose-700" : "text-forest")}>
         {stock <= 0 ? "Out of stock" : stock <= 5 ? `Only ${stock} left — order soon` : "In stock, ready to ship"}
       </p>
 
@@ -149,7 +149,7 @@ export function ProductPurchase({
           <ShoppingBag size={18} /> Add to Cart
         </button>
         <button
-          className={clsx("grid h-12 w-12 place-items-center rounded-full border transition", wished ? "border-red-200 bg-red-50 text-red-500" : "border-brown/20 text-brown hover:border-gold")}
+          className={clsx("grid h-12 w-12 place-items-center rounded-full border transition", wished ? "border-red-200 bg-red-50 text-red-500" : "border-plum/20 text-plum hover:border-rose")}
           onClick={async () => {
             if ((await toggle(product.id)) === "login") router.push(`/login?next=/product/${product.slug}`);
           }}
@@ -160,7 +160,7 @@ export function ProductPurchase({
         </button>
       </div>
       <button
-        className="btn-gold w-full py-4"
+        className="btn-rose w-full py-4"
         disabled={stock <= 0}
         onClick={() => {
           if (doAdd()) {
@@ -173,10 +173,10 @@ export function ProductPurchase({
       </button>
       {error && <p className="text-sm text-red-600">{error}</p>}
 
-      <div className="grid grid-cols-3 gap-3 border-t border-brown/10 pt-6 text-center text-xs text-charcoal-400">
-        <span className="flex flex-col items-center gap-2"><Truck className="text-gold-700" size={20} /> Free shipping over ₹999</span>
-        <span className="flex flex-col items-center gap-2"><RotateCcw className="text-gold-700" size={20} /> Easy returns on nails</span>
-        <span className="flex flex-col items-center gap-2"><ShieldCheck className="text-gold-700" size={20} /> Secure checkout</span>
+      <div className="grid grid-cols-3 gap-3 border-t border-plum/10 pt-6 text-center text-xs text-charcoal-400">
+        <span className="flex flex-col items-center gap-2"><Truck className="text-rose-700" size={20} /> Free shipping over ₹999</span>
+        <span className="flex flex-col items-center gap-2"><RotateCcw className="text-rose-700" size={20} /> Easy returns on nails</span>
+        <span className="flex flex-col items-center gap-2"><ShieldCheck className="text-rose-700" size={20} /> Secure checkout</span>
       </div>
     </div>
   );

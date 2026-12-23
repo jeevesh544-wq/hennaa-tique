@@ -20,7 +20,7 @@ function BannerFields({ b }: { b?: Banner }) {
       <input name="image" defaultValue={b?.image ?? ""} placeholder="Image URL (upload via a product, or Cloudinary URL)" className="input py-2 sm:col-span-2" />
       <input name="sortOrder" type="number" defaultValue={b?.sortOrder ?? 0} className="input py-2" aria-label="Sort order" />
       <input type="hidden" name="position" value="promo" />
-      <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="isActive" defaultChecked={b?.isActive ?? true} className="accent-brown" /> Active</label>
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="isActive" defaultChecked={b?.isActive ?? true} className="accent-plum" /> Active</label>
     </div>
   );
 }
@@ -34,7 +34,7 @@ function TestimonialFields({ t }: { t?: Testimonial }) {
       <input name="rating" type="number" min={1} max={5} defaultValue={t?.rating ?? 5} className="input py-2" aria-label="Rating" />
       <input name="sortOrder" type="number" defaultValue={t?.sortOrder ?? 0} className="input py-2" aria-label="Sort order" />
       <textarea name="quote" defaultValue={t?.quote} placeholder="What they said" className="input min-h-20 py-2 sm:col-span-3" required />
-      <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="isActive" defaultChecked={t?.isActive ?? true} className="accent-brown" /> Show</label>
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="isActive" defaultChecked={t?.isActive ?? true} className="accent-plum" /> Show</label>
     </div>
   );
 }
@@ -61,15 +61,15 @@ export default async function ContentPage() {
       </Panel>
 
       <Panel title="Offer banners">
-        <ActionForm action={saveBanner} resetOnSuccess className="mb-6 space-y-3 rounded-xl bg-cream/40 p-3">
-          <p className="text-sm font-medium text-brown">New banner</p>
+        <ActionForm action={saveBanner} resetOnSuccess className="mb-6 space-y-3 rounded-xl bg-blush/40 p-3">
+          <p className="text-sm font-medium text-plum">New banner</p>
           <BannerFields />
           <Submit>Add banner</Submit>
         </ActionForm>
         <div className="space-y-4">
           {banners.map((b) => (
-            <div key={b.id} className="flex gap-4 rounded-xl border border-brown/10 p-3">
-              <span className="relative hidden h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-cream sm:block">{b.image && <Image src={b.image} alt="" fill sizes="96px" className="object-cover" />}</span>
+            <div key={b.id} className="flex gap-4 rounded-xl border border-plum/10 p-3">
+              <span className="relative hidden h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-blush sm:block">{b.image && <Image src={b.image} alt="" fill sizes="96px" className="object-cover" />}</span>
               <div className="flex-1">
                 <ActionForm action={saveBanner} className="space-y-2">
                   <BannerFields b={b} />
@@ -86,14 +86,14 @@ export default async function ContentPage() {
       </Panel>
 
       <Panel title="Testimonials">
-        <ActionForm action={saveTestimonial} resetOnSuccess className="mb-6 space-y-3 rounded-xl bg-cream/40 p-3">
-          <p className="text-sm font-medium text-brown">New testimonial</p>
+        <ActionForm action={saveTestimonial} resetOnSuccess className="mb-6 space-y-3 rounded-xl bg-blush/40 p-3">
+          <p className="text-sm font-medium text-plum">New testimonial</p>
           <TestimonialFields />
           <Submit>Add testimonial</Submit>
         </ActionForm>
         <div className="space-y-4">
           {testimonials.map((t) => (
-            <div key={t.id} className="rounded-xl border border-brown/10 p-3">
+            <div key={t.id} className="rounded-xl border border-plum/10 p-3">
               <ActionForm action={saveTestimonial} className="space-y-2">
                 <TestimonialFields t={t} />
                 <Submit variant="outline">Save</Submit>

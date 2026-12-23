@@ -48,7 +48,7 @@ export async function payWithRazorpay(launch: RazorpayLaunch, onFailedAttempt?: 
       description: "Henna & Press-On Nails",
       image: `${window.location.origin}/brand/logo.png`,
       prefill: { ...launch.prefill, ...(launch.method ? { method: launch.method } : {}) },
-      theme: { color: "#5C3A21" },
+      theme: { color: "#7A1452" },
       retry: { enabled: true, max_count: 3 },
       modal: { ondismiss: () => resolve("dismissed"), confirm_close: true },
       handler: async (resp: RazorpayResponse) => {

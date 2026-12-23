@@ -14,8 +14,8 @@ export default async function StoreLayout({ children }: { children: React.ReactN
     <>
       <SmoothScroll />
       {settings.homepage.announcement && (
-        <div className="bg-brown py-2 text-center text-[11px] uppercase tracking-[0.2em] text-cream">
-          <span className="text-gold">✦</span> {settings.homepage.announcement} <span className="text-gold">✦</span>
+        <div className="bg-plum py-2 text-center text-[11px] uppercase tracking-[0.2em] text-blush">
+          <span className="text-rose">✦</span> {settings.homepage.announcement} <span className="text-rose">✦</span>
         </div>
       )}
       <Header categories={categories} />

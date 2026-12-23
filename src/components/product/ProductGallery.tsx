@@ -18,7 +18,7 @@ export function ProductGallery({ images, name }: { images: { url: string; alt: s
           <button
             key={img.url + i}
             onClick={() => setActive(i)}
-            className={clsx("relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-cream ring-2 transition", i === active ? "ring-gold" : "ring-transparent hover:ring-gold/40")}
+            className={clsx("relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-blush ring-2 transition", i === active ? "ring-rose" : "ring-transparent hover:ring-rose/40")}
             aria-label={`Show image ${i + 1}`}
           >
             <Image src={img.url} alt="" fill sizes="80px" className="object-cover" />
@@ -27,7 +27,7 @@ export function ProductGallery({ images, name }: { images: { url: string; alt: s
       </div>
       <Tilt className="flex-1" max={5}>
         <div
-          className="relative aspect-square cursor-zoom-in overflow-hidden rounded-[2rem] bg-cream shadow-luxe"
+          className="relative aspect-square cursor-zoom-in overflow-hidden rounded-[2rem] bg-blush shadow-luxe"
           onMouseMove={(e) => {
             const r = e.currentTarget.getBoundingClientRect();
             setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });

@@ -5,23 +5,26 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        brown: { DEFAULT: "#5C3A21", 50: "#F6EFE9", 100: "#E9D9CB", 300: "#A57C5C", 700: "#4A2E1A", 900: "#2E1C0F" },
-        gold: { DEFAULT: "#D4AF37", 50: "#FBF6E4", 100: "#F4E7B5", 300: "#E3C96E", 600: "#B8952A", 700: "#94771F" },
-        cream: { DEFAULT: "#F5E9DA", 50: "#FBF6EF", 200: "#EEDDC6" },
-        forest: { DEFAULT: "#2E4A3D", 50: "#E7EEEA", 300: "#5E7F6F", 700: "#1F3329" },
+        // Colours taken from the Hennaa Tique logo
+        plum: { DEFAULT: "#7A1452", 50: "#FAF0F5", 100: "#F1D7E4", 300: "#B4668F", 700: "#5E0F3F", 900: "#3A0827" },
+        rose: { DEFAULT: "#E26C9C", 50: "#FDF1F6", 100: "#F9D7E5", 300: "#EE9DBE", 600: "#CC5384", 700: "#A8396A" },
+        blush: { DEFAULT: "#F9E9F0", 50: "#FDF7FA", 200: "#F2D6E3" },
+        wine: { DEFAULT: "#4A1236", 50: "#F3E8EE", 300: "#8A5577", 700: "#320A23" },
+        // Green kept only for success messages
+        forest: { DEFAULT: "#2E6B4F", 50: "#E7F1EC", 300: "#5E9A7E", 700: "#1F4A36" },
         charcoal: { DEFAULT: "#2C2C2C", 400: "#6B6B6B", 300: "#9A9A9A" },
-        ivory: "#FFFDF9",
+        ivory: "#FFFCFD",
       },
       fontFamily: {
         display: ["var(--font-playfair)", "Georgia", "serif"],
         sans: ["var(--font-poppins)", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        luxe: "0 20px 50px -20px rgba(92, 58, 33, 0.35)",
-        glow: "0 0 0 1px rgba(212, 175, 55, 0.35), 0 12px 40px -12px rgba(212, 175, 55, 0.45)",
+        luxe: "0 20px 50px -20px rgba(122, 20, 82, 0.30)",
+        glow: "0 0 0 1px rgba(226, 108, 156, 0.35), 0 12px 40px -12px rgba(226, 108, 156, 0.45)",
       },
       backgroundImage: {
-        "gold-sheen": "linear-gradient(120deg, #B8952A 0%, #F4E7B5 45%, #D4AF37 60%, #94771F 100%)",
+        "rose-sheen": "linear-gradient(120deg, #9A2A6B 0%, #E26C9C 45%, #C24A80 60%, #7A1452 100%)",
       },
       keyframes: {
         shimmer: { "0%": { backgroundPosition: "-200% 0" }, "100%": { backgroundPosition: "200% 0" } },

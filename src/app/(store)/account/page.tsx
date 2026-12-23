@@ -25,7 +25,7 @@ export default async function AccountPage() {
           ["Saved addresses", addrCount, "/account/addresses"],
         ].map(([l, n, h]) => (
           <Link key={l as string} href={h as string} className="card p-6 transition hover:-translate-y-1 hover:shadow-luxe">
-            <p className="font-display text-4xl text-brown">{n as number}</p>
+            <p className="font-display text-4xl text-plum">{n as number}</p>
             <p className="text-xs uppercase tracking-widest text-charcoal-400">{l as string}</p>
           </Link>
         ))}
@@ -34,22 +34,22 @@ export default async function AccountPage() {
       <section className="card p-6">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-2xl">Recent orders</h2>
-          <Link href="/account/orders" className="text-sm text-brown underline decoration-gold underline-offset-4">
+          <Link href="/account/orders" className="text-sm text-plum underline decoration-rose underline-offset-4">
             View all
           </Link>
         </div>
         {orders.length === 0 ? (
           <p className="text-sm text-charcoal-400">
-            No orders yet. <Link href="/shop" className="text-brown underline">Start shopping</Link>
+            No orders yet. <Link href="/shop" className="text-plum underline">Start shopping</Link>
           </p>
         ) : (
-          <ul className="divide-y divide-brown/10">
+          <ul className="divide-y divide-plum/10">
             {orders.map((o) => (
               <li key={o.id}>
-                <Link href={`/account/orders/${o.orderNumber}`} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm hover:text-brown">
+                <Link href={`/account/orders/${o.orderNumber}`} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm hover:text-plum">
                   <span className="font-medium">{o.orderNumber}</span>
                   <span className="text-charcoal-400">{formatDate(o.createdAt)}</span>
-                  <Badge tone="brown">{ORDER_STATUS_LABEL[o.status]}</Badge>
+                  <Badge tone="plum">{ORDER_STATUS_LABEL[o.status]}</Badge>
                   <span className="font-medium">{formatMoney(o.total)}</span>
                 </Link>
               </li>

@@ -13,7 +13,7 @@ export function RetryPaymentButton({ orderNumber }: { orderNumber: string }) {
   return (
     <div>
       <button
-        className="btn-gold"
+        className="btn-rose"
         disabled={busy}
         onClick={async () => {
           setBusy(true);

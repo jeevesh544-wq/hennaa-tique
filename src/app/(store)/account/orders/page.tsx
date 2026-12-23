@@ -28,18 +28,18 @@ export default async function OrdersPage() {
         <Link key={o.id} href={`/account/orders/${o.orderNumber}`} className="card block p-5 transition hover:-translate-y-0.5 hover:shadow-luxe">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="font-medium text-brown">{o.orderNumber}</p>
+              <p className="font-medium text-plum">{o.orderNumber}</p>
               <p className="text-xs text-charcoal-400">Placed {formatDate(o.createdAt)}</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Badge tone="brown">{ORDER_STATUS_LABEL[o.status]}</Badge>
+              <Badge tone="plum">{ORDER_STATUS_LABEL[o.status]}</Badge>
               <Badge tone={paymentTone(o.paymentStatus) as "green"}>{PAYMENT_STATUS_LABEL[o.paymentStatus]}</Badge>
             </div>
-            <p className="font-display text-xl text-brown">{formatMoney(o.total)}</p>
+            <p className="font-display text-xl text-plum">{formatMoney(o.total)}</p>
           </div>
           <div className="mt-4 flex gap-2">
             {o.items.map((i) => (
-              <span key={i.id} className="relative h-14 w-14 overflow-hidden rounded-xl bg-cream" title={i.name}>
+              <span key={i.id} className="relative h-14 w-14 overflow-hidden rounded-xl bg-blush" title={i.name}>
                 {i.image && <Image src={i.image} alt={i.name} fill sizes="56px" className="object-cover" />}
               </span>
             ))}

@@ -12,10 +12,11 @@ import random
 OUT = os.path.join(os.path.dirname(__file__), "..", "public", "products")
 os.makedirs(OUT, exist_ok=True)
 
-GOLD = "#D4AF37"
-BROWN = "#5C3A21"
-CREAM = "#F5E9DA"
-GREEN = "#2E4A3D"
+# Theme colours from the Hennaa Tique logo (names kept for the drawing code below)
+GOLD = "#E59AB8"   # rose-gold accent
+BROWN = "#7A1452"  # plum
+CREAM = "#F9E9F0"  # blush
+GREEN = "#4A1236"  # wine
 
 # slug, kind, (base colour, accent colour), finish
 PRODUCTS = [
@@ -87,12 +88,12 @@ def wrap(content, bg1, bg2, rng, deco_colour=GOLD):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
 <defs>
   <radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="{bg1}"/><stop offset="1" stop-color="{bg2}"/></radialGradient>
-  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8952A"/><stop offset=".45" stop-color="#F4E7B5"/><stop offset=".6" stop-color="#D4AF37"/><stop offset="1" stop-color="#94771F"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A8396A"/><stop offset=".45" stop-color="#F9D7E5"/><stop offset=".6" stop-color="#E26C9C"/><stop offset="1" stop-color="#7A1452"/></linearGradient>
   <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
 </defs>
 <rect width="800" height="800" fill="url(#bg)"/>
 {mehndi_backdrop(rng, deco_colour, 0.12)}
-<ellipse cx="400" cy="660" rx="250" ry="34" fill="#5C3A21" opacity=".22" filter="url(#soft)"/>
+<ellipse cx="400" cy="660" rx="250" ry="34" fill="#7A1452" opacity=".18" filter="url(#soft)"/>
 {content}
 </svg>'''
 
@@ -249,7 +250,7 @@ def powder_art(base, accent, layout):
 def build(slug, kind, colours, finish, layout):
     base, accent = colours
     rng = random.Random(f"{slug}-{layout}")
-    bgs = [(CREAM, "#EEDDC6"), ("#FFFDF9", "#F0E2CF")] if layout == 1 else [("#F3E6E6", "#E8D2D0"), ("#EEF1EA", "#D9E2D7")]
+    bgs = [(CREAM, "#F2D6E3"), ("#FFFCFD", "#F6E0EA")] if layout == 1 else [("#FBEFF4", "#EFD3E0"), ("#F7EEF5", "#E6D3E3")]
     bg1, bg2 = bgs[rng.randint(0, 1)]
     if kind == "cone":
         content = cone(base, accent, 400, 400, -28 if layout == 1 else 24, 1.15, "m")

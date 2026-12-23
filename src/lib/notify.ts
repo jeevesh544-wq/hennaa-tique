@@ -20,13 +20,13 @@ function getTransport() {
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 function layout(title: string, body: string) {
-  return `<!doctype html><html><body style="margin:0;background:#F5E9DA;font-family:Helvetica,Arial,sans-serif;color:#2C2C2C">
+  return `<!doctype html><html><body style="margin:0;background:#F9E9F0;font-family:Helvetica,Arial,sans-serif;color:#2C2C2C">
   <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 12px">
-  <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFDF9;border-radius:16px;overflow:hidden">
+  <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFCFD;border-radius:16px;overflow:hidden">
     <tr><td align="center" style="padding:28px 24px 8px"><img src="${SITE}/brand/logo.png" width="120" alt="Hennaa Tique" style="display:block"/></td></tr>
-    <tr><td style="padding:8px 32px 0"><h1 style="font-family:Georgia,serif;color:#5C3A21;font-size:24px;margin:0 0 12px">${esc(title)}</h1></td></tr>
+    <tr><td style="padding:8px 32px 0"><h1 style="font-family:Georgia,serif;color:#7A1452;font-size:24px;margin:0 0 12px">${esc(title)}</h1></td></tr>
     <tr><td style="padding:0 32px 28px;font-size:15px;line-height:1.6">${body}</td></tr>
-    <tr><td style="background:#2E4A3D;color:#F5E9DA;padding:16px 32px;font-size:12px" align="center">Hennaa Tique · <a href="${SITE}" style="color:#D4AF37">HennaaTique.com</a></td></tr>
+    <tr><td style="background:#4A1236;color:#F9E9F0;padding:16px 32px;font-size:12px" align="center">Hennaa Tique · <a href="${SITE}" style="color:#E26C9C">HennaaTique.com</a></td></tr>
   </table></td></tr></table></body></html>`;
 }
 
@@ -69,7 +69,7 @@ function itemsTable(items: OrderItem[]) {
   return `<table width="100%" cellpadding="6" style="border-collapse:collapse;font-size:14px;margin:12px 0">${items
     .map(
       (i) =>
-        `<tr style="border-bottom:1px solid #EEDDC6"><td>${esc(i.name)}${i.variantName ? ` <span style="color:#6B6B6B">(${esc(i.variantName)})</span>` : ""} × ${i.quantity}</td><td align="right">${formatMoney(i.lineTotal)}</td></tr>`,
+        `<tr style="border-bottom:1px solid #F2D6E3"><td>${esc(i.name)}${i.variantName ? ` <span style="color:#6B6B6B">(${esc(i.variantName)})</span>` : ""} × ${i.quantity}</td><td align="right">${formatMoney(i.lineTotal)}</td></tr>`,
     )
     .join("")}</table>`;
 }
@@ -87,7 +87,7 @@ export async function notifyOrderPlaced(order: Order & { items: OrderItem[] }) {
     `<p>Hi ${esc(order.customerName)},</p><p>Your order <b>${order.orderNumber}</b> has been confirmed. ${payLine}</p>
      ${itemsTable(order.items)}
      <p style="text-align:right">Discount: −${formatMoney(order.discount)}<br/>Delivery: ${formatMoney(order.shippingFee + order.codFee)}<br/><b>Total: ${formatMoney(order.total)}</b></p>
-     <p><a href="${link}" style="background:#5C3A21;color:#FFFDF9;padding:12px 22px;border-radius:999px;text-decoration:none">Track your order</a></p>`,
+     <p><a href="${link}" style="background:#7A1452;color:#FFFCFD;padding:12px 22px;border-radius:999px;text-decoration:none">Track your order</a></p>`,
   );
   await sendSms(order.phone, `Hennaa Tique: your order ${order.orderNumber} (${formatMoney(order.total)}) is confirmed. Track: ${link}`);
   if (process.env.ADMIN_NOTIFY_EMAIL) {
@@ -121,7 +121,7 @@ export async function notifyPasswordReset(email: string, link: string, isAdmin =
     isAdmin ? "Reset your Hennaa Tique admin password" : "Reset your Hennaa Tique password",
     "Reset your password",
     `<p>We received a request to reset your password. This link is valid for 1 hour and can be used once.</p>
-     <p><a href="${link}" style="background:#5C3A21;color:#FFFDF9;padding:12px 22px;border-radius:999px;text-decoration:none">Choose a new password</a></p>
+     <p><a href="${link}" style="background:#7A1452;color:#FFFCFD;padding:12px 22px;border-radius:999px;text-decoration:none">Choose a new password</a></p>
      <p style="color:#6B6B6B;font-size:13px">If you did not ask for this, you can ignore this email — your password will not change.</p>`,
   );
 }

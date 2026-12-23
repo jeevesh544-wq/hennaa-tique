@@ -26,9 +26,9 @@ export function OrderTimeline({ status, events, cod = false }: { status: string;
 
   return (
     <div className="relative">
-      <div className="absolute left-5 top-5 h-[calc(100%-2.5rem)] w-0.5 bg-cream-200 sm:left-[8.33%] sm:right-[8.33%] sm:top-5 sm:h-0.5 sm:w-auto" aria-hidden />
-      <div className="absolute left-5 top-5 w-0.5 bg-gold transition-all duration-1000 sm:hidden" style={{ height: `calc(${pct} * (100% - 2.5rem))` }} aria-hidden />
-      <div className="absolute top-5 hidden h-0.5 bg-gold transition-all duration-1000 sm:block" style={{ left: "8.33%", width: `calc(${pct} * 83.33%)` }} aria-hidden />
+      <div className="absolute left-5 top-5 h-[calc(100%-2.5rem)] w-0.5 bg-blush-200 sm:left-[8.33%] sm:right-[8.33%] sm:top-5 sm:h-0.5 sm:w-auto" aria-hidden />
+      <div className="absolute left-5 top-5 w-0.5 bg-rose transition-all duration-1000 sm:hidden" style={{ height: `calc(${pct} * (100% - 2.5rem))` }} aria-hidden />
+      <div className="absolute top-5 hidden h-0.5 bg-rose transition-all duration-1000 sm:block" style={{ left: "8.33%", width: `calc(${pct} * 83.33%)` }} aria-hidden />
       <ol className="relative grid gap-6 sm:grid-cols-6 sm:gap-2">
       {TRACKING_STEPS.map((s, i) => {
         const done = i <= reached;
@@ -40,12 +40,12 @@ export function OrderTimeline({ status, events, cod = false }: { status: string;
               initial={{ scale: 0.6, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: i * 0.12 }}
-              className={clsx("grid h-10 w-10 shrink-0 place-items-center rounded-full ring-4 ring-ivory", done ? "bg-gold text-brown-900" : "bg-cream text-charcoal-300", i === reached && "shadow-glow")}
+              className={clsx("grid h-10 w-10 shrink-0 place-items-center rounded-full ring-4 ring-ivory", done ? "bg-rose text-plum-900" : "bg-blush text-charcoal-300", i === reached && "shadow-glow")}
             >
               {done && i < reached ? <Check size={18} /> : <Icon size={18} />}
             </motion.span>
             <div>
-              <p className={clsx("text-sm font-medium", done ? "text-brown" : "text-charcoal-300")}>{cod && s === "PAYMENT_CONFIRMED" ? "Order Confirmed" : ORDER_STATUS_LABEL[s]}</p>
+              <p className={clsx("text-sm font-medium", done ? "text-plum" : "text-charcoal-300")}>{cod && s === "PAYMENT_CONFIRMED" ? "Order Confirmed" : ORDER_STATUS_LABEL[s]}</p>
               {ev && <p className="text-xs text-charcoal-400">{formatDate(ev.createdAt, true)}</p>}
               {ev?.note && <p className="text-xs text-charcoal-400">{ev.note}</p>}
             </div>

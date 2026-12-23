@@ -24,7 +24,7 @@ function CategoryFields({ c, parents }: { c?: Cat; parents: { id: string; name: 
       <input name="sortOrder" type="number" defaultValue={c?.sortOrder ?? 0} className="input py-2 sm:col-span-1" aria-label="Sort order" />
       <input name="description" defaultValue={c?.description ?? ""} placeholder="Description (shown on collection page)" className="input py-2 sm:col-span-3" />
       <input name="image" defaultValue={c?.image ?? ""} placeholder="Image URL (optional)" className="input py-2 sm:col-span-2" />
-      <label className="flex items-center gap-2 text-sm sm:col-span-1"><input type="checkbox" name="isActive" defaultChecked={c?.isActive ?? true} className="accent-brown" /> Active</label>
+      <label className="flex items-center gap-2 text-sm sm:col-span-1"><input type="checkbox" name="isActive" defaultChecked={c?.isActive ?? true} className="accent-plum" /> Active</label>
     </div>
   );
 }
@@ -47,12 +47,12 @@ export default async function CategoriesPage() {
       {roots.map((r) => (
         <Panel key={r.id} title={r.name} action={<Badge tone={r.isActive ? "green" : "grey"}>{r.isActive ? "Active" : "Hidden"}</Badge>}>
           <div className="space-y-4">
-            <ActionForm action={saveCategory} className="space-y-2 rounded-xl bg-cream/40 p-3">
+            <ActionForm action={saveCategory} className="space-y-2 rounded-xl bg-blush/40 p-3">
               <CategoryFields c={r} parents={parents} />
               <Submit variant="outline">Save</Submit>
             </ActionForm>
             {cats.filter((c) => c.parentId === r.id).map((c) => (
-              <div key={c.id} className="rounded-xl border border-brown/10 p-3">
+              <div key={c.id} className="rounded-xl border border-plum/10 p-3">
                 <p className="mb-2 text-xs text-charcoal-400">{c._count.products} products</p>
                 <ActionForm action={saveCategory} className="space-y-2">
                   <CategoryFields c={c} parents={parents} />

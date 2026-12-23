@@ -52,7 +52,7 @@ export default async function HomePage() {
       <Hero headline={homepage.heroHeadline} subheadline={homepage.heroSubheadline} />
 
       {/* Trust bar */}
-      <section className="border-y border-brown/10 bg-ivory">
+      <section className="border-y border-plum/10 bg-ivory">
         <div className="container-lux grid grid-cols-2 gap-6 py-6 md:grid-cols-4">
           {[
             [Leaf, "100% Organic", "No PPD, no chemicals"],
@@ -63,11 +63,11 @@ export default async function HomePage() {
             const I = Icon as typeof Leaf;
             return (
               <div key={t as string} className="flex items-center gap-3">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-cream text-gold-700">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-blush text-rose-700">
                   <I size={20} />
                 </span>
                 <span>
-                  <span className="block text-sm font-medium text-brown">{t as string}</span>
+                  <span className="block text-sm font-medium text-plum">{t as string}</span>
                   <span className="text-xs text-charcoal-400">{s as string}</span>
                 </span>
               </div>
@@ -82,11 +82,11 @@ export default async function HomePage() {
       </section>
 
       {/* Brand intro */}
-      <section className="relative overflow-hidden bg-cream py-20">
+      <section className="relative overflow-hidden bg-blush py-20">
         <div className="pointer-events-none absolute inset-0 bg-mehndi opacity-50" />
         <div className="container-lux relative grid items-center gap-12 md:grid-cols-2">
           <Reveal className="relative mx-auto aspect-square w-full max-w-md">
-            <div className="absolute inset-0 rotate-6 rounded-[3rem] bg-gold/20" />
+            <div className="absolute inset-0 rotate-6 rounded-[3rem] bg-rose/20" />
             <div className="absolute inset-0 -rotate-3 overflow-hidden rounded-[3rem] bg-ivory shadow-luxe">
               <Image src="/brand/logo.png" alt="Hennaa Tique logo" fill sizes="400px" className="object-contain p-10" />
             </div>
@@ -122,7 +122,7 @@ export default async function HomePage() {
       )}
 
       {best.length > 0 && (
-        <section className="bg-gradient-to-b from-ivory to-cream/60 py-20">
+        <section className="bg-gradient-to-b from-ivory to-blush/60 py-20">
           <div className="container-lux">
             <SectionHeading
               eyebrow="Loved by thousands"
@@ -154,7 +154,7 @@ export default async function HomePage() {
       </section>
 
       {testimonials.length > 0 && (
-        <section className="bg-cream py-20">
+        <section className="bg-blush py-20">
           <div className="container-lux">
             <SectionHeading eyebrow="Kind words" title="What our customers say" />
           </div>
@@ -168,10 +168,10 @@ export default async function HomePage() {
       </section>
 
       <section className="container-lux">
-        <Reveal className="relative overflow-hidden rounded-[2.5rem] bg-brown px-8 py-14 text-center text-ivory shadow-luxe md:px-16">
+        <Reveal className="relative overflow-hidden rounded-[2.5rem] bg-plum px-8 py-14 text-center text-ivory shadow-luxe md:px-16">
           <div className="pointer-events-none absolute inset-0 bg-mehndi opacity-30" />
           <div className="relative">
-            <p className="eyebrow text-gold-100">Newsletter</p>
+            <p className="eyebrow text-rose-100">Newsletter</p>
             <h2 className="mt-2 text-3xl text-ivory md:text-4xl">Be the first to know</h2>
             <p className="mx-auto mt-3 max-w-lg text-sm text-ivory/80">Early access to new collections, bridal guides and subscriber-only offers. No spam, ever.</p>
             <div className="mt-8 flex justify-center">

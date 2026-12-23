@@ -29,7 +29,7 @@ export async function ShopView({ query, rootSlug, title, subtitle, eyebrow }: { 
           </Suspense>
           {query.q && (
             <p className="mb-4 text-sm text-charcoal-400">
-              Results for <span className="font-medium text-brown">“{query.q}”</span>
+              Results for <span className="font-medium text-plum">“{query.q}”</span>
             </p>
           )}
           {result.products.length === 0 ? (
@@ -58,7 +58,7 @@ export async function ShopView({ query, rootSlug, title, subtitle, eyebrow }: { 
                   key={n}
                   href={pageHref(n)}
                   aria-current={n === result.page ? "page" : undefined}
-                  className={`grid h-10 w-10 place-items-center rounded-full text-sm transition ${n === result.page ? "bg-brown text-ivory" : "bg-white text-brown ring-1 ring-brown/15 hover:ring-gold"}`}
+                  className={`grid h-10 w-10 place-items-center rounded-full text-sm transition ${n === result.page ? "bg-plum text-ivory" : "bg-white text-plum ring-1 ring-plum/15 hover:ring-rose"}`}
                 >
                   {n}
                 </Link>

@@ -13,12 +13,12 @@ function useMehndiTexture() {
     c.height = 512;
     const g = c.getContext("2d")!;
     const grad = g.createLinearGradient(0, 0, 512, 0);
-    grad.addColorStop(0, "#4A2E1A");
-    grad.addColorStop(0.5, "#7A4C2C");
-    grad.addColorStop(1, "#4A2E1A");
+    grad.addColorStop(0, "#5E0F3F");
+    grad.addColorStop(0.5, "#9A2A6B");
+    grad.addColorStop(1, "#5E0F3F");
     g.fillStyle = grad;
     g.fillRect(0, 0, 512, 512);
-    g.strokeStyle = "#D4AF37";
+    g.strokeStyle = "#F9D7E5";
     g.lineWidth = 3;
     for (let row = 0; row < 6; row++) {
       const y = 40 + row * 85;
@@ -29,7 +29,7 @@ function useMehndiTexture() {
         g.stroke();
         g.beginPath();
         g.arc(x, y, 6, 0, Math.PI * 2);
-        g.fillStyle = "#D4AF37";
+        g.fillStyle = "#F9D7E5";
         g.fill();
         for (let p = 0; p < 8; p++) {
           const a = (p / 8) * Math.PI * 2;
@@ -65,21 +65,21 @@ function HennaCone(props: ThreeElements["group"]) {
   return (
     <group {...props}>
       <mesh geometry={geometry} castShadow>
-        <meshPhysicalMaterial map={tex ?? undefined} color="#ffffff" roughness={0.35} clearcoat={0.8} clearcoatRoughness={0.25} sheen={0.4} sheenColor="#F4E7B5" />
+        <meshPhysicalMaterial map={tex ?? undefined} color="#ffffff" roughness={0.35} clearcoat={0.8} clearcoatRoughness={0.25} sheen={0.4} sheenColor="#F9D7E5" />
       </mesh>
-      {/* gold band */}
+      {/* rose-gold band */}
       <mesh position={[0, 1.38, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.63, 0.07, 24, 96]} />
-        <meshStandardMaterial color="#D4AF37" metalness={1} roughness={0.18} />
+        <meshStandardMaterial color="#E59AB8" metalness={1} roughness={0.18} />
       </mesh>
       {/* cellophane twist */}
       <mesh position={[0, 1.7, 0]}>
         <coneGeometry args={[0.6, 0.6, 48, 1, true]} />
-        <meshPhysicalMaterial color="#FFF7E6" transmission={0.7} thickness={0.2} roughness={0.15} transparent opacity={0.65} side={THREE.DoubleSide} />
+        <meshPhysicalMaterial color="#FFF0F6" transmission={0.7} thickness={0.2} roughness={0.15} transparent opacity={0.65} side={THREE.DoubleSide} />
       </mesh>
       <mesh position={[0, 0.3, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.47, 0.025, 16, 96]} />
-        <meshStandardMaterial color="#F4E7B5" metalness={0.9} roughness={0.25} />
+        <meshStandardMaterial color="#F9D7E5" metalness={0.9} roughness={0.25} />
       </mesh>
     </group>
   );
@@ -124,7 +124,7 @@ function Nail({ color, metal = 0, shape = "almond", tip, ...props }: { color: st
       </mesh>
       {tip && (
         <mesh position={[0, 0.62, 0.035]} scale={[0.85, 0.35, 1]} geometry={geo}>
-          <meshStandardMaterial color="#D4AF37" metalness={1} roughness={0.12} />
+          <meshStandardMaterial color="#E59AB8" metalness={1} roughness={0.12} />
         </mesh>
       )}
     </group>
@@ -155,12 +155,12 @@ export default function HeroScene({ reduced = false }: { reduced?: boolean }) {
   return (
     <Canvas shadows dpr={[1, 2]} camera={{ position: [0, 0.3, 8], fov: 35 }} gl={{ antialias: true, alpha: true }}>
       <ambientLight intensity={0.5} />
-      <directionalLight position={[4, 6, 5]} intensity={2.2} color="#FFF3DC" castShadow />
-      <spotLight position={[-6, 4, 3]} angle={0.5} penumbra={1} intensity={60} color="#D4AF37" />
+      <directionalLight position={[4, 6, 5]} intensity={2.2} color="#FFF1F6" castShadow />
+      <spotLight position={[-6, 4, 3]} angle={0.5} penumbra={1} intensity={60} color="#E26C9C" />
       <Environment resolution={256}>
-        <Lightformer form="rect" intensity={3} color="#FFF4E0" position={[0, 5, -5]} scale={[10, 4, 1]} />
-        <Lightformer form="ring" intensity={2} color="#D4AF37" position={[-5, 1, 2]} scale={3} />
-        <Lightformer form="rect" intensity={1.5} color="#F5E9DA" position={[5, 0, 3]} scale={[4, 8, 1]} />
+        <Lightformer form="rect" intensity={3} color="#FFF2F7" position={[0, 5, -5]} scale={[10, 4, 1]} />
+        <Lightformer form="ring" intensity={2} color="#E26C9C" position={[-5, 1, 2]} scale={3} />
+        <Lightformer form="rect" intensity={1.5} color="#F9E9F0" position={[5, 0, 3]} scale={[4, 8, 1]} />
       </Environment>
 
       <Rig>
@@ -171,24 +171,24 @@ export default function HeroScene({ reduced = false }: { reduced?: boolean }) {
         </Float>
 
         <Float speed={2 * speed} rotationIntensity={1 * speed} floatIntensity={1.5 * speed}>
-          <Nail color="#E8B4B8" tip position={[1.9, 1.1, 0.6]} rotation={[0.2, -0.5, -0.4]} scale={0.95} />
+          <Nail color="#F2B6CC" tip position={[1.9, 1.1, 0.6]} rotation={[0.2, -0.5, -0.4]} scale={0.95} />
         </Float>
         <Float speed={1.7 * speed} rotationIntensity={1.2 * speed} floatIntensity={1.3 * speed}>
-          <Nail color="#2E4A3D" shape="coffin" position={[2.3, -0.7, -0.4]} rotation={[-0.2, 0.4, 0.3]} scale={0.85} />
+          <Nail color="#7A1452" shape="coffin" position={[2.3, -0.7, -0.4]} rotation={[-0.2, 0.4, 0.3]} scale={0.85} />
         </Float>
         <Float speed={2.2 * speed} rotationIntensity={1 * speed} floatIntensity={1.2 * speed}>
-          <Nail color="#D4AF37" metal={1} position={[-2.2, -0.9, 0.5]} rotation={[0.3, 0.6, 0.5]} scale={0.8} />
+          <Nail color="#E59AB8" metal={1} position={[-2.2, -0.9, 0.5]} rotation={[0.3, 0.6, 0.5]} scale={0.8} />
         </Float>
         <Float speed={1.5 * speed} rotationIntensity={0.9 * speed} floatIntensity={1.4 * speed}>
-          <Nail color="#7A0F25" shape="coffin" position={[-2.0, 1.4, -0.8]} rotation={[0.1, -0.3, -0.6]} scale={0.7} />
+          <Nail color="#4A1236" shape="coffin" position={[-2.0, 1.4, -0.8]} rotation={[0.1, -0.3, -0.6]} scale={0.7} />
         </Float>
         <Float speed={1.9 * speed} rotationIntensity={1.1 * speed} floatIntensity={1 * speed}>
-          <Nail color="#F7E7E1" tip position={[1.1, -1.6, 1.2]} rotation={[-0.4, 0.2, 0.9]} scale={0.6} />
+          <Nail color="#FBE6EE" tip position={[1.1, -1.6, 1.2]} rotation={[-0.4, 0.2, 0.9]} scale={0.6} />
         </Float>
       </Rig>
 
-      <Sparkles count={70} scale={[8, 5, 3]} size={3} speed={0.35 * speed} color="#D4AF37" opacity={0.9} />
-      <ContactShadows position={[0, -2.4, 0]} opacity={0.35} scale={12} blur={2.8} far={4} color="#5C3A21" />
+      <Sparkles count={70} scale={[8, 5, 3]} size={3} speed={0.35 * speed} color="#E26C9C" opacity={0.9} />
+      <ContactShadows position={[0, -2.4, 0]} opacity={0.35} scale={12} blur={2.8} far={4} color="#7A1452" />
     </Canvas>
   );
 }

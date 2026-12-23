@@ -37,22 +37,22 @@ export default function CartPage() {
           <div className="grid gap-10 lg:grid-cols-[1fr_380px]">
             <div>
               {quote?.issues.map((m) => (
-                <p key={m} className="mb-3 rounded-xl bg-gold/10 px-4 py-3 text-sm text-gold-700">
+                <p key={m} className="mb-3 rounded-xl bg-rose/10 px-4 py-3 text-sm text-rose-700">
                   {m}
                 </p>
               ))}
-              <ul className="divide-y divide-brown/10 rounded-3xl border border-brown/10 bg-white">
+              <ul className="divide-y divide-plum/10 rounded-3xl border border-plum/10 bg-white">
                 <AnimatePresence initial={false}>
                   {items.map((i) => {
                     const line = quote?.lines.find((l) => l.productId === i.productId && l.variantId === (i.variantId ?? null));
                     return (
                       <motion.li key={`${i.productId}:${i.variantId}`} layout exit={{ opacity: 0, x: -40 }} className="flex gap-4 p-4 sm:gap-6 sm:p-6">
-                        <Link href={`/product/${i.slug}`} className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-cream sm:h-32 sm:w-32">
+                        <Link href={`/product/${i.slug}`} className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-blush sm:h-32 sm:w-32">
                           {i.image && <Image src={i.image} alt={i.name} fill sizes="128px" className="object-cover" />}
                         </Link>
                         <div className="flex flex-1 flex-col gap-2">
                           <div className="flex items-start justify-between gap-3">
-                            <Link href={`/product/${i.slug}`} className="font-display text-lg text-brown hover:text-gold-700">
+                            <Link href={`/product/${i.slug}`} className="font-display text-lg text-plum hover:text-rose-700">
                               {i.name}
                             </Link>
                             <button onClick={() => remove(i.productId, i.variantId)} className="p-1 text-charcoal-300 hover:text-red-600" aria-label={`Remove ${i.name}`}>
@@ -84,7 +84,7 @@ export default function CartPage() {
                           <Price price={i.price} mrp={i.mrp} />
                           <div className="mt-auto flex items-center justify-between">
                             <QtyStepper value={i.quantity} max={i.maxQty} onChange={(q) => setQty(i.productId, i.variantId, q)} small />
-                            <span className="font-semibold text-brown">{formatMoney(i.price * i.quantity)}</span>
+                            <span className="font-semibold text-plum">{formatMoney(i.price * i.quantity)}</span>
                           </div>
                         </div>
                       </motion.li>
@@ -100,7 +100,7 @@ export default function CartPage() {
             <aside className="card h-fit space-y-6 p-6 lg:sticky lg:top-28">
               <h2 className="text-2xl">Order summary</h2>
               <CouponBox key={couponCode} code={couponCode} applied={!!quote?.coupon} error={quote?.couponError ?? null} onApply={setCoupon} />
-              {quote ? <SummaryRows quote={quote} /> : <div className="h-48 animate-pulse rounded-xl bg-cream" />}
+              {quote ? <SummaryRows quote={quote} /> : <div className="h-48 animate-pulse rounded-xl bg-blush" />}
               <p className="text-xs text-charcoal-400">Delivery shown for India. International delivery is calculated at checkout.</p>
               <Link href="/checkout" className={`btn-primary w-full py-4 ${loading ? "pointer-events-none opacity-70" : ""}`}>
                 <Lock size={16} /> Proceed to Checkout <ArrowRight size={16} />

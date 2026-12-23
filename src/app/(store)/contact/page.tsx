@@ -22,10 +22,10 @@ export default async function ContactPage() {
             const Icon = I as typeof Mail;
             return (
               <div key={l as string} className="card flex items-center gap-4 p-5">
-                <span className="grid h-12 w-12 place-items-center rounded-full bg-cream text-gold-700"><Icon size={20} /></span>
+                <span className="grid h-12 w-12 place-items-center rounded-full bg-blush text-rose-700"><Icon size={20} /></span>
                 <span>
                   <span className="label mb-0">{l as string}</span>
-                  {h ? <a href={h as string} className="text-brown hover:text-gold-700">{v as string}</a> : <span className="text-brown">{v as string}</span>}
+                  {h ? <a href={h as string} className="text-plum hover:text-rose-700">{v as string}</a> : <span className="text-plum">{v as string}</span>}
                 </span>
               </div>
             );

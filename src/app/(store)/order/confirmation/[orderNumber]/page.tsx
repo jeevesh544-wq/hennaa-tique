@@ -36,12 +36,12 @@ export default async function ConfirmationPage({ params }: { params: Promise<{ o
             <CheckCircle2 className="mx-auto text-forest" size={72} />
             <h1 className="mt-4 text-4xl md:text-5xl">Thank you, {order.customerName.split(" ")[0]}!</h1>
             <p className="mt-3 text-charcoal-400">
-              Your order <b className="text-brown">{order.orderNumber}</b> is confirmed. A confirmation has been sent to {order.email}.
+              Your order <b className="text-plum">{order.orderNumber}</b> is confirmed. A confirmation has been sent to {order.email}.
             </p>
           </>
         ) : (
           <>
-            {order.paymentStatus === "FAILED" ? <XCircle className="mx-auto text-red-500" size={64} /> : <Clock className="mx-auto text-gold-700" size={64} />}
+            {order.paymentStatus === "FAILED" ? <XCircle className="mx-auto text-red-500" size={64} /> : <Clock className="mx-auto text-rose-700" size={64} />}
             <h1 className="mt-4 text-4xl">{order.paymentStatus === "FAILED" ? "Payment failed" : "Payment pending"}</h1>
             <p className="mx-auto mt-3 max-w-lg text-charcoal-400">
               {order.paymentStatus === "FAILED"

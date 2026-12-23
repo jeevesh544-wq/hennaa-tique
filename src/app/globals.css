@@ -3,12 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --brown: #5c3a21;
-  --gold: #d4af37;
-  --cream: #f5e9da;
-  --forest: #2e4a3d;
+  --plum: #7a1452;
+  --rose: #e26c9c;
+  --blush: #f9e9f0;
+  --wine: #4a1236;
+  --forest: #2e6b4f;
   --charcoal: #2c2c2c;
-  --ivory: #fffdf9;
+  --ivory: #fffcfd;
 }
 
 html.lenis,
@@ -27,13 +28,13 @@ html.lenis body {
   h2,
   h3,
   h4 {
-    @apply font-display text-brown;
+    @apply font-display text-plum;
   }
   ::selection {
-    @apply bg-gold/40 text-brown;
+    @apply bg-rose/40 text-plum;
   }
   :focus-visible {
-    @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-ivory;
+    @apply outline-none ring-2 ring-rose ring-offset-2 ring-offset-ivory;
   }
 }
 
@@ -45,39 +46,39 @@ html.lenis body {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-primary {
-    @apply btn bg-brown text-ivory shadow-luxe hover:-translate-y-0.5 hover:bg-brown-700 hover:shadow-glow;
+    @apply btn bg-plum text-ivory shadow-luxe hover:-translate-y-0.5 hover:bg-plum-700 hover:shadow-glow;
   }
-  .btn-gold {
-    @apply btn bg-gold-sheen bg-[length:200%_100%] text-brown-900 shadow-luxe hover:-translate-y-0.5 hover:bg-right hover:shadow-glow;
+  .btn-rose {
+    @apply btn bg-rose-sheen bg-[length:200%_100%] text-plum-900 shadow-luxe hover:-translate-y-0.5 hover:bg-right hover:shadow-glow;
   }
   .btn-outline {
-    @apply btn border border-brown/30 bg-transparent text-brown hover:border-gold hover:bg-gold/10;
+    @apply btn border border-plum/30 bg-transparent text-plum hover:border-rose hover:bg-rose/10;
   }
   .btn-ghost {
-    @apply btn px-3 text-brown hover:bg-brown/5;
+    @apply btn px-3 text-plum hover:bg-plum/5;
   }
   .input {
-    @apply w-full rounded-xl border border-brown/15 bg-white px-4 py-3 text-sm text-charcoal placeholder:text-charcoal-300 transition focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30;
+    @apply w-full rounded-xl border border-plum/15 bg-white px-4 py-3 text-sm text-charcoal placeholder:text-charcoal-300 transition focus:border-rose focus:outline-none focus:ring-2 focus:ring-rose/30;
   }
   .label {
-    @apply mb-1.5 block text-xs font-medium uppercase tracking-[0.14em] text-brown/80;
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-[0.14em] text-plum/80;
   }
   .card {
-    @apply rounded-3xl border border-brown/10 bg-white/80 shadow-[0_10px_40px_-25px_rgba(92,58,33,0.4)] backdrop-blur;
+    @apply rounded-3xl border border-plum/10 bg-white/80 shadow-[0_10px_40px_-25px_rgba(122,20,82,0.35)] backdrop-blur;
   }
   .eyebrow {
-    @apply text-xs font-medium uppercase tracking-[0.3em] text-gold-700;
+    @apply text-xs font-medium uppercase tracking-[0.3em] text-rose-700;
   }
-  .gold-text {
-    @apply bg-gold-sheen bg-[length:200%_100%] bg-clip-text text-transparent animate-shimmer;
+  .sheen-text {
+    @apply bg-rose-sheen bg-[length:200%_100%] bg-clip-text text-transparent animate-shimmer;
   }
   .divider-ornament {
-    @apply mx-auto flex items-center justify-center gap-3 text-gold;
+    @apply mx-auto flex items-center justify-center gap-3 text-rose;
   }
   .divider-ornament::before,
   .divider-ornament::after {
     content: "";
-    @apply h-px w-12 bg-gradient-to-r from-transparent via-gold to-transparent;
+    @apply h-px w-12 bg-gradient-to-r from-transparent via-rose to-transparent;
   }
   .prose-lux {
     @apply space-y-4 text-[15px] leading-relaxed text-charcoal/90;
@@ -92,13 +93,13 @@ html.lenis body {
     @apply list-disc space-y-1 pl-5;
   }
   .prose-lux a {
-    @apply text-brown underline decoration-gold underline-offset-4;
+    @apply text-plum underline decoration-rose underline-offset-4;
   }
 }
 
 @layer utilities {
   .bg-mehndi {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='.18' stroke-width='1'%3E%3Ccircle cx='60' cy='60' r='18'/%3E%3Ccircle cx='60' cy='60' r='6'/%3E%3Cpath d='M60 30c10 8 10 52 0 60M30 60c8-10 52-10 60 0'/%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='120' cy='0' r='10'/%3E%3Ccircle cx='0' cy='120' r='10'/%3E%3Ccircle cx='120' cy='120' r='10'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23E26C9C' stroke-opacity='.18' stroke-width='1'%3E%3Ccircle cx='60' cy='60' r='18'/%3E%3Ccircle cx='60' cy='60' r='6'/%3E%3Cpath d='M60 30c10 8 10 52 0 60M30 60c8-10 52-10 60 0'/%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='120' cy='0' r='10'/%3E%3Ccircle cx='0' cy='120' r='10'/%3E%3Ccircle cx='120' cy='120' r='10'/%3E%3C/g%3E%3C/svg%3E");
   }
   .no-scrollbar::-webkit-scrollbar {
     display: none;

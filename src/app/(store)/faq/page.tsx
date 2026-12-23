@@ -40,9 +40,9 @@ export default function FaqPage() {
             <div className="space-y-3">
               {qs.map(([q, a]) => (
                 <details key={q} className="card group p-5 open:shadow-luxe">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-brown">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-plum">
                     {q}
-                    <span className="text-gold transition group-open:rotate-45">＋</span>
+                    <span className="text-rose transition group-open:rotate-45">＋</span>
                   </summary>
                   <p className="mt-3 text-sm leading-relaxed text-charcoal-400">{a}</p>
                 </details>
@@ -51,7 +51,7 @@ export default function FaqPage() {
           </section>
         ))}
         <p className="text-center text-sm text-charcoal-400">
-          Still have a question? <Link href="/contact" className="text-brown underline decoration-gold underline-offset-4">Contact us</Link>.
+          Still have a question? <Link href="/contact" className="text-plum underline decoration-rose underline-offset-4">Contact us</Link>.
         </p>
       </div>
     </>
