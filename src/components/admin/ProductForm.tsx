@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowDown, ArrowUp, ImagePlus, Plus, Trash2, Upload } from "lucide-react";
+import { ArrowDown, ArrowUp, ImagePlus, Plus, Sparkles, Trash2, Upload } from "lucide-react";
 import clsx from "clsx";
 import { api } from "@/lib/api-client";
 import { formatQuantity, slugify, VARIANT_UNITS, VARIANT_UNIT_LABEL, type VariantUnit } from "@/lib/format";
@@ -24,6 +24,8 @@ export type ProductFormValue = {
   isBestSeller: boolean;
   isActive: boolean;
   weightGrams: string;
+  customNailsEnabled: boolean;
+  customNailsInstructions: string;
   images: { url: string; alt: string }[];
   variants: Variant[];
 };
@@ -96,6 +98,8 @@ export function ProductForm({ initial, categories }: { initial: ProductFormValue
         isBestSeller: v.isBestSeller,
         isActive: v.isActive,
         weightGrams: v.weightGrams ? Number(v.weightGrams) : null,
+        customNailsEnabled: v.customNailsEnabled,
+        customNailsInstructions: v.customNailsInstructions.trim() || null,
         images: v.images.map((i) => ({ url: i.url, alt: i.alt || v.name })),
         variants: v.variants.map((x) => ({
           id: x.id,
@@ -309,6 +313,44 @@ export function ProductForm({ initial, categories }: { initial: ProductFormValue
               })}
             </ol>
           )}
+        </section>
+        <section className="rounded-2xl border border-plum/10 bg-white p-5">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="min-w-0">
+              <h2 className="flex items-center gap-2 font-display text-xl text-plum">
+                <Sparkles size={18} className="text-rose" /> Customized Nails
+              </h2>
+              <p className="mt-1 text-xs text-charcoal-400">Let shoppers upload up to 5 design reference photos for this product. The photos stay with their order.</p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={v.customNailsEnabled}
+              aria-label="Enable Customized Nails"
+              onClick={() => set("customNailsEnabled", !v.customNailsEnabled)}
+              className="flex shrink-0 items-center gap-3 rounded-full border border-plum/15 py-1.5 pl-4 pr-1.5 text-sm text-plum transition hover:border-rose"
+            >
+              <span className="font-medium">{v.customNailsEnabled ? "ON" : "OFF"}</span>
+              <span className={clsx("h-7 w-12 rounded-full p-0.5 transition", v.customNailsEnabled ? "bg-plum" : "bg-charcoal/20")}>
+                <span className={clsx("block h-6 w-6 rounded-full bg-white shadow transition", v.customNailsEnabled && "translate-x-5")} />
+              </span>
+            </button>
+          </div>
+          <div className={clsx("mt-4 transition", !v.customNailsEnabled && "opacity-60")}>
+            <L htmlFor="cni">Customized Nail Instructions</L>
+            <textarea
+              id="cni"
+              className="input min-h-36"
+              maxLength={3000}
+              value={v.customNailsInstructions}
+              onChange={(e) => set("customNailsInstructions", e.target.value)}
+              placeholder={"e.g.\n• Upload clear photos of the nail design you love (up to 5).\n• Include a photo of your hand next to a ruler for sizing.\n• Mention your preferred shape and length in the note."}
+            />
+            <p className="mt-1 flex justify-between gap-2 text-xs text-charcoal-400">
+              <span>{v.customNailsEnabled ? "Shown to shoppers in the “Customize Your Nails” popup." : "Saved, but hidden from shoppers while customization is OFF."}</span>
+              <span>{v.customNailsInstructions.length}/3000</span>
+            </p>
+          </div>
         </section>
       </div>
 

@@ -9,3 +9,6 @@ next-env.d.ts
 public/uploads/*
 !public/uploads/.gitkeep
 .DS_Store
+
+# private customer uploads (nail design photos)
+/storage

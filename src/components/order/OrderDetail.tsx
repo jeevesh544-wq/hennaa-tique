@@ -3,6 +3,8 @@ import type { Order, OrderItem, OrderStatusEvent } from "@prisma/client";
 import { Badge } from "@/components/ui";
 import { formatDate, formatMoney, ORDER_STATUS_LABEL, PAYMENT_STATUS_LABEL } from "@/lib/format";
 import { OrderTimeline } from "./OrderTimeline";
+import { NailDesignGallery } from "./NailDesignGallery";
+import { nailImageUrl } from "@/lib/nail-storage";
 
 export function paymentTone(s: string) {
   return s === "PAID" ? "green" : s === "FAILED" ? "red" : s.startsWith("REFUND") ? "grey" : "rose";
@@ -47,6 +49,13 @@ export function OrderDetail({ order }: { order: Order & { items: OrderItem[]; ev
                 <span className="text-xs text-charcoal-400">
                   {formatMoney(i.unitPrice)} × {i.quantity}
                 </span>
+                {i.customImages.length > 0 && (
+                  <span className="mt-2 block space-y-1.5">
+                    <Badge tone="rose">Customized nails · {i.customImages.length} photo{i.customImages.length === 1 ? "" : "s"}</Badge>
+                    <NailDesignGallery images={i.customImages.map(nailImageUrl)} size={48} />
+                    {i.customNote && <span className="block text-xs italic text-charcoal-400">“{i.customNote}”</span>}
+                  </span>
+                )}
               </span>
               <span className="text-sm font-medium">{formatMoney(i.lineTotal)}</span>
             </div>

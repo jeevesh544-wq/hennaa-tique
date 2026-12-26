@@ -1,19 +1,24 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Heart, ShoppingBag, Zap, Truck, RotateCcw, ShieldCheck } from "lucide-react";
+import { Heart, ShoppingBag, Zap, Truck, RotateCcw, ShieldCheck, Sparkles, Pencil, X } from "lucide-react";
 import clsx from "clsx";
 import { Price } from "@/components/ui";
 import { QtyStepper } from "@/components/layout/CartDrawer";
 import { useCart } from "@/store/cart";
 import { useSession } from "@/store/session";
+import { CustomizeNailsModal } from "@/components/product/CustomizeNailsModal";
+import type { CustomizationView } from "@/lib/nail-customizations";
 
 type Variant = { id: string; name: string; size: string | null; measured?: boolean; color: string | null; colorHex: string | null; price: number; mrp: number; stock: number };
 
 export function ProductPurchase({
   product,
+  customNails,
 }: {
   product: { id: string; slug: string; name: string; image: string | null; price: number; mrp: number; stock: number; variants: Variant[] };
+  /** Set only when the admin turned on Customized Nails for this product. */
+  customNails?: { instructions: string } | null;
 }) {
   const hasVariants = product.variants.length > 0;
   const firstInStock = product.variants.find((v) => v.stock > 0) ?? product.variants[0];
@@ -25,6 +30,20 @@ export function ProductPurchase({
   const wished = useSession((s) => s.wishlist.includes(product.id));
   const toggle = useSession((s) => s.toggleWishlist);
   const router = useRouter();
+  const [design, setDesign] = useState<CustomizationView | null>(null);
+  const [customizing, setCustomizing] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  // Coming back from sign-in with ?customize=1 reopens the popup.
+  useEffect(() => {
+    if (!customNails) return;
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("customize") === "1") {
+      setCustomizing(true);
+      url.searchParams.delete("customize");
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
+  }, [customNails]);
 
   const variant = useMemo(() => product.variants.find((v) => v.id === variantId) ?? null, [product.variants, variantId]);
   const price = variant ? variant.price : product.price;
@@ -50,6 +69,7 @@ export function ProductPurchase({
 
   const doAdd = () => {
     setError(null);
+    setNotice(null);
     if (hasVariants && !variant) return setError("Please choose an option.");
     if (stock <= 0) return setError("This option is out of stock.");
     add({
@@ -63,7 +83,13 @@ export function ProductPurchase({
       price,
       mrp,
       maxQty: stock,
+      customization: design ? { id: design.id, images: design.images.map((i) => i.url), note: design.note } : null,
     });
+    if (design) {
+      // The design now belongs to that cart line; the next one starts fresh.
+      setDesign(null);
+      setNotice("Your customized design was added to the cart.");
+    }
     return true;
   };
 
@@ -143,6 +169,42 @@ export function ProductPurchase({
         {stock <= 0 ? "Out of stock" : stock <= 5 ? `Only ${stock} left — order soon` : "In stock, ready to ship"}
       </p>
 
+      {customNails && (
+        <div className="rounded-2xl border border-rose/30 bg-blush/50 p-4">
+          {design ? (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-plum">
+                  <Sparkles size={16} className="text-rose" /> Your design · {design.images.length} photo{design.images.length === 1 ? "" : "s"}
+                </span>
+                <span className="flex gap-1">
+                  <button className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs text-plum hover:bg-white" onClick={() => setCustomizing(true)}>
+                    <Pencil size={12} /> Edit
+                  </button>
+                  <button className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs text-charcoal-400 hover:bg-white hover:text-red-600" onClick={() => setDesign(null)} aria-label="Don't use this design">
+                    <X size={12} /> Remove
+                  </button>
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {design.images.map((i, n) => (
+                  // eslint-disable-next-line @next/next/no-img-element -- private photo served with the shopper's cookie
+                  <img key={i.token} src={i.url} alt={`Design photo ${n + 1}`} className="h-14 w-14 rounded-xl border border-plum/10 object-cover" />
+                ))}
+              </div>
+              <p className="text-xs text-charcoal-400">This design will be added with your next Add to Cart.</p>
+            </div>
+          ) : (
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="min-w-0 flex-1 text-sm text-charcoal-400">Want your own design? Send us up to 5 reference photos.</p>
+              <button className="btn-ghost border-rose bg-white text-plum hover:bg-rose hover:text-ivory" onClick={() => setCustomizing(true)}>
+                <Sparkles size={18} /> Customize Your Nails
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
       <div className="flex flex-wrap items-center gap-3">
         <QtyStepper value={qty} max={stock} onChange={setQty} />
         <button className="btn-primary flex-1 py-3.5" disabled={stock <= 0} onClick={doAdd}>
@@ -172,6 +234,21 @@ export function ProductPurchase({
         <Zap size={18} /> Buy Now
       </button>
       {error && <p className="text-sm text-red-600">{error}</p>}
+      {notice && <p className="text-sm text-forest">{notice}</p>}
+      {customNails && (
+        <CustomizeNailsModal
+          open={customizing}
+          onClose={() => setCustomizing(false)}
+          product={{ id: product.id, name: product.name, slug: product.slug }}
+          instructions={customNails.instructions}
+          initial={design}
+          onSaved={(d) => {
+            setDesign(d);
+            setCustomizing(false);
+            setNotice("Design saved. Add to cart to order these nails with your photos.");
+          }}
+        />
+      )}
 
       <div className="grid grid-cols-3 gap-3 border-t border-plum/10 pt-6 text-center text-xs text-charcoal-400">
         <span className="flex flex-col items-center gap-2"><Truck className="text-rose-700" size={20} /> Free shipping over ₹999</span>

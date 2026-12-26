@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Lock, Trash2 } from "lucide-react";
-import { useCart } from "@/store/cart";
+import { lineKey, useCart } from "@/store/cart";
+import { NailDesignBadge } from "@/components/product/NailDesignBadge";
 import { useQuote } from "@/components/cart/useQuote";
 import { CouponBox, SummaryRows } from "@/components/cart/OrderSummary";
 import { QtyStepper } from "@/components/layout/CartDrawer";
@@ -44,9 +45,9 @@ export default function CartPage() {
               <ul className="divide-y divide-plum/10 rounded-3xl border border-plum/10 bg-white">
                 <AnimatePresence initial={false}>
                   {items.map((i) => {
-                    const line = quote?.lines.find((l) => l.productId === i.productId && l.variantId === (i.variantId ?? null));
+                    const line = quote?.lines.find((l) => lineKey({ ...l, customizationId: l.customization?.id }) === lineKey(i));
                     return (
-                      <motion.li key={`${i.productId}:${i.variantId}`} layout exit={{ opacity: 0, x: -40 }} className="flex gap-4 p-4 sm:gap-6 sm:p-6">
+                      <motion.li key={lineKey(i)} layout exit={{ opacity: 0, x: -40 }} className="flex gap-4 p-4 sm:gap-6 sm:p-6">
                         <Link href={`/product/${i.slug}`} className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-blush sm:h-32 sm:w-32">
                           {i.image && <Image src={i.image} alt={i.name} fill sizes="128px" className="object-cover" />}
                         </Link>
@@ -55,7 +56,7 @@ export default function CartPage() {
                             <Link href={`/product/${i.slug}`} className="font-display text-lg text-plum hover:text-rose-700">
                               {i.name}
                             </Link>
-                            <button onClick={() => remove(i.productId, i.variantId)} className="p-1 text-charcoal-300 hover:text-red-600" aria-label={`Remove ${i.name}`}>
+                            <button onClick={() => remove(lineKey(i))} className="p-1 text-charcoal-300 hover:text-red-600" aria-label={`Remove ${i.name}`}>
                               <Trash2 size={18} />
                             </button>
                           </div>
@@ -66,7 +67,7 @@ export default function CartPage() {
                               onChange={(e) => {
                                 const v = line.options.find((o) => o.id === e.target.value);
                                 if (!v) return;
-                                remove(i.productId, i.variantId);
+                                remove(lineKey(i));
                                 add({ ...i, variantId: v.id, variantName: v.name });
                               }}
                               className="input w-fit py-1.5 text-xs"
@@ -81,9 +82,10 @@ export default function CartPage() {
                           ) : (
                             i.variantName && <span className="text-xs text-charcoal-400">{i.variantName}</span>
                           )}
+                          {i.customization && <NailDesignBadge images={i.customization.images} note={i.customization.note} size="md" />}
                           <Price price={i.price} mrp={i.mrp} />
                           <div className="mt-auto flex items-center justify-between">
-                            <QtyStepper value={i.quantity} max={i.maxQty} onChange={(q) => setQty(i.productId, i.variantId, q)} small />
+                            <QtyStepper value={i.quantity} max={i.maxQty} onChange={(q) => setQty(lineKey(i), q)} small />
                             <span className="font-semibold text-plum">{formatMoney(i.price * i.quantity)}</span>
                           </div>
                         </div>

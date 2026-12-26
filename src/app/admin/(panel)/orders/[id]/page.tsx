@@ -8,6 +8,9 @@ import { AdminTitle, Panel } from "@/components/admin/ui";
 import { ActionForm, Submit } from "@/components/admin/kit";
 import { adminCancelOrder, adminRefund, saveOrderNotes, setOrderStatus } from "../../../actions";
 import { Badge } from "@/components/ui";
+import { NailDesignGallery } from "@/components/order/NailDesignGallery";
+import { nailImageUrl } from "@/lib/nail-storage";
+import { Sparkles } from "lucide-react";
 
 export const metadata = { title: "Order" };
 
@@ -30,6 +33,7 @@ export default async function OrderAdmin({ params }: { params: Promise<{ id: str
   const canUpdate = !closed && order.status !== "PENDING_PAYMENT" && (order.paymentMethod === "COD" || order.paymentStatus === "PAID");
   const refunded = order.refunds.filter((r) => r.status !== "failed").reduce((s, r) => s + r.amount, 0);
   const isManager = hasRole(admin, "MANAGER");
+  const customized = order.items.filter((i) => i.customImages.length > 0);
 
   return (
     <div className="space-y-6">
@@ -55,6 +59,11 @@ export default async function OrderAdmin({ params }: { params: Promise<{ id: str
                   <span className="flex-1">
                     {i.productId ? <Link href={`/admin/products/${i.productId}`} className="font-medium text-plum hover:underline">{i.name}</Link> : <span className="font-medium">{i.name}</span>}
                     {i.variantName && <span className="block text-xs text-charcoal-400">{i.variantName}</span>}
+                    {i.customImages.length > 0 && (
+                      <a href={`#design-${i.id}`} className="mt-1 inline-flex items-center gap-1 rounded-full bg-rose/15 px-2 py-0.5 text-[11px] font-medium text-rose-700 hover:bg-rose/25">
+                        <Sparkles size={11} /> Customized · {i.customImages.length} photo{i.customImages.length === 1 ? "" : "s"}
+                      </a>
+                    )}
                   </span>
                   <span className="text-charcoal-400">{formatMoney(i.unitPrice)} × {i.quantity}</span>
                   <span className="w-24 text-right font-medium">{formatMoney(i.lineTotal)}</span>
@@ -70,6 +79,39 @@ export default async function OrderAdmin({ params }: { params: Promise<{ id: str
               {refunded > 0 && <div className="flex justify-between text-red-600"><dt>Refunded</dt><dd>− {formatMoney(refunded)}</dd></div>}
             </dl>
           </Panel>
+
+          {customized.length > 0 && (
+            <Panel title="Customer Nail Customization">
+              <p className="-mt-1 mb-4 text-xs text-charcoal-400">Reference photos the customer sent for these items. Click a photo to enlarge it.</p>
+              <div className="space-y-4">
+                {customized.map((i) => (
+                  <article key={i.id} id={`design-${i.id}`} className="scroll-mt-24 rounded-xl border border-rose/25 bg-blush/40 p-4">
+                    <div className="flex items-center gap-3">
+                      <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-white">{i.image && <Image src={i.image} alt="" fill sizes="48px" className="object-cover" />}</span>
+                      <div className="min-w-0 flex-1">
+                        {i.productId ? (
+                          <Link href={`/admin/products/${i.productId}`} className="font-medium text-plum hover:underline">{i.name}</Link>
+                        ) : (
+                          <span className="font-medium text-plum">{i.name}</span>
+                        )}
+                        <span className="block text-xs text-charcoal-400">
+                          {[i.variantName, `Qty ${i.quantity}`, `${i.customImages.length} reference photo${i.customImages.length === 1 ? "" : "s"}`].filter(Boolean).join(" · ")}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="mt-3">
+                      <NailDesignGallery images={i.customImages.map(nailImageUrl)} label={`${i.name} design photo`} size={88} downloadable />
+                    </div>
+                    {i.customNote ? (
+                      <p className="mt-3 rounded-lg bg-white px-3 py-2 text-sm"><span className="text-xs font-medium uppercase tracking-wider text-charcoal-400">Customer note</span><br />{i.customNote}</p>
+                    ) : (
+                      <p className="mt-3 text-xs text-charcoal-400">No note from the customer.</p>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </Panel>
+          )}
 
           <Panel title="Update status & tracking">
             {canUpdate ? (

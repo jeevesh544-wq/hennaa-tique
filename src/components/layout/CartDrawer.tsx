@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
-import { toLines, useCart, type CartItem } from "@/store/cart";
+import { NailDesignBadge } from "@/components/product/NailDesignBadge";
+import { fromQuoteLine, lineKey, toLines, useCart, type CartItem } from "@/store/cart";
 import { useSession } from "@/store/session";
 import { formatMoney } from "@/lib/format";
 import type { Quote } from "@/lib/pricing";
@@ -44,7 +45,7 @@ export function CartDrawer() {
               <>
                 <ul className="flex-1 space-y-4 overflow-y-auto px-6 py-5" data-lenis-prevent>
                   {items.map((i) => (
-                    <DrawerLine key={`${i.productId}:${i.variantId}`} item={i} onQty={(q) => setQty(i.productId, i.variantId, q)} onRemove={() => remove(i.productId, i.variantId)} />
+                    <DrawerLine key={lineKey(i)} item={i} onQty={(q) => setQty(lineKey(i), q)} onRemove={() => remove(lineKey(i))} />
                   ))}
                 </ul>
                 <div className="space-y-3 border-t border-plum/10 bg-blush/50 px-6 py-5">
@@ -82,6 +83,7 @@ function DrawerLine({ item, onQty, onRemove }: { item: CartItem; onQty: (q: numb
           {item.name}
         </Link>
         {item.variantName && <span className="text-xs text-charcoal-400">{item.variantName}</span>}
+        {item.customization && <NailDesignBadge images={item.customization.images} />}
         <div className="mt-auto flex items-center justify-between pt-2">
           <QtyStepper value={item.quantity} max={item.maxQty} onChange={onQty} small />
           <span className="text-sm font-semibold text-plum">{formatMoney(item.price * item.quantity)}</span>
@@ -127,11 +129,12 @@ export function CartSync() {
     merged.current = user.id;
     (async () => {
       try {
-        const saved = (await (await fetch("/api/cart", { cache: "no-store" })).json()) as { items?: { productId: string; variantId: string | null; quantity: number }[] };
+        type Line = { productId: string; variantId: string | null; customizationId?: string | null; quantity: number };
+        const saved = (await (await fetch("/api/cart", { cache: "no-store" })).json()) as { items?: Line[] };
         const local = toLines(useCart.getState().items);
-        const map = new Map<string, { productId: string; variantId: string | null; quantity: number }>();
+        const map = new Map<string, Line>();
         for (const l of [...(saved.items ?? []), ...local]) {
-          const k = `${l.productId}:${l.variantId ?? ""}`;
+          const k = lineKey(l);
           const prev = map.get(k);
           map.set(k, { ...l, quantity: Math.max(prev?.quantity ?? 0, l.quantity) });
         }
@@ -139,20 +142,7 @@ export function CartSync() {
           const res = await fetch("/api/cart/quote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: [...map.values()] }) });
           const quote = (await res.json()) as Quote;
           if (res.ok) {
-            replaceAll(
-              quote.lines.map((l) => ({
-                productId: l.productId,
-                variantId: l.variantId,
-                quantity: l.quantity,
-                name: l.name,
-                slug: l.slug,
-                image: l.image,
-                variantName: l.variantName,
-                price: l.unitPrice,
-                mrp: l.regularPrice,
-                maxQty: l.available,
-              })),
-            );
+            replaceAll(quote.lines.map((l) => fromQuoteLine(l)));
           }
         }
       } catch {}

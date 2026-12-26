@@ -1,10 +1,11 @@
 // Server-side cart pricing. The browser only ever sends product ids, variant ids and quantities;
 // every price, discount, shipping fee and total is calculated here from the database.
 import type { Coupon, Prisma } from "@prisma/client";
+import { customizationView, type CustomizationView } from "./nail-customizations";
 import { prisma } from "./db";
 import { getSettings } from "./settings";
 
-export type CartLineInput = { productId: string; variantId?: string | null; quantity: number };
+export type CartLineInput = { productId: string; variantId?: string | null; customizationId?: string | null; quantity: number };
 
 export type QuotedLine = {
   productId: string;
@@ -19,6 +20,7 @@ export type QuotedLine = {
   lineTotal: number;
   available: number;
   options: { id: string; name: string; inStock: boolean }[]; // other variants the shopper can switch to
+  customization: CustomizationView | null; // the shopper's nail design photos for this line
 };
 
 export type Quote = {
@@ -96,7 +98,7 @@ export async function quoteCart(opts: {
   // merge duplicates
   const merged = new Map<string, CartLineInput>();
   for (const it of opts.items) {
-    const key = `${it.productId}:${it.variantId ?? ""}`;
+    const key = `${it.productId}:${it.variantId ?? ""}:${it.customizationId ?? ""}`;
     const prev = merged.get(key);
     merged.set(key, { ...it, quantity: Math.min(20, (prev?.quantity ?? 0) + it.quantity) });
   }
@@ -107,6 +109,11 @@ export async function quoteCart(opts: {
     include: { variants: true, images: { orderBy: { sortOrder: "asc" }, take: 1 } },
   });
   const byId = new Map(products.map((p) => [p.id, p]));
+
+  // Nail design photos belong to the signed-in shopper who uploaded them.
+  const customizationIds = [...new Set(items.map((i) => i.customizationId).filter(Boolean))] as string[];
+  const customizations = customizationIds.length && opts.userId ? await db.nailCustomization.findMany({ where: { id: { in: customizationIds }, userId: opts.userId } }) : [];
+  const designById = new Map(customizations.map((c) => [c.id, c]));
 
   const lines: QuotedLine[] = [];
   for (const it of items) {
@@ -123,6 +130,23 @@ export async function quoteCart(opts: {
         issues.push(`Please choose an option for ${p.name}.`);
         continue;
       }
+    }
+    let customization: CustomizationView | null = null;
+    if (it.customizationId) {
+      const design = designById.get(it.customizationId);
+      if (!opts.userId) {
+        issues.push(`Please sign in to keep your nail design photos for ${p.name}.`);
+        continue;
+      }
+      if (!design || design.productId !== p.id) {
+        issues.push(`A nail design for ${p.name} is no longer available and was removed.`);
+        continue;
+      }
+      if (!p.customNailsEnabled) {
+        issues.push(`Customization is no longer offered for ${p.name}.`);
+        continue;
+      }
+      customization = customizationView(design);
     }
     const available = variant ? variant.stock : p.stock;
     if (available <= 0) {
@@ -148,6 +172,7 @@ export async function quoteCart(opts: {
       lineTotal: unit * quantity,
       available,
       options: activeVariants.map((v) => ({ id: v.id, name: v.name, inStock: v.stock > 0 })),
+      customization,
     });
   }
 

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { toLines, useCart } from "@/store/cart";
+import { fromQuoteLine, lineKey, toLines, useCart } from "@/store/cart";
 import type { Quote } from "@/lib/pricing";
 
 /**
@@ -36,21 +36,7 @@ export function useQuote(opts: { country?: string; cod?: boolean } = {}) {
         const q = (await res.json()) as Quote;
         setQuote(q);
         // Reconcile the local snapshot with authoritative data.
-        const next = q.lines.map((l) => {
-          const local = items.find((i) => i.productId === l.productId && (i.variantId ?? null) === l.variantId);
-          return {
-            productId: l.productId,
-            variantId: l.variantId,
-            quantity: l.quantity,
-            name: l.name,
-            slug: l.slug,
-            image: l.image ?? local?.image ?? null,
-            variantName: l.variantName,
-            price: l.unitPrice,
-            mrp: l.regularPrice,
-            maxQty: l.available,
-          };
-        });
+        const next = q.lines.map((l) => fromQuoteLine(l, items.find((i) => lineKey(i) === lineKey({ ...l, customizationId: l.customization?.id }))?.image));
         const changed = JSON.stringify(next) !== JSON.stringify(items);
         if (changed) replaceAll(next);
       } catch {

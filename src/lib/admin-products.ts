@@ -65,6 +65,8 @@ export async function createProduct(input: ProductInput, adminId: string) {
       isBestSeller: input.isBestSeller,
       isActive: input.isActive,
       weightGrams: input.weightGrams ?? null,
+      customNailsEnabled: input.customNailsEnabled,
+      customNailsInstructions: input.customNailsInstructions?.trim() || null,
       images: { create: input.images.map((img, i) => ({ url: img.url, alt: img.alt || input.name, sortOrder: i })) },
       variants: {
         create: input.variants.map((v, i) => ({
@@ -112,6 +114,8 @@ export async function updateProduct(id: string, input: ProductInput, adminId: st
         isBestSeller: input.isBestSeller,
         isActive: input.isActive,
         weightGrams: input.weightGrams ?? null,
+        customNailsEnabled: input.customNailsEnabled,
+        customNailsInstructions: input.customNailsInstructions?.trim() || null,
       },
     });
     if (input.stock !== existing.stock) {

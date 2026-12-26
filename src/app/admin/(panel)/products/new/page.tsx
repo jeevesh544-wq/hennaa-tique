@@ -14,7 +14,7 @@ export default async function NewProductPage() {
       <AdminTitle title="New product" action={<Link href="/admin/products" className="btn-ghost">← All products</Link>} />
       <ProductForm
         categories={categories}
-        initial={{ name: "", slug: "", sku: "", shortDescription: "", description: "", price: "", salePrice: "", stock: "0", categoryId: "", tags: "", isFeatured: false, isBestSeller: false, isActive: true, weightGrams: "", images: [], variants: [] }}
+        initial={{ name: "", slug: "", sku: "", shortDescription: "", description: "", price: "", salePrice: "", stock: "0", categoryId: "", tags: "", isFeatured: false, isBestSeller: false, isActive: true, weightGrams: "", customNailsEnabled: false, customNailsInstructions: "", images: [], variants: [] }}
       />
     </div>
   );

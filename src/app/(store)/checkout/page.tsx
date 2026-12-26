@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CreditCard, Landmark, Lock, MapPin, Plus, Smartphone, Wallet, Banknote } from "lucide-react";
 import clsx from "clsx";
-import { useCart } from "@/store/cart";
+import { lineKey, toLines, useCart } from "@/store/cart";
+import { NailDesignBadge } from "@/components/product/NailDesignBadge";
 import { useSession } from "@/store/session";
 import { useQuote } from "@/components/cart/useQuote";
 import { CouponBox, SummaryRows } from "@/components/cart/OrderSummary";
@@ -88,7 +89,7 @@ export default function CheckoutPage() {
       const a = addr;
       const res = await api<{ orderNumber: string; paymentMethod: "COD" | "RAZORPAY"; razorpay?: RazorpayLaunch }>("/api/checkout", {
         body: {
-          items: items.map((i) => ({ productId: i.productId, variantId: i.variantId, quantity: i.quantity })),
+          items: toLines(items),
           couponCode: couponCode || undefined,
           paymentChoice: choice,
           email,
@@ -194,7 +195,7 @@ export default function CheckoutPage() {
           <h2 className="text-2xl">Your order</h2>
           <ul className="max-h-72 space-y-3 overflow-y-auto pr-1" data-lenis-prevent>
             {items.map((i) => (
-              <li key={`${i.productId}:${i.variantId}`} className="flex items-center gap-3 text-sm">
+              <li key={lineKey(i)} className="flex items-center gap-3 text-sm">
                 <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-blush">
                   {i.image && <Image src={i.image} alt="" fill sizes="56px" className="object-cover" />}
                   <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-plum text-[10px] text-ivory">{i.quantity}</span>
@@ -202,6 +203,7 @@ export default function CheckoutPage() {
                 <span className="flex-1">
                   <span className="block text-plum">{i.name}</span>
                   {i.variantName && <span className="text-xs text-charcoal-400">{i.variantName}</span>}
+                  {i.customization && <NailDesignBadge images={i.customization.images} />}
                 </span>
                 <span>{formatMoney(i.price * i.quantity)}</span>
               </li>

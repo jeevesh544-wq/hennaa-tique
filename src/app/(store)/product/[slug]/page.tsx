@@ -103,6 +103,7 @@ export default async function ProductPage({ params }: Props) {
           <div className="my-8 h-px bg-gradient-to-r from-rose/50 to-transparent" />
           <ProductPurchase
             product={{ id: p.id, slug: p.slug, name: p.name, image: p.images[0]?.url ?? null, price: base.unit, mrp: base.regular, stock: p.stock, variants }}
+            customNails={p.customNailsEnabled ? { instructions: p.customNailsInstructions ?? "" } : null}
           />
         </div>
       </div>

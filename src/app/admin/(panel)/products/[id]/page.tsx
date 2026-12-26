@@ -42,6 +42,8 @@ export default async function EditProductPage({ params, searchParams }: { params
           isBestSeller: p.isBestSeller,
           isActive: p.isActive,
           weightGrams: p.weightGrams ? String(p.weightGrams) : "",
+          customNailsEnabled: p.customNailsEnabled,
+          customNailsInstructions: p.customNailsInstructions ?? "",
           images: p.images.map((i) => ({ url: i.url, alt: i.alt ?? "" })),
           variants: p.variants.map((v) => ({
             id: v.id,

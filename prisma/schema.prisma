@@ -23,19 +23,20 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  addresses      Address[]
-  orders         Order[]
-  reviews        Review[]
-  wishlist       WishlistItem[]
-  cart           Cart?
-  resetTokens    PasswordResetToken[]
-  couponUsages   CouponUsage[]
+  addresses          Address[]
+  orders             Order[]
+  reviews            Review[]
+  wishlist           WishlistItem[]
+  cart               Cart?
+  nailCustomizations NailCustomization[]
+  resetTokens        PasswordResetToken[]
+  couponUsages       CouponUsage[]
 }
 
 enum AdminRole {
-  OWNER   // full access, including other admins and settings
+  OWNER // full access, including other admins and settings
   MANAGER // products, orders, customers, coupons, content
-  STAFF   // orders and stock only
+  STAFF // orders and stock only
 }
 
 model Admin {
@@ -109,35 +110,39 @@ model Category {
 }
 
 model Product {
-  id               String   @id @default(cuid())
-  name             String
-  slug             String   @unique
-  sku              String?  @unique
-  shortDescription String?
-  description      String
-  price            Int // regular price (MRP), paise
-  salePrice        Int? // discounted price, paise
-  minPrice         Int      @default(0) // lowest price a shopper pays (incl. variants), kept in sync on save; used for price filters/sorting
-  stock            Int      @default(0) // used when the product has no variants
-  categoryId       String
-  tags             String[]
-  isFeatured       Boolean  @default(false)
-  isBestSeller     Boolean  @default(false)
-  isActive         Boolean  @default(true)
-  ratingAvg        Float    @default(0)
-  ratingCount      Int      @default(0)
-  salesCount       Int      @default(0)
-  weightGrams      Int?
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
+  id                      String   @id @default(cuid())
+  name                    String
+  slug                    String   @unique
+  sku                     String?  @unique
+  shortDescription        String?
+  description             String
+  price                   Int // regular price (MRP), paise
+  salePrice               Int? // discounted price, paise
+  minPrice                Int      @default(0) // lowest price a shopper pays (incl. variants), kept in sync on save; used for price filters/sorting
+  stock                   Int      @default(0) // used when the product has no variants
+  categoryId              String
+  tags                    String[]
+  isFeatured              Boolean  @default(false)
+  isBestSeller            Boolean  @default(false)
+  isActive                Boolean  @default(true)
+  ratingAvg               Float    @default(0)
+  ratingCount             Int      @default(0)
+  salesCount              Int      @default(0)
+  weightGrams             Int?
+  // Customized nails: when on, shoppers can upload design reference photos for this product.
+  customNailsEnabled      Boolean  @default(false)
+  customNailsInstructions String?  @db.Text // shown to shoppers in the customization popup
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
 
-  category  Category         @relation(fields: [categoryId], references: [id])
-  images    ProductImage[]
-  variants  ProductVariant[]
-  reviews   Review[]
-  wishlist  WishlistItem[]
-  cartItems CartItem[]
-  stockLogs InventoryLog[]
+  category           Category            @relation(fields: [categoryId], references: [id])
+  images             ProductImage[]
+  variants           ProductVariant[]
+  reviews            Review[]
+  wishlist           WishlistItem[]
+  cartItems          CartItem[]
+  stockLogs          InventoryLog[]
+  nailCustomizations NailCustomization[]
 
   @@index([categoryId])
   @@index([isActive, isFeatured])
@@ -146,11 +151,11 @@ model Product {
 }
 
 model ProductImage {
-  id        String @id @default(cuid())
+  id        String  @id @default(cuid())
   productId String
   url       String
   alt       String?
-  sortOrder Int    @default(0)
+  sortOrder Int     @default(0)
 
   product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
@@ -160,13 +165,13 @@ model ProductImage {
 /// Unit for measured variants (volume or weight)
 enum VariantUnit {
   ML // millilitre
-  L  // litre
-  G  // gram
+  L // litre
+  G // gram
   KG // kilogram
 }
 
 model ProductVariant {
-  id        String  @id @default(cuid())
+  id        String       @id @default(cuid())
   productId String
   name      String // e.g. "Medium · Rose Gold"
   size      String? // shown to customers; set from quantity + unit when those are given
@@ -174,12 +179,12 @@ model ProductVariant {
   unit      VariantUnit?
   color     String?
   colorHex  String?
-  sku       String? @unique
+  sku       String?      @unique
   price     Int? // overrides product price when set
   salePrice Int?
-  stock     Int     @default(0)
-  isActive  Boolean @default(true)
-  sortOrder Int     @default(0)
+  stock     Int          @default(0)
+  isActive  Boolean      @default(true)
+  sortOrder Int          @default(0)
 
   product   Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
   cartItems CartItem[]
@@ -217,17 +222,38 @@ model Cart {
 }
 
 model CartItem {
-  id        String  @id @default(cuid())
-  cartId    String
-  productId String
-  variantId String?
-  quantity  Int
+  id              String  @id @default(cuid())
+  cartId          String
+  productId       String
+  variantId       String?
+  quantity        Int
+  customizationId String? // each cart line keeps its own nail design photos
 
-  cart    Cart            @relation(fields: [cartId], references: [id], onDelete: Cascade)
-  product Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
-  variant ProductVariant? @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  cart          Cart               @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product       Product            @relation(fields: [productId], references: [id], onDelete: Cascade)
+  variant       ProductVariant?    @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  customization NailCustomization? @relation(fields: [customizationId], references: [id], onDelete: SetNull)
 
   @@index([cartId])
+}
+
+/// Design reference photos a shopper uploaded for one customized-nails cart line.
+/// Images are storage references (never binaries) served only to the owner and admins.
+model NailCustomization {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String?
+  images    String[] // storage references, e.g. "local:<file>" or "cld:<public id>"
+  note      String?  @db.Text // optional message from the shopper
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product    Product?    @relation(fields: [productId], references: [id], onDelete: SetNull)
+  cartItems  CartItem[]
+  orderItems OrderItem[]
+
+  @@index([userId])
 }
 
 model WishlistItem {
@@ -357,18 +383,23 @@ model Order {
 }
 
 model OrderItem {
-  id          String  @id @default(cuid())
-  orderId     String
-  productId   String?
-  variantId   String?
-  name        String
-  variantName String?
-  image       String?
-  unitPrice   Int
-  quantity    Int
-  lineTotal   Int
+  id              String   @id @default(cuid())
+  orderId         String
+  productId       String?
+  variantId       String?
+  name            String
+  variantName     String?
+  image           String?
+  unitPrice       Int
+  quantity        Int
+  lineTotal       Int
+  // Copy of the shopper's nail design photos at the time of ordering, kept for good.
+  customizationId String?
+  customImages    String[] @default([])
+  customNote      String?  @db.Text
 
-  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  order         Order              @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  customization NailCustomization? @relation(fields: [customizationId], references: [id], onDelete: SetNull)
 
   @@index([orderId])
 }

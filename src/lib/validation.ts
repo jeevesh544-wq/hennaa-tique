@@ -43,6 +43,7 @@ export const addressSchema = z.object({
 export const cartLineSchema = z.object({
   productId: z.string().min(1).max(40),
   variantId: z.string().min(1).max(40).nullable().optional(),
+  customizationId: z.string().min(1).max(40).nullable().optional(),
   quantity: z.number().int().min(1).max(20),
 });
 export const cartSchema = z.array(cartLineSchema).max(50);
@@ -110,5 +111,21 @@ export const productInputSchema = z
     weightGrams: z.number().int().min(0).optional().nullable(),
     images: z.array(z.object({ url: z.string().min(1).max(500), alt: trimmed(200).optional().nullable() })).max(12),
     variants: z.array(variantInputSchema).max(50),
+    customNailsEnabled: z.boolean().default(false),
+    customNailsInstructions: trimmed(3000).optional().nullable(),
   })
-  .refine((p) => p.salePrice == null || p.salePrice < p.price, { message: "Discounted price must be lower than the price", path: ["salePrice"] });
+  .refine((p) => p.salePrice == null || p.salePrice < p.price, { message: "Discounted price must be lower than the price", path: ["salePrice"] })
+  .refine((p) => !p.customNailsEnabled || (p.customNailsInstructions ?? "").trim().length >= 10, {
+    message: "Add customized nail instructions (at least 10 characters) so shoppers know what photos to send",
+    path: ["customNailsInstructions"],
+  });
+
+/** A shopper's customized-nails design: up to 5 reference photos (upload tokens) and an optional note. */
+export const nailCustomizationSchema = z.object({
+  productId: z.string().min(1).max(40),
+  images: z
+    .array(z.string().regex(/^[lc]-[0-9a-f]{12}-[0-9a-f]{24}\.(jpg|png|webp)$/, "Invalid photo reference"))
+    .min(1, "Please add at least one reference photo")
+    .max(5, "You can add up to 5 photos"),
+  note: trimmed(500).optional().nullable(),
+});

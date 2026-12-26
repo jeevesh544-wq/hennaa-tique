@@ -115,6 +115,10 @@ export async function createOrder(user: { id: string; name: string }, input: Che
             unitPrice: l.unitPrice,
             quantity: l.quantity,
             lineTotal: l.lineTotal,
+            // Keep the nail design photos with the order item for good.
+            customizationId: l.customization?.id ?? null,
+            customImages: l.customization?.images.map((i) => i.token) ?? [],
+            customNote: l.customization?.note ?? null,
           })),
         },
         events: { create: cod ? [{ status: "PLACED", note: "Cash on Delivery order placed" }] : [] },
