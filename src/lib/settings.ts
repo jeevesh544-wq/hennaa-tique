@@ -33,6 +33,42 @@ export type BrandingSettings = {
   logoUrl: string | null;
 };
 
+/** One picture in the homepage "Designs that bloom" gallery. */
+export type DesignTile = {
+  id: string;
+  image: string;
+  title: string;
+  note: string;
+  link: string;
+  tall: boolean; // spans two rows on desktop
+  visible: boolean;
+};
+export type DesignGallerySettings = {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  buttonLabel: string;
+  buttonLink: string;
+  tiles: DesignTile[];
+};
+export const DESIGN_TILE_LIMIT = 12;
+const tile = (id: string, title: string, note: string, tall = false): DesignTile => ({ id, image: `/film/stills/${id}.webp`, title, note, link: "/collections/henna", tall, visible: true });
+export const DEFAULT_DESIGN_GALLERY: DesignGallerySettings = {
+  eyebrow: "Made with our cones",
+  title: "Designs that bloom",
+  intro: "From a single mandala to full bridal hands, every pattern starts with fresh, organic paste and a steady cone.",
+  buttonLabel: "Shop henna cones",
+  buttonLink: "/collections/henna",
+  tiles: [
+    tile("g-bridal", "Bridal hands", "Full mandala palms", true),
+    tile("g-arabic", "Arabic mehendi", "Bold flowing trails"),
+    tile("g-mandala", "Mandala designs", "A single centrepiece"),
+    tile("g-full", "Full-hand bridal", "Fingertip to wrist", true),
+    tile("g-floral", "Floral patterns", "Light, everyday blooms"),
+    tile("g-feet", "Feet mehendi", "Anklet-style borders"),
+  ],
+};
+
 /** The original logo shipped with the site. */
 export const DEFAULT_LOGO = "/brand/logo.png";
 
@@ -66,6 +102,7 @@ export const DEFAULT_SETTINGS = {
     announcement: "Free shipping across India on orders above ₹999 · Worldwide delivery available",
   } as HomepageSettings,
   branding: { logoUrl: DEFAULT_LOGO } as BrandingSettings,
+  designs: DEFAULT_DESIGN_GALLERY,
 };
 
 export type SettingKey = keyof typeof DEFAULT_SETTINGS;
@@ -83,6 +120,7 @@ export const getSettings = cache(async () => {
     checkout: { ...DEFAULT_SETTINGS.checkout, ...(map.checkout as object) } as CheckoutSettings,
     homepage: { ...DEFAULT_SETTINGS.homepage, ...(map.homepage as object) } as HomepageSettings,
     branding: { ...DEFAULT_SETTINGS.branding, ...(map.branding as object) } as BrandingSettings,
+    designs: { ...DEFAULT_SETTINGS.designs, ...(map.designs as object) } as DesignGallerySettings,
   };
 });
 

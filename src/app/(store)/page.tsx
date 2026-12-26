@@ -14,7 +14,7 @@ import { Logo, SectionHeading } from "@/components/ui";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 
 export default async function HomePage() {
-  const { homepage, store, branding } = await getSettings();
+  const { homepage, store, branding, designs } = await getSettings();
   const now = new Date();
   const [featured, best, fresh, sale, banners, coupons, testimonials, hennaCount, nailsCount, insta] = await Promise.all([
     productsWhere({ isFeatured: true }, 8),
@@ -103,7 +103,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <HennaDesigns />
+      <HennaDesigns gallery={designs} />
 
       {featured.length > 0 && (
         <section className="container-lux py-20">

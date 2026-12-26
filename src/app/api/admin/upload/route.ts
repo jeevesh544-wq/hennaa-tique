@@ -8,7 +8,7 @@ import { looksLikeImage } from "@/lib/image-check";
 const MAX_BYTES = 5 * 1024 * 1024;
 const TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif" };
 
-async function uploadToCloudinary(buf: Buffer, type: string, kind: "products" | "branding") {
+async function uploadToCloudinary(buf: Buffer, type: string, kind: "products" | "branding" | "designs") {
   const cloud = process.env.CLOUDINARY_CLOUD_NAME!;
   const key = process.env.CLOUDINARY_API_KEY!;
   const secret = process.env.CLOUDINARY_API_SECRET!;
@@ -34,7 +34,8 @@ export const POST = route(async (req) => {
   await requireAdmin("MANAGER");
   const form = await req.formData();
   const files = form.getAll("files").filter((f): f is File => f instanceof File);
-  const kind = form.get("kind") === "branding" ? "branding" : "products";
+  const k = form.get("kind");
+  const kind = k === "branding" ? "branding" : k === "designs" ? "designs" : "products";
   if (!files.length) throw new HttpError(400, "No files received.");
   if (files.length > 10) throw new HttpError(400, "Upload up to 10 images at a time.");
 

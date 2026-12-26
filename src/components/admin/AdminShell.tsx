@@ -3,8 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  BarChart3, Boxes, FolderTree, LayoutDashboard, LogOut, Mail, Menu, MessageSquareQuote, Package, Settings, ShoppingCart, Star, Ticket, Users, X, ExternalLink, Image as ImageIcon, Palette,
-} from "lucide-react";
+  BarChart3, Boxes, FolderTree, LayoutDashboard, LogOut, Mail, Menu, MessageSquareQuote, Package, Settings, ShoppingCart, Star, Ticket, Users, X, ExternalLink, Image as ImageIcon, Palette, Flower2 } from "lucide-react";
 import clsx from "clsx";
 import { Logo } from "@/components/ui";
 import { useBrand } from "@/components/brand/BrandProvider";
@@ -19,6 +18,7 @@ const NAV = [
   { href: "/admin/coupons", label: "Coupons", icon: Ticket, min: "MANAGER" },
   { href: "/admin/content", label: "Homepage & Banners", icon: ImageIcon, min: "MANAGER" },
   { href: "/admin/branding", label: "Branding & Logo", icon: Palette, min: "MANAGER" },
+  { href: "/admin/designs", label: "Henna Designs Gallery", icon: Flower2, min: "MANAGER" },
   { href: "/admin/reviews", label: "Reviews", icon: Star, min: "MANAGER" },
   { href: "/admin/messages", label: "Messages", icon: Mail, min: "MANAGER" },
   { href: "/admin/reports", label: "Sales Reports", icon: BarChart3, min: "MANAGER" },
