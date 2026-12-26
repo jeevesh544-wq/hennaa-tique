@@ -8,7 +8,7 @@ import { QtyStepper } from "@/components/layout/CartDrawer";
 import { useCart } from "@/store/cart";
 import { useSession } from "@/store/session";
 
-type Variant = { id: string; name: string; size: string | null; color: string | null; colorHex: string | null; price: number; mrp: number; stock: number };
+type Variant = { id: string; name: string; size: string | null; measured?: boolean; color: string | null; colorHex: string | null; price: number; mrp: number; stock: number };
 
 export function ProductPurchase({
   product,
@@ -78,7 +78,7 @@ export function ProductPurchase({
         <div className="space-y-4">
           {sizes.length > 0 && (
             <div>
-              <p className="label">Size {variant?.size && <span className="normal-case tracking-normal text-charcoal-400">— {variant.size}</span>}</p>
+              <p className="label">{product.variants.some((x) => x.measured) ? "Pack size" : "Size"} {variant?.size && <span className="normal-case tracking-normal text-charcoal-400">— {variant.size}</span>}</p>
               <div className="flex flex-wrap gap-2">
                 {sizes.map((s) => {
                   const out = product.variants.filter((v) => v.size === s).every((v) => v.stock <= 0);

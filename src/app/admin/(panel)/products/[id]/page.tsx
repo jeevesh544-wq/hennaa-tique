@@ -47,6 +47,8 @@ export default async function EditProductPage({ params, searchParams }: { params
             id: v.id,
             name: v.name,
             size: v.size ?? "",
+            quantity: v.quantity ? String(Number(v.quantity)) : "",
+            unit: v.unit ?? "",
             color: v.color ?? "",
             colorHex: v.colorHex ?? "",
             sku: v.sku ?? "",

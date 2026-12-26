@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { VARIANT_UNITS } from "./format";
 
 const trimmed = (max: number) => z.string().trim().max(max);
 
@@ -74,10 +75,13 @@ export const contactSchema = z.object({
   message: trimmed(4000).min(10, "Please write a little more"),
 });
 
-export const variantInputSchema = z.object({
+export const variantInputSchema = z
+  .object({
   id: z.string().optional(),
   name: trimmed(80).min(1),
   size: trimmed(40).optional().nullable(),
+  quantity: z.number().positive("Quantity must be more than 0").max(100_000).optional().nullable(),
+  unit: z.enum(VARIANT_UNITS).optional().nullable(),
   color: trimmed(40).optional().nullable(),
   colorHex: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional().nullable().or(z.literal("")),
   sku: trimmed(60).optional().nullable(),
@@ -85,7 +89,8 @@ export const variantInputSchema = z.object({
   salePrice: z.number().int().min(0).optional().nullable(),
   stock: z.number().int().min(0).max(1_000_000),
   isActive: z.boolean().default(true),
-});
+  })
+  .refine((v) => (v.quantity == null) === (v.unit == null), { message: "Give both a quantity and a unit (ml, L, g or kg), or neither", path: ["unit"] });
 
 export const productInputSchema = z
   .object({

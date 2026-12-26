@@ -2,11 +2,23 @@ import { revalidatePath } from "next/cache";
 import type { z } from "zod";
 import { prisma } from "./db";
 import { computeMinPrice } from "./catalog";
-import { slugify } from "./format";
+import { formatQuantity, slugify } from "./format";
 import { HttpError } from "./http";
 import type { productInputSchema } from "./validation";
 
 export type ProductInput = z.infer<typeof productInputSchema>;
+
+type VariantInput = ProductInput["variants"][number];
+
+/** Measured variants (ml, L, g, kg) get their size label from quantity + unit. */
+function variantMeasure(v: VariantInput) {
+  const measured = formatQuantity(v.quantity, v.unit);
+  return {
+    size: measured ?? (v.size || null),
+    quantity: measured ? v.quantity! : null,
+    unit: measured ? v.unit! : null,
+  };
+}
 
 async function uniqueSlug(base: string, excludeId?: string) {
   const root = slugify(base) || "product";
@@ -57,7 +69,7 @@ export async function createProduct(input: ProductInput, adminId: string) {
       variants: {
         create: input.variants.map((v, i) => ({
           name: v.name,
-          size: v.size || null,
+          ...variantMeasure(v),
           color: v.color || null,
           colorHex: v.colorHex || null,
           sku: v.sku || null,
@@ -116,7 +128,7 @@ export async function updateProduct(id: string, input: ProductInput, adminId: st
     for (const [i, v] of input.variants.entries()) {
       const data = {
         name: v.name,
-        size: v.size || null,
+        ...variantMeasure(v),
         color: v.color || null,
         colorHex: v.colorHex || null,
         sku: v.sku || null,

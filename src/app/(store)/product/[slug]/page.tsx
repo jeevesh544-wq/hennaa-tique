@@ -45,7 +45,7 @@ export default async function ProductPage({ params }: Props) {
   const base = effectivePrice(p);
   const variants = p.variants.map((v) => {
     const ep = effectivePrice(p, v);
-    return { id: v.id, name: v.name, size: v.size, color: v.color, colorHex: v.colorHex, price: ep.unit, mrp: ep.regular, stock: v.stock };
+    return { id: v.id, name: v.name, size: v.size, measured: v.unit !== null, color: v.color, colorHex: v.colorHex, price: ep.unit, mrp: ep.regular, stock: v.stock };
   });
   const related = (await productsWhere({ categoryId: p.categoryId, id: { not: p.id } }, 4)).map(toCard);
   const fallbackRelated = related.length < 4 ? (await productsWhere({ id: { notIn: [p.id, ...related.map((r) => r.id)] }, category: { parentId: p.category.parentId } }, 4 - related.length)).map(toCard) : [];

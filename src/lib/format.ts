@@ -66,3 +66,16 @@ export const TRACKING_STEPS = [
   "OUT_FOR_DELIVERY",
   "DELIVERED",
 ] as const;
+
+/** Units a variant can be measured in (matches the VariantUnit enum in the database). */
+export const VARIANT_UNITS = ["ML", "L", "G", "KG"] as const;
+export type VariantUnit = (typeof VARIANT_UNITS)[number];
+export const VARIANT_UNIT_LABEL: Record<VariantUnit, string> = { ML: "ml", L: "L", G: "g", KG: "kg" };
+
+/** "250 ml", "1.5 kg". Returns null unless both parts are given. */
+export function formatQuantity(quantity: number | string | null | undefined, unit: VariantUnit | null | undefined) {
+  if (quantity === null || quantity === undefined || quantity === "" || !unit) return null;
+  const n = Number(quantity);
+  if (!Number.isFinite(n) || n <= 0) return null;
+  return `${Number(n.toFixed(3))} ${VARIANT_UNIT_LABEL[unit]}`;
+}

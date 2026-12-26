@@ -4,9 +4,9 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowUp, ImagePlus, Plus, Trash2, Upload } from "lucide-react";
 import { api } from "@/lib/api-client";
-import { slugify } from "@/lib/format";
+import { formatQuantity, slugify, VARIANT_UNITS, VARIANT_UNIT_LABEL, type VariantUnit } from "@/lib/format";
 
-type Variant = { id?: string; name: string; size: string; color: string; colorHex: string; sku: string; price: string; salePrice: string; stock: string; isActive: boolean };
+type Variant = { id?: string; name: string; size: string; quantity: string; unit: VariantUnit | ""; color: string; colorHex: string; sku: string; price: string; salePrice: string; stock: string; isActive: boolean };
 export type ProductFormValue = {
   id?: string;
   name: string;
@@ -90,8 +90,10 @@ export function ProductForm({ initial, categories }: { initial: ProductFormValue
         images: v.images.map((i) => ({ url: i.url, alt: i.alt || v.name })),
         variants: v.variants.map((x) => ({
           id: x.id,
-          name: x.name || [x.size, x.color].filter(Boolean).join(" · "),
+          name: x.name || [formatQuantity(x.quantity, x.unit || null) ?? x.size, x.color].filter(Boolean).join(" · "),
           size: x.size || null,
+          quantity: x.quantity ? Number(x.quantity) : null,
+          unit: x.unit || null,
           color: x.color || null,
           colorHex: x.colorHex || null,
           sku: x.sku || null,
@@ -211,17 +213,17 @@ export function ProductForm({ initial, categories }: { initial: ProductFormValue
         <section className="rounded-2xl border border-plum/10 bg-white p-5">
           <div className="mb-2 flex items-center justify-between">
             <h2 className="font-display text-xl text-plum">Variants</h2>
-            <button type="button" className="btn-outline px-3 py-1.5 text-xs" onClick={() => set("variants", [...v.variants, { name: "", size: "", color: "", colorHex: "", sku: "", price: "", salePrice: "", stock: "0", isActive: true }])}>
+            <button type="button" className="btn-outline px-3 py-1.5 text-xs" onClick={() => set("variants", [...v.variants, { name: "", size: "", quantity: "", unit: "", color: "", colorHex: "", sku: "", price: "", salePrice: "", stock: "0", isActive: true }])}>
               <Plus size={14} /> Add variant
             </button>
           </div>
-          <p className="mb-4 text-xs text-charcoal-400">Use variants for sizes, colours or pack options. Leave price empty to use the product price. With variants, stock is tracked per variant.</p>
+          <p className="mb-4 text-xs text-charcoal-400">Use variants for sizes, colours or pack options. For liquids and powders, enter a quantity and pick ml, L, g or kg: the size shown to customers (e.g. “250 ml”) is filled in for you. Leave price empty to use the product price. With variants, stock is tracked per variant.</p>
           {v.variants.length > 0 && (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[820px] text-xs">
+              <table className="w-full min-w-[1040px] text-xs">
                 <thead className="text-left uppercase tracking-wider text-charcoal-400">
                   <tr>
-                    {["Name", "Size", "Colour", "Hex", "SKU", "Price ₹", "Sale ₹", "Stock", "Active", ""].map((h) => (
+                    {["Name", "Qty", "Unit", "Size", "Colour", "Hex", "SKU", "Price ₹", "Sale ₹", "Stock", "Active", ""].map((h) => (
                       <th key={h} className="px-1 pb-2 font-medium">{h}</th>
                     ))}
                   </tr>
@@ -229,8 +231,23 @@ export function ProductForm({ initial, categories }: { initial: ProductFormValue
                 <tbody>
                   {v.variants.map((x, i) => (
                     <tr key={x.id ?? `n${i}`}>
-                      <td className="p-1"><input className="input px-2 py-1.5 text-xs" value={x.name} onChange={(e) => setVariant(i, { name: e.target.value })} placeholder="auto" /></td>
-                      <td className="p-1"><input className="input w-20 px-2 py-1.5 text-xs" value={x.size} onChange={(e) => setVariant(i, { size: e.target.value })} /></td>
+                      <td className="p-1"><input className="input w-32 px-2 py-1.5 text-xs" value={x.name} onChange={(e) => setVariant(i, { name: e.target.value })} placeholder="auto" /></td>
+                      <td className="p-1"><input type="number" step="any" min="0" className="input w-20 px-2 py-1.5 text-xs" value={x.quantity} onChange={(e) => setVariant(i, { quantity: e.target.value })} placeholder="250" aria-label="Quantity" /></td>
+                      <td className="p-1">
+                        <select className="input w-20 px-2 py-1.5 text-xs" value={x.unit} onChange={(e) => setVariant(i, { unit: e.target.value as VariantUnit | "" })} aria-label="Unit">
+                          <option value="">—</option>
+                          {VARIANT_UNITS.map((u) => (
+                            <option key={u} value={u}>{VARIANT_UNIT_LABEL[u]}</option>
+                          ))}
+                        </select>
+                      </td>
+                      <td className="p-1">
+                        {formatQuantity(x.quantity, x.unit || null) ? (
+                          <span className="block w-20 px-2 py-1.5 text-charcoal-400" title="Set from quantity and unit">{formatQuantity(x.quantity, x.unit || null)}</span>
+                        ) : (
+                          <input className="input w-20 px-2 py-1.5 text-xs" value={x.size} onChange={(e) => setVariant(i, { size: e.target.value })} placeholder="S, M…" />
+                        )}
+                      </td>
                       <td className="p-1"><input className="input w-24 px-2 py-1.5 text-xs" value={x.color} onChange={(e) => setVariant(i, { color: e.target.value })} /></td>
                       <td className="p-1"><input type="color" className="h-8 w-10 rounded" value={x.colorHex || "#cccccc"} onChange={(e) => setVariant(i, { colorHex: e.target.value })} /></td>
                       <td className="p-1"><input className="input w-24 px-2 py-1.5 text-xs" value={x.sku} onChange={(e) => setVariant(i, { sku: e.target.value })} /></td>

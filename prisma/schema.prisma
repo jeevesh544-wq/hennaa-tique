@@ -157,11 +157,21 @@ model ProductImage {
   @@index([productId])
 }
 
+/// Unit for measured variants (volume or weight)
+enum VariantUnit {
+  ML // millilitre
+  L  // litre
+  G  // gram
+  KG // kilogram
+}
+
 model ProductVariant {
   id        String  @id @default(cuid())
   productId String
   name      String // e.g. "Medium · Rose Gold"
-  size      String?
+  size      String? // shown to customers; set from quantity + unit when those are given
+  quantity  Decimal?     @db.Decimal(10, 3) // e.g. 250 for "250 ml", 1.5 for "1.5 kg"
+  unit      VariantUnit?
   color     String?
   colorHex  String?
   sku       String? @unique
