@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Leaf, HandHeart, Globe2, Sparkles } from "lucide-react";
-import { PageHero } from "@/components/ui";
+import { Logo, PageHero } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 
 export const metadata = {
@@ -15,7 +15,7 @@ export default function AboutPage() {
       <PageHero eyebrow="Our story" title="Beauty in every detail" subtitle="A small studio with a big love for tradition, craft and the women who wear our work." />
       <section className="container-lux grid items-center gap-12 py-16 md:grid-cols-2">
         <Reveal className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-[3rem] bg-ivory shadow-luxe">
-          <Image src="/brand/logo.png" alt="Hennaa Tique" fill sizes="400px" className="object-contain p-10" />
+          <div className="absolute inset-10"><Logo fill sizes="400px" priority={false} /></div>
         </Reveal>
         <Reveal delay={0.1} className="prose-lux">
           <h2>From one cone to a boutique</h2>

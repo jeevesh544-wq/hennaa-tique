@@ -4,110 +4,202 @@ import { Canvas, useFrame, type ThreeElements } from "@react-three/fiber";
 import { ContactShadows, Environment, Float, Lightformer, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
 
-/** Procedural mehndi pattern painted onto the henna cone wrap. */
-function useMehndiTexture() {
+/* ───────────────────────── textures (drawn once, no downloads) ───────────────────────── */
+
+function canvasTexture(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, srgb = true) {
+  if (typeof document === "undefined") return null;
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  draw(c.getContext("2d")!);
+  const tex = new THREE.CanvasTexture(c);
+  if (srgb) tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+/** Fresh henna paste: dark olive-brown with fine mottling. */
+function usePasteTexture() {
+  return useMemo(
+    () =>
+      canvasTexture(256, 256, (g) => {
+        g.fillStyle = "#5b4220";
+        g.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 2200; i++) {
+          const v = Math.random();
+          g.fillStyle = v > 0.5 ? `rgba(120,92,40,${0.3 * v})` : `rgba(30,22,10,${0.35 * (1 - v)})`;
+          g.fillRect(Math.random() * 256, Math.random() * 256, 2 + Math.random() * 3, 2 + Math.random() * 3);
+        }
+      }),
+    [],
+  );
+}
+
+/** Bump map for the cellophane: the diagonal seam where the film overlaps as it is rolled, plus faint crinkles. */
+function useFilmBump() {
   return useMemo(() => {
-    if (typeof document === "undefined") return null;
-    const c = document.createElement("canvas");
-    c.width = 512;
-    c.height = 512;
-    const g = c.getContext("2d")!;
-    const grad = g.createLinearGradient(0, 0, 512, 0);
-    grad.addColorStop(0, "#5E0F3F");
-    grad.addColorStop(0.5, "#9A2A6B");
-    grad.addColorStop(1, "#5E0F3F");
-    g.fillStyle = grad;
-    g.fillRect(0, 0, 512, 512);
-    g.strokeStyle = "#F9D7E5";
-    g.lineWidth = 3;
-    for (let row = 0; row < 6; row++) {
-      const y = 40 + row * 85;
-      for (let col = 0; col < 5; col++) {
-        const x = 50 + col * 105 + (row % 2) * 50;
-        g.beginPath();
-        g.arc(x, y, 18, 0, Math.PI * 2);
-        g.stroke();
-        g.beginPath();
-        g.arc(x, y, 6, 0, Math.PI * 2);
-        g.fillStyle = "#F9D7E5";
-        g.fill();
-        for (let p = 0; p < 8; p++) {
-          const a = (p / 8) * Math.PI * 2;
+    const tex = canvasTexture(
+      512,
+      512,
+      (g) => {
+        g.fillStyle = "#808080";
+        g.fillRect(0, 0, 512, 512);
+        g.strokeStyle = "#b8b8b8";
+        g.lineWidth = 6;
+        for (let k = -2; k < 4; k++) {
           g.beginPath();
-          g.ellipse(x + Math.cos(a) * 30, y + Math.sin(a) * 30, 9, 4, a, 0, Math.PI * 2);
+          g.moveTo(0, k * 170 + 512);
+          g.lineTo(512, k * 170);
           g.stroke();
         }
-      }
-      g.beginPath();
-      g.moveTo(0, y + 42);
-      for (let x = 0; x <= 512; x += 16) g.lineTo(x, y + 42 + Math.sin(x / 16) * 5);
-      g.stroke();
-    }
-    const tex = new THREE.CanvasTexture(c);
-    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 8;
+        for (let i = 0; i < 90; i++) {
+          g.strokeStyle = `rgba(${Math.random() > 0.5 ? 255 : 0},${Math.random() > 0.5 ? 255 : 0},128,0.06)`;
+          g.lineWidth = 1 + Math.random() * 2;
+          g.beginPath();
+          const x = Math.random() * 512, y = Math.random() * 512;
+          g.moveTo(x, y);
+          g.lineTo(x + (Math.random() - 0.5) * 80, y + (Math.random() - 0.5) * 30);
+          g.stroke();
+        }
+      },
+      false,
+    );
+    if (tex) tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
     return tex;
   }, []);
 }
 
-function HennaCone(props: ThreeElements["group"]) {
-  const tex = useMehndiTexture();
-  const geometry = useMemo(() => {
-    const pts: THREE.Vector2[] = [];
-    for (let i = 0; i <= 40; i++) {
-      const t = i / 40;
-      const r = 0.02 + Math.pow(t, 0.9) * 0.62;
-      pts.push(new THREE.Vector2(r, -1.9 + t * 3.4));
-    }
-    return new THREE.LatheGeometry(pts, 64);
+/** Matte paper label wrapped around the cone, printed with the brand name. */
+function useLabelTexture() {
+  return useMemo(() => {
+    const tex = canvasTexture(1024, 160, (g) => {
+      g.fillStyle = "#fbf3f6";
+      g.fillRect(0, 0, 1024, 160);
+      g.fillStyle = "#7A1452";
+      g.fillRect(0, 0, 1024, 10);
+      g.fillRect(0, 150, 1024, 10);
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      for (const x of [256, 768]) {
+        g.fillStyle = "#7A1452";
+        g.font = "italic 600 58px Georgia, serif";
+        g.fillText("Hennaa Tique", x, 70);
+        g.fillStyle = "#A8396A";
+        g.font = "500 22px Helvetica, Arial, sans-serif";
+        g.fillText("ORGANIC  HENNA  CONE", x, 118);
+      }
+    });
+    if (tex) tex.wrapS = THREE.RepeatWrapping;
+    return tex;
   }, []);
+}
+
+/* ───────────────────────── henna cone ───────────────────────── */
+
+const CONE_LEN = 3.4;
+const coneRadius = (t: number) => 0.015 + Math.pow(t, 0.85) * 0.58; // t = 0 at the tip, 1 at the top
+
+function lathe(radius: (t: number) => number, from = 0, to = 1, segments = 48) {
+  const pts: THREE.Vector2[] = [];
+  for (let i = 0; i <= segments; i++) {
+    const t = from + ((to - from) * i) / segments;
+    pts.push(new THREE.Vector2(radius(t), -1.9 + t * CONE_LEN));
+  }
+  return new THREE.LatheGeometry(pts, 72);
+}
+
+function HennaCone(props: ThreeElements["group"]) {
+  const paste = usePasteTexture();
+  const bump = useFilmBump();
+  const label = useLabelTexture();
+
+  const { pasteGeo, filmGeo, labelGeo, crimpGeo } = useMemo(() => {
+    // Paste fills the cone to ~88% of its length; the film runs the full length and gathers at the top.
+    const pasteGeo = lathe((t) => coneRadius(t) * 0.93, 0.02, 0.88);
+    const filmGeo = lathe(coneRadius, 0, 0.9);
+    const labelGeo = new THREE.CylinderGeometry(coneRadius(0.82) * 1.01, coneRadius(0.66) * 1.01, CONE_LEN * 0.16, 72, 1, true);
+    // Gathered, crimped cellophane closing the top.
+    const crimpPts: THREE.Vector2[] = [];
+    for (let i = 0; i <= 24; i++) {
+      const t = i / 24;
+      const r = coneRadius(0.9) * (1 - 0.82 * Math.sin((t * Math.PI) / 2)) + 0.02 * Math.sin(t * 40);
+      crimpPts.push(new THREE.Vector2(Math.max(0.05, r), -1.9 + CONE_LEN * 0.9 + t * 0.42));
+    }
+    const crimpGeo = new THREE.LatheGeometry(crimpPts, 72);
+    return { pasteGeo, filmGeo, labelGeo, crimpGeo };
+  }, []);
+
+  if (bump) bump.repeat.set(3, 2);
+
   return (
     <group {...props}>
-      <mesh geometry={geometry} castShadow>
-        <meshPhysicalMaterial map={tex ?? undefined} color="#ffffff" roughness={0.35} clearcoat={0.8} clearcoatRoughness={0.25} sheen={0.4} sheenColor="#F9D7E5" />
+      {/* henna paste */}
+      <mesh geometry={pasteGeo}>
+        <meshStandardMaterial map={paste ?? undefined} color="#ffffff" roughness={0.55} metalness={0} />
       </mesh>
-      {/* rose-gold band */}
-      <mesh position={[0, 1.38, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[0.63, 0.07, 24, 96]} />
-        <meshStandardMaterial color="#E59AB8" metalness={1} roughness={0.18} />
+      {/* clear cellophane wrap */}
+      <mesh geometry={filmGeo} castShadow>
+        <meshPhysicalMaterial
+          color="#ffffff"
+          transmission={0.96}
+          thickness={0.04}
+          ior={1.45}
+          roughness={0.12}
+          clearcoat={1}
+          clearcoatRoughness={0.1}
+          bumpMap={bump ?? undefined}
+          bumpScale={0.6}
+          transparent
+          opacity={0.98}
+          side={THREE.DoubleSide}
+        />
       </mesh>
-      {/* cellophane twist */}
-      <mesh position={[0, 1.7, 0]}>
-        <coneGeometry args={[0.6, 0.6, 48, 1, true]} />
-        <meshPhysicalMaterial color="#FFF0F6" transmission={0.7} thickness={0.2} roughness={0.15} transparent opacity={0.65} side={THREE.DoubleSide} />
+      {/* paper label */}
+      <mesh geometry={labelGeo} position={[0, -1.9 + CONE_LEN * 0.74, 0]}>
+        <meshStandardMaterial map={label ?? undefined} roughness={0.85} metalness={0} side={THREE.DoubleSide} />
       </mesh>
-      <mesh position={[0, 0.3, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[0.47, 0.025, 16, 96]} />
-        <meshStandardMaterial color="#F9D7E5" metalness={0.9} roughness={0.25} />
+      {/* crimped top */}
+      <mesh geometry={crimpGeo}>
+        <meshPhysicalMaterial color="#ffffff" transmission={0.85} thickness={0.05} roughness={0.25} bumpMap={bump ?? undefined} bumpScale={1} transparent opacity={0.9} side={THREE.DoubleSide} />
+      </mesh>
+      {/* small paper tape holding the twist */}
+      <mesh position={[0, -1.9 + CONE_LEN * 0.9 + 0.16, 0]}>
+        <cylinderGeometry args={[0.2, 0.24, 0.12, 48, 1, true]} />
+        <meshStandardMaterial color="#7A1452" roughness={0.8} side={THREE.DoubleSide} />
       </mesh>
     </group>
   );
 }
 
-function useNailGeometry(shape: "almond" | "coffin") {
+/* ───────────────────────── press-on nails ───────────────────────── */
+
+function useNailGeometry(shape: "almond" | "square") {
   return useMemo(() => {
     const s = new THREE.Shape();
     if (shape === "almond") {
-      s.moveTo(-0.32, -0.55);
-      s.lineTo(-0.32, 0.1);
-      s.bezierCurveTo(-0.32, 0.55, -0.12, 0.82, 0, 0.86);
-      s.bezierCurveTo(0.12, 0.82, 0.32, 0.55, 0.32, 0.1);
-      s.lineTo(0.32, -0.55);
-      s.quadraticCurveTo(0, -0.72, -0.32, -0.55);
+      s.moveTo(-0.3, -0.6);
+      s.lineTo(-0.3, 0.12);
+      s.bezierCurveTo(-0.3, 0.55, -0.1, 0.84, 0, 0.88);
+      s.bezierCurveTo(0.1, 0.84, 0.3, 0.55, 0.3, 0.12);
+      s.lineTo(0.3, -0.6);
+      s.quadraticCurveTo(0, -0.74, -0.3, -0.6);
     } else {
-      s.moveTo(-0.32, -0.55);
-      s.lineTo(-0.2, 0.86);
-      s.lineTo(0.2, 0.86);
-      s.lineTo(0.32, -0.55);
-      s.quadraticCurveTo(0, -0.72, -0.32, -0.55);
+      // soft square
+      s.moveTo(-0.3, -0.6);
+      s.lineTo(-0.3, 0.74);
+      s.quadraticCurveTo(-0.3, 0.86, -0.18, 0.86);
+      s.lineTo(0.18, 0.86);
+      s.quadraticCurveTo(0.3, 0.86, 0.3, 0.74);
+      s.lineTo(0.3, -0.6);
+      s.quadraticCurveTo(0, -0.74, -0.3, -0.6);
     }
-    const geo = new THREE.ExtrudeGeometry(s, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 6, curveSegments: 32 });
-    // Curve the nail across its width like a real nail plate.
+    const geo = new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: true, bevelThickness: 0.018, bevelSize: 0.018, bevelSegments: 8, curveSegments: 48 });
+    // Real nails curve across their width (C-curve) and arch gently along their length.
     const pos = geo.attributes.position;
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i);
-      pos.setZ(i, pos.getZ(i) - x * x * 0.9);
+      const y = pos.getY(i);
+      pos.setZ(i, pos.getZ(i) + Math.sqrt(Math.max(0, 0.36 - x * x)) * 0.55 - 0.33 - y * y * 0.06);
     }
     geo.computeVertexNormals();
     geo.center();
@@ -115,34 +207,63 @@ function useNailGeometry(shape: "almond" | "coffin") {
   }, [shape]);
 }
 
-function Nail({ color, metal = 0, shape = "almond", tip, ...props }: { color: string; metal?: number; shape?: "almond" | "coffin"; tip?: boolean } & ThreeElements["group"]) {
+/** Gradient for a French manicure: base colour with a soft white tip (UVs follow the nail outline). */
+function useFrenchTexture(base: string) {
+  return useMemo(() => {
+    const tex = canvasTexture(32, 256, (g) => {
+      const grad = g.createLinearGradient(0, 256, 0, 0);
+      grad.addColorStop(0, base);
+      grad.addColorStop(0.72, base);
+      grad.addColorStop(0.78, "#fffdfb");
+      grad.addColorStop(1, "#fffdfb");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 32, 256);
+    });
+    if (tex) {
+      // ExtrudeGeometry UVs are the shape's x/y; map y from -0.74…0.88 onto the texture.
+      tex.repeat.set(1 / 0.6, 1 / 1.62);
+      tex.offset.set(0.5, 0.74 / 1.62);
+      tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+    }
+    return tex;
+  }, [base]);
+}
+
+function Nail({ color, shape = "almond", french, shimmer, ...props }: { color: string; shape?: "almond" | "square"; french?: boolean; shimmer?: boolean } & ThreeElements["group"]) {
   const geo = useNailGeometry(shape);
+  const tip = useFrenchTexture(color);
   return (
     <group {...props}>
       <mesh geometry={geo} castShadow>
-        <meshPhysicalMaterial color={color} metalness={metal} roughness={metal ? 0.15 : 0.22} clearcoat={1} clearcoatRoughness={0.05} iridescence={metal ? 0 : 0.25} />
+        <meshPhysicalMaterial
+          color={french ? "#ffffff" : color}
+          map={french ? (tip ?? undefined) : undefined}
+          roughness={shimmer ? 0.35 : 0.28}
+          metalness={shimmer ? 0.35 : 0}
+          clearcoat={1}
+          clearcoatRoughness={0.06}
+          sheen={shimmer ? 0.6 : 0}
+          sheenColor="#ffffff"
+        />
       </mesh>
-      {tip && (
-        <mesh position={[0, 0.62, 0.035]} scale={[0.85, 0.35, 1]} geometry={geo}>
-          <meshStandardMaterial color="#E59AB8" metalness={1} roughness={0.12} />
-        </mesh>
-      )}
     </group>
   );
 }
+
+/* ───────────────────────── motion ───────────────────────── */
 
 function Rig({ children }: { children: React.ReactNode }) {
   const ref = useRef<THREE.Group>(null);
   useFrame((state, delta) => {
     if (!ref.current) return;
     const { x, y } = state.pointer;
-    ref.current.rotation.y = THREE.MathUtils.damp(ref.current.rotation.y, x * 0.35, 3, delta);
-    ref.current.rotation.x = THREE.MathUtils.damp(ref.current.rotation.x, -y * 0.15, 3, delta);
+    ref.current.rotation.y = THREE.MathUtils.damp(ref.current.rotation.y, x * 0.3, 3, delta);
+    ref.current.rotation.x = THREE.MathUtils.damp(ref.current.rotation.x, -y * 0.12, 3, delta);
   });
   return <group ref={ref}>{children}</group>;
 }
 
-function Spinner({ speed = 0.25, children }: { speed?: number; children: React.ReactNode }) {
+function Spinner({ speed = 0.2, children }: { speed?: number; children: React.ReactNode }) {
   const ref = useRef<THREE.Group>(null);
   useFrame((_, d) => {
     if (ref.current) ref.current.rotation.y += d * speed;
@@ -150,45 +271,49 @@ function Spinner({ speed = 0.25, children }: { speed?: number; children: React.R
   return <group ref={ref}>{children}</group>;
 }
 
+/* ───────────────────────── scene ───────────────────────── */
+
 export default function HeroScene({ reduced = false }: { reduced?: boolean }) {
   const speed = reduced ? 0 : 1;
   return (
-    <Canvas shadows dpr={[1, 2]} camera={{ position: [0, 0.3, 8], fov: 35 }} gl={{ antialias: true, alpha: true }}>
-      <ambientLight intensity={0.5} />
-      <directionalLight position={[4, 6, 5]} intensity={2.2} color="#FFF1F6" castShadow />
-      <spotLight position={[-6, 4, 3]} angle={0.5} penumbra={1} intensity={60} color="#E26C9C" />
+    <Canvas shadows dpr={[1, 2]} camera={{ position: [0, 0.3, 9.4], fov: 35 }} gl={{ antialias: true, alpha: true, toneMappingExposure: 1.05 }}>
+      {/* soft, neutral studio light */}
+      <ambientLight intensity={0.55} color="#fff8f4" />
+      <directionalLight position={[3, 6, 5]} intensity={1.6} color="#fff6ef" castShadow shadow-mapSize={[1024, 1024]} />
+      <directionalLight position={[-5, 2, 3]} intensity={0.5} color="#fdeef4" />
       <Environment resolution={256}>
-        <Lightformer form="rect" intensity={3} color="#FFF2F7" position={[0, 5, -5]} scale={[10, 4, 1]} />
-        <Lightformer form="ring" intensity={2} color="#E26C9C" position={[-5, 1, 2]} scale={3} />
-        <Lightformer form="rect" intensity={1.5} color="#F9E9F0" position={[5, 0, 3]} scale={[4, 8, 1]} />
+        <Lightformer form="rect" intensity={2.2} color="#ffffff" position={[0, 5, -4]} scale={[10, 5, 1]} />
+        <Lightformer form="rect" intensity={1.2} color="#fff7f2" position={[-5, 1, 2]} rotation-y={Math.PI / 2} scale={[6, 3, 1]} />
+        <Lightformer form="rect" intensity={1} color="#fdf0f5" position={[5, 0, 3]} rotation-y={-Math.PI / 2} scale={[4, 6, 1]} />
+        <Lightformer form="rect" intensity={0.6} color="#ffffff" position={[0, -4, 2]} rotation-x={-Math.PI / 2} scale={[8, 4, 1]} />
       </Environment>
 
       <Rig>
-        <Float speed={1.4 * speed} rotationIntensity={0.5 * speed} floatIntensity={1.2 * speed}>
-          <Spinner speed={0.25 * speed}>
-            <HennaCone position={[-0.2, 0.1, 0]} rotation={[0.25, 0, -0.45]} scale={1.05} />
+        <Float speed={1.2 * speed} rotationIntensity={0.35 * speed} floatIntensity={0.9 * speed}>
+          <Spinner speed={0.2 * speed}>
+            <HennaCone position={[-0.15, 0.05, 0]} rotation={[0.2, 0, -0.42]} scale={1.05} />
           </Spinner>
         </Float>
 
-        <Float speed={2 * speed} rotationIntensity={1 * speed} floatIntensity={1.5 * speed}>
-          <Nail color="#F2B6CC" tip position={[1.9, 1.1, 0.6]} rotation={[0.2, -0.5, -0.4]} scale={0.95} />
+        <Float speed={1.6 * speed} rotationIntensity={0.6 * speed} floatIntensity={1 * speed}>
+          <Nail color="#E9BDB3" french position={[1.55, 1.15, 0.6]} rotation={[0.25, -0.5, -0.35]} scale={0.85} />
         </Float>
-        <Float speed={1.7 * speed} rotationIntensity={1.2 * speed} floatIntensity={1.3 * speed}>
-          <Nail color="#7A1452" shape="coffin" position={[2.3, -0.7, -0.4]} rotation={[-0.2, 0.4, 0.3]} scale={0.85} />
+        <Float speed={1.4 * speed} rotationIntensity={0.7 * speed} floatIntensity={0.9 * speed}>
+          <Nail color="#7A1452" shape="square" position={[1.75, -0.6, -0.4]} rotation={[-0.2, 0.4, 0.3]} scale={0.78} />
         </Float>
-        <Float speed={2.2 * speed} rotationIntensity={1 * speed} floatIntensity={1.2 * speed}>
-          <Nail color="#E59AB8" metal={1} position={[-2.2, -0.9, 0.5]} rotation={[0.3, 0.6, 0.5]} scale={0.8} />
+        <Float speed={1.8 * speed} rotationIntensity={0.6 * speed} floatIntensity={0.9 * speed}>
+          <Nail color="#E8A9B9" shimmer position={[-1.65, -0.95, 0.5]} rotation={[0.3, 0.6, 0.45]} scale={0.72} />
         </Float>
-        <Float speed={1.5 * speed} rotationIntensity={0.9 * speed} floatIntensity={1.4 * speed}>
-          <Nail color="#4A1236" shape="coffin" position={[-2.0, 1.4, -0.8]} rotation={[0.1, -0.3, -0.6]} scale={0.7} />
+        <Float speed={1.3 * speed} rotationIntensity={0.6 * speed} floatIntensity={1 * speed}>
+          <Nail color="#D9A398" shape="square" position={[-1.6, 1.35, -0.8]} rotation={[0.1, -0.3, -0.55]} scale={0.65} />
         </Float>
-        <Float speed={1.9 * speed} rotationIntensity={1.1 * speed} floatIntensity={1 * speed}>
-          <Nail color="#FBE6EE" tip position={[1.1, -1.6, 1.2]} rotation={[-0.4, 0.2, 0.9]} scale={0.6} />
+        <Float speed={1.5 * speed} rotationIntensity={0.7 * speed} floatIntensity={0.8 * speed}>
+          <Nail color="#F3E7E2" position={[0.95, -1.7, 1.2]} rotation={[-0.4, 0.2, 0.85]} scale={0.55} />
         </Float>
       </Rig>
 
-      <Sparkles count={70} scale={[8, 5, 3]} size={3} speed={0.35 * speed} color="#E26C9C" opacity={0.9} />
-      <ContactShadows position={[0, -2.4, 0]} opacity={0.35} scale={12} blur={2.8} far={4} color="#7A1452" />
+      <Sparkles count={24} scale={[8, 5, 3]} size={2} speed={0.25 * speed} color="#f3c9d8" opacity={0.55} />
+      <ContactShadows position={[0, -2.4, 0]} opacity={0.22} scale={12} blur={3.2} far={4} color="#3A0827" />
     </Canvas>
   );
 }

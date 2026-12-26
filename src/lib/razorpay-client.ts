@@ -36,7 +36,7 @@ function loadScript(): Promise<void> {
  * Resolves "paid" only after our server has verified the signature with Razorpay;
  * resolves "dismissed" if the customer closes the window.
  */
-export async function payWithRazorpay(launch: RazorpayLaunch, onFailedAttempt?: (msg: string) => void): Promise<"paid" | "dismissed"> {
+export async function payWithRazorpay(launch: RazorpayLaunch, onFailedAttempt?: (msg: string) => void, logoUrl?: string | null): Promise<"paid" | "dismissed"> {
   await loadScript();
   return new Promise((resolve, reject) => {
     const rzp = new window.Razorpay!({
@@ -46,7 +46,7 @@ export async function payWithRazorpay(launch: RazorpayLaunch, onFailedAttempt?: 
       order_id: launch.orderId,
       name: "Hennaa Tique",
       description: "Henna & Press-On Nails",
-      image: `${window.location.origin}/brand/logo.png`,
+      ...(logoUrl ? { image: /^https?:/.test(logoUrl) ? logoUrl : `${window.location.origin}${logoUrl}` } : {}),
       prefill: { ...launch.prefill, ...(launch.method ? { method: launch.method } : {}) },
       theme: { color: "#7A1452" },
       retry: { enabled: true, max_count: 3 },

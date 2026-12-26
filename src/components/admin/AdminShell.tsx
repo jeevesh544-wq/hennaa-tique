@@ -3,10 +3,11 @@ import Link from "next/link";
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  BarChart3, Boxes, FolderTree, LayoutDashboard, LogOut, Mail, Menu, MessageSquareQuote, Package, Settings, ShoppingCart, Star, Ticket, Users, X, ExternalLink, Image as ImageIcon,
+  BarChart3, Boxes, FolderTree, LayoutDashboard, LogOut, Mail, Menu, MessageSquareQuote, Package, Settings, ShoppingCart, Star, Ticket, Users, X, ExternalLink, Image as ImageIcon, Palette,
 } from "lucide-react";
 import clsx from "clsx";
 import { Logo } from "@/components/ui";
+import { useBrand } from "@/components/brand/BrandProvider";
 
 const NAV = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard, min: "STAFF" },
@@ -17,6 +18,7 @@ const NAV = [
   { href: "/admin/customers", label: "Customers", icon: Users, min: "MANAGER" },
   { href: "/admin/coupons", label: "Coupons", icon: Ticket, min: "MANAGER" },
   { href: "/admin/content", label: "Homepage & Banners", icon: ImageIcon, min: "MANAGER" },
+  { href: "/admin/branding", label: "Branding & Logo", icon: Palette, min: "MANAGER" },
   { href: "/admin/reviews", label: "Reviews", icon: Star, min: "MANAGER" },
   { href: "/admin/messages", label: "Messages", icon: Mail, min: "MANAGER" },
   { href: "/admin/reports", label: "Sales Reports", icon: BarChart3, min: "MANAGER" },
@@ -29,6 +31,7 @@ export function AdminShell({ admin, children }: { admin: { name: string; email: 
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const brand = useBrand();
   const items = NAV.filter((n) => RANK[admin.role] >= RANK[n.min]);
 
   const nav = (
@@ -36,7 +39,7 @@ export function AdminShell({ admin, children }: { admin: { name: string; email: 
       <Link href="/admin" className="mb-4 flex items-center gap-3 rounded-2xl bg-ivory p-2">
         <Logo size={52} />
         <span>
-          <span className="block font-display text-lg leading-tight text-plum">Hennaa Tique</span>
+          <span className="block font-display text-lg leading-tight text-plum">{brand.name}</span>
           <span className="text-[10px] uppercase tracking-[0.25em] text-charcoal-400">Admin</span>
         </span>
       </Link>

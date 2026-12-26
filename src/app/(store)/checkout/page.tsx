@@ -12,6 +12,7 @@ import { CouponBox, SummaryRows } from "@/components/cart/OrderSummary";
 import { EmptyState, PageHero } from "@/components/ui";
 import { api } from "@/lib/api-client";
 import { payWithRazorpay, type RazorpayLaunch } from "@/lib/razorpay-client";
+import { useBrand } from "@/components/brand/BrandProvider";
 import { formatMoney } from "@/lib/format";
 
 type Address = { id: string; label: string; fullName: string; phone: string; line1: string; line2: string | null; city: string; state: string; country: string; postalCode: string; isDefault: boolean };
@@ -30,6 +31,7 @@ const PAYMENT_OPTIONS: { key: Choice; label: string; hint: string; icon: typeof 
 const EMPTY = { label: "Home", fullName: "", phone: "", line1: "", line2: "", city: "", state: "", country: "India", postalCode: "" };
 
 export default function CheckoutPage() {
+  const brand = useBrand();
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
   const { items, couponCode, setCoupon, clear } = useCart();
@@ -100,7 +102,7 @@ export default function CheckoutPage() {
         router.push(`/order/confirmation/${res.orderNumber}`);
         return;
       }
-      const outcome = await payWithRazorpay(res.razorpay, (msg) => setError(msg));
+      const outcome = await payWithRazorpay(res.razorpay, (msg) => setError(msg), brand.logoUrl);
       if (outcome === "paid") clear();
       router.push(`/order/confirmation/${res.orderNumber}`);
     } catch (e) {

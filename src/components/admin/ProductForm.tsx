@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowUp, ImagePlus, Plus, Trash2, Upload } from "lucide-react";
+import clsx from "clsx";
 import { api } from "@/lib/api-client";
 import { formatQuantity, slugify, VARIANT_UNITS, VARIANT_UNIT_LABEL, type VariantUnit } from "@/lib/format";
 
@@ -67,6 +68,14 @@ export function ProductForm({ initial, categories }: { initial: ProductFormValue
   };
 
   const setVariant = (i: number, patch: Partial<Variant>) => set("variants", v.variants.map((x, j) => (i === j ? { ...x, ...patch } : x)));
+  const addVariant = () => set("variants", [...v.variants, { name: "", size: "", quantity: "", unit: "", color: "", colorHex: "", sku: "", price: "", salePrice: "", stock: "0", isActive: true }]);
+  const moveVariant = (i: number, d: -1 | 1) => {
+    const list = [...v.variants];
+    const j = i + d;
+    if (j < 0 || j >= list.length) return;
+    [list[i], list[j]] = [list[j], list[i]];
+    set("variants", list);
+  };
 
   const save = async () => {
     setBusy(true);
@@ -211,56 +220,94 @@ export function ProductForm({ initial, categories }: { initial: ProductFormValue
         </section>
 
         <section className="rounded-2xl border border-plum/10 bg-white p-5">
-          <div className="mb-2 flex items-center justify-between">
-            <h2 className="font-display text-xl text-plum">Variants</h2>
-            <button type="button" className="btn-outline px-3 py-1.5 text-xs" onClick={() => set("variants", [...v.variants, { name: "", size: "", quantity: "", unit: "", color: "", colorHex: "", sku: "", price: "", salePrice: "", stock: "0", isActive: true }])}>
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display text-xl text-plum">Variants</h2>
+              <p className="text-xs text-charcoal-400">{v.variants.length ? `${v.variants.length} option${v.variants.length > 1 ? "s" : ""} · stock is tracked per variant` : "Optional: sizes, colours or pack options"}</p>
+            </div>
+            <button type="button" className="btn-outline px-3 py-1.5 text-xs" onClick={addVariant}>
               <Plus size={14} /> Add variant
             </button>
           </div>
-          <p className="mb-4 text-xs text-charcoal-400">Use variants for sizes, colours or pack options. For liquids and powders, enter a quantity and pick ml, L, g or kg: the size shown to customers (e.g. “250 ml”) is filled in for you. Leave price empty to use the product price. With variants, stock is tracked per variant.</p>
-          {v.variants.length > 0 && (
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[1040px] text-xs">
-                <thead className="text-left uppercase tracking-wider text-charcoal-400">
-                  <tr>
-                    {["Name", "Qty", "Unit", "Size", "Colour", "Hex", "SKU", "Price ₹", "Sale ₹", "Stock", "Active", ""].map((h) => (
-                      <th key={h} className="px-1 pb-2 font-medium">{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {v.variants.map((x, i) => (
-                    <tr key={x.id ?? `n${i}`}>
-                      <td className="p-1"><input className="input w-32 px-2 py-1.5 text-xs" value={x.name} onChange={(e) => setVariant(i, { name: e.target.value })} placeholder="auto" /></td>
-                      <td className="p-1"><input type="number" step="any" min="0" className="input w-20 px-2 py-1.5 text-xs" value={x.quantity} onChange={(e) => setVariant(i, { quantity: e.target.value })} placeholder="250" aria-label="Quantity" /></td>
-                      <td className="p-1">
-                        <select className="input w-20 px-2 py-1.5 text-xs" value={x.unit} onChange={(e) => setVariant(i, { unit: e.target.value as VariantUnit | "" })} aria-label="Unit">
-                          <option value="">—</option>
-                          {VARIANT_UNITS.map((u) => (
-                            <option key={u} value={u}>{VARIANT_UNIT_LABEL[u]}</option>
-                          ))}
-                        </select>
-                      </td>
-                      <td className="p-1">
-                        {formatQuantity(x.quantity, x.unit || null) ? (
-                          <span className="block w-20 px-2 py-1.5 text-charcoal-400" title="Set from quantity and unit">{formatQuantity(x.quantity, x.unit || null)}</span>
-                        ) : (
-                          <input className="input w-20 px-2 py-1.5 text-xs" value={x.size} onChange={(e) => setVariant(i, { size: e.target.value })} placeholder="S, M…" />
-                        )}
-                      </td>
-                      <td className="p-1"><input className="input w-24 px-2 py-1.5 text-xs" value={x.color} onChange={(e) => setVariant(i, { color: e.target.value })} /></td>
-                      <td className="p-1"><input type="color" className="h-8 w-10 rounded" value={x.colorHex || "#cccccc"} onChange={(e) => setVariant(i, { colorHex: e.target.value })} /></td>
-                      <td className="p-1"><input className="input w-24 px-2 py-1.5 text-xs" value={x.sku} onChange={(e) => setVariant(i, { sku: e.target.value })} /></td>
-                      <td className="p-1"><input type="number" step="0.01" min="0" className="input w-24 px-2 py-1.5 text-xs" value={x.price} onChange={(e) => setVariant(i, { price: e.target.value })} /></td>
-                      <td className="p-1"><input type="number" step="0.01" min="0" className="input w-24 px-2 py-1.5 text-xs" value={x.salePrice} onChange={(e) => setVariant(i, { salePrice: e.target.value })} /></td>
-                      <td className="p-1"><input type="number" min="0" className="input w-20 px-2 py-1.5 text-xs" value={x.stock} onChange={(e) => setVariant(i, { stock: e.target.value })} /></td>
-                      <td className="p-1 text-center"><input type="checkbox" className="accent-plum" checked={x.isActive} onChange={(e) => setVariant(i, { isActive: e.target.checked })} /></td>
-                      <td className="p-1"><button type="button" onClick={() => set("variants", v.variants.filter((_, j) => j !== i))} className="p-1 text-red-600" aria-label="Remove variant"><Trash2 size={14} /></button></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+          <p className="mb-4 text-xs leading-relaxed text-charcoal-400">
+            For liquids and powders, enter a quantity and pick ml, L, g or kg: the size customers see (e.g. “250 ml”) is filled in for you. Leave a price empty to use the product price.
+          </p>
+          {v.variants.length === 0 ? (
+            <button type="button" onClick={addVariant} className="flex w-full flex-col items-center gap-1 rounded-xl border-2 border-dashed border-plum/15 px-4 py-8 text-sm text-charcoal-400 transition hover:border-rose hover:text-plum">
+              <Plus size={18} /> Add the first variant
+            </button>
+          ) : (
+            <ol className="space-y-3">
+              {v.variants.map((x, i) => {
+                const measured = formatQuantity(x.quantity, x.unit || null);
+                const label = x.name || [measured ?? x.size, x.color].filter(Boolean).join(" · ") || `Variant ${i + 1}`;
+                const vid = `v${i}`;
+                return (
+                  <li key={x.id ?? `n${i}`} className={clsx("rounded-xl border bg-ivory/60 p-4 transition", x.isActive ? "border-plum/10" : "border-dashed border-charcoal/20 opacity-75")}>
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                      <p className="flex min-w-0 items-center gap-2 text-sm font-medium text-plum">
+                        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-plum/10 text-[11px]">{i + 1}</span>
+                        <span className="truncate">{label}</span>
+                      </p>
+                      <div className="flex items-center gap-1">
+                        <label className="flex cursor-pointer items-center gap-2 rounded-full px-2 py-1 text-xs text-charcoal-400 hover:bg-plum/5">
+                          <input type="checkbox" className="accent-plum" checked={x.isActive} onChange={(e) => setVariant(i, { isActive: e.target.checked })} />
+                          {x.isActive ? "Active" : "Hidden"}
+                        </label>
+                        <button type="button" onClick={() => moveVariant(i, -1)} disabled={i === 0} className="rounded-full p-1.5 text-charcoal-400 hover:bg-plum/5 disabled:opacity-30" aria-label="Move up"><ArrowUp size={14} /></button>
+                        <button type="button" onClick={() => moveVariant(i, 1)} disabled={i === v.variants.length - 1} className="rounded-full p-1.5 text-charcoal-400 hover:bg-plum/5 disabled:opacity-30" aria-label="Move down"><ArrowDown size={14} /></button>
+                        <button type="button" onClick={() => set("variants", v.variants.filter((_, j) => j !== i))} className="rounded-full p-1.5 text-red-600 hover:bg-red-50" aria-label={`Remove ${label}`}><Trash2 size={14} /></button>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+                      <div className="col-span-2">
+                        <L htmlFor={`${vid}-qty`}>Quantity &amp; unit</L>
+                        <div className="flex">
+                          <input id={`${vid}-qty`} type="number" step="any" min="0" inputMode="decimal" className="input min-w-0 rounded-r-none" value={x.quantity} onChange={(e) => setVariant(i, { quantity: e.target.value })} placeholder="e.g. 250" />
+                          <select aria-label="Unit" className="input w-24 shrink-0 rounded-l-none border-l-0 bg-blush/40" value={x.unit} onChange={(e) => setVariant(i, { unit: e.target.value as VariantUnit | "" })}>
+                            <option value="">No unit</option>
+                            {VARIANT_UNITS.map((u) => (
+                              <option key={u} value={u}>{VARIANT_UNIT_LABEL[u]}</option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+                      <div className="col-span-2 md:col-span-1">
+                        <L htmlFor={`${vid}-size`}>Size label</L>
+                        <input id={`${vid}-size`} className="input disabled:bg-blush/40 disabled:text-charcoal-400" value={measured ?? x.size} disabled={!!measured} title={measured ? "Set from quantity and unit" : undefined} onChange={(e) => setVariant(i, { size: e.target.value })} placeholder="S, M, Pack of 3…" />
+                      </div>
+                      <div className="col-span-2 md:col-span-1">
+                        <L htmlFor={`${vid}-name`}>Display name</L>
+                        <input id={`${vid}-name`} className="input" value={x.name} onChange={(e) => setVariant(i, { name: e.target.value })} placeholder={[measured ?? x.size, x.color].filter(Boolean).join(" · ") || "Auto"} />
+                      </div>
+                      <div className="col-span-2">
+                        <L htmlFor={`${vid}-color`}>Colour (optional)</L>
+                        <div className="flex gap-2">
+                          <input type="color" aria-label="Colour swatch" className="h-[46px] w-12 shrink-0 cursor-pointer rounded-xl border border-plum/15 bg-white p-1" value={x.colorHex || "#cccccc"} onChange={(e) => setVariant(i, { colorHex: e.target.value })} />
+                          <input id={`${vid}-color`} className="input min-w-0" value={x.color} onChange={(e) => setVariant(i, { color: e.target.value })} placeholder="e.g. Rose Gold" />
+                        </div>
+                      </div>
+                      <div className="col-span-2">
+                        <L htmlFor={`${vid}-sku`}>SKU</L>
+                        <input id={`${vid}-sku`} className="input" value={x.sku} onChange={(e) => setVariant(i, { sku: e.target.value })} placeholder="Optional" />
+                      </div>
+                      <div>
+                        <L htmlFor={`${vid}-price`}>Price (₹)</L>
+                        <input id={`${vid}-price`} type="number" step="0.01" min="0" inputMode="decimal" className="input" value={x.price} onChange={(e) => setVariant(i, { price: e.target.value })} placeholder={v.price || "Product price"} />
+                      </div>
+                      <div>
+                        <L htmlFor={`${vid}-sale`}>Sale (₹)</L>
+                        <input id={`${vid}-sale`} type="number" step="0.01" min="0" inputMode="decimal" className="input" value={x.salePrice} onChange={(e) => setVariant(i, { salePrice: e.target.value })} placeholder="Optional" />
+                      </div>
+                      <div className="col-span-2 md:col-span-2">
+                        <L htmlFor={`${vid}-stock`}>Stock</L>
+                        <input id={`${vid}-stock`} type="number" min="0" inputMode="numeric" className="input" value={x.stock} onChange={(e) => setVariant(i, { stock: e.target.value })} />
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
           )}
         </section>
       </div>

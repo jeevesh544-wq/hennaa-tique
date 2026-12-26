@@ -28,6 +28,14 @@ export type HomepageSettings = {
   announcement: string;
 };
 
+export type BrandingSettings = {
+  /** Company logo shown across the site; null when the admin has removed it (the store name is shown instead). */
+  logoUrl: string | null;
+};
+
+/** The original logo shipped with the site. */
+export const DEFAULT_LOGO = "/brand/logo.png";
+
 export const DEFAULT_SETTINGS = {
   store: {
     name: "Hennaa Tique",
@@ -57,6 +65,7 @@ export const DEFAULT_SETTINGS = {
       "Hennaa Tique crafts organic henna and salon-quality press-on nails for customers around the world — every piece made fresh, packed with care and designed to make you feel celebrated.",
     announcement: "Free shipping across India on orders above ₹999 · Worldwide delivery available",
   } as HomepageSettings,
+  branding: { logoUrl: DEFAULT_LOGO } as BrandingSettings,
 };
 
 export type SettingKey = keyof typeof DEFAULT_SETTINGS;
@@ -73,5 +82,12 @@ export const getSettings = cache(async () => {
     store: { ...DEFAULT_SETTINGS.store, ...(map.store as object) } as StoreSettings,
     checkout: { ...DEFAULT_SETTINGS.checkout, ...(map.checkout as object) } as CheckoutSettings,
     homepage: { ...DEFAULT_SETTINGS.homepage, ...(map.homepage as object) } as HomepageSettings,
+    branding: { ...DEFAULT_SETTINGS.branding, ...(map.branding as object) } as BrandingSettings,
   };
 });
+
+/** Turns a stored logo path into a full URL (for emails, payment window, structured data). */
+export function absoluteUrl(path: string) {
+  if (/^https?:\/\//.test(path)) return path;
+  return `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://hennaatique.com"}${path}`;
+}

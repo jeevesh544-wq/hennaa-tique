@@ -4,11 +4,13 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import clsx from "clsx";
 import { Tilt } from "@/components/motion";
+import { useBrand } from "@/components/brand/BrandProvider";
 
 export function ProductGallery({ images, name }: { images: { url: string; alt: string | null }[]; name: string }) {
   const [active, setActive] = useState(0);
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
-  const list = images.length ? images : [{ url: "/brand/logo.png", alt: name }];
+  const { logoUrl } = useBrand();
+  const list = images.length ? images : [{ url: logoUrl ?? "/brand/logo.png", alt: name }];
   const current = list[Math.min(active, list.length - 1)];
 
   return (

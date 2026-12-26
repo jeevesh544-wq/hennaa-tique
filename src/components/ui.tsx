@@ -4,19 +4,7 @@ import { Star } from "lucide-react";
 import clsx from "clsx";
 import { discountPercent, formatMoney } from "@/lib/format";
 
-export function Logo({ size = 64, className }: { size?: number; className?: string }) {
-  // The original logo has a white background; multiply blends it naturally into blush/ivory surfaces.
-  return (
-    <Image
-      src="/brand/logo.png"
-      alt="Hennaa Tique – Organic Cone"
-      width={size}
-      height={size}
-      priority
-      className={clsx("mix-blend-multiply", className)}
-    />
-  );
-}
+export { Logo } from "./brand/Logo";
 
 export function SectionHeading({ eyebrow, title, subtitle, align = "center", action }: { eyebrow?: string; title: string; subtitle?: string; align?: "center" | "left"; action?: React.ReactNode }) {
   return (

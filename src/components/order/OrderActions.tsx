@@ -3,9 +3,11 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/api-client";
 import { payWithRazorpay, type RazorpayLaunch } from "@/lib/razorpay-client";
+import { useBrand } from "@/components/brand/BrandProvider";
 import { useCart } from "@/store/cart";
 
 export function RetryPaymentButton({ orderNumber }: { orderNumber: string }) {
+  const brand = useBrand();
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const router = useRouter();
@@ -20,7 +22,7 @@ export function RetryPaymentButton({ orderNumber }: { orderNumber: string }) {
           setMsg(null);
           try {
             const r = await api<{ razorpay: RazorpayLaunch }>(`/api/orders/${orderNumber}/pay`, { method: "POST", body: {} });
-            const outcome = await payWithRazorpay(r.razorpay, (m) => setMsg(m));
+            const outcome = await payWithRazorpay(r.razorpay, (m) => setMsg(m), brand.logoUrl);
             if (outcome === "paid") clear();
             router.refresh();
           } catch (e) {

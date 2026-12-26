@@ -2,6 +2,7 @@ import nodemailer from "nodemailer";
 import type { Transporter } from "nodemailer";
 import type { Order, OrderItem } from "@prisma/client";
 import { formatMoney, ORDER_STATUS_LABEL } from "./format";
+import { absoluteUrl, getSettings } from "./settings";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -19,11 +20,11 @@ function getTransport() {
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-function layout(title: string, body: string) {
+function layout(title: string, body: string, logoUrl: string | null) {
   return `<!doctype html><html><body style="margin:0;background:#F9E9F0;font-family:Helvetica,Arial,sans-serif;color:#2C2C2C">
   <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 12px">
   <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFCFD;border-radius:16px;overflow:hidden">
-    <tr><td align="center" style="padding:28px 24px 8px"><img src="${SITE}/brand/logo.png" width="120" alt="Hennaa Tique" style="display:block"/></td></tr>
+    <tr><td align="center" style="padding:28px 24px 8px">${logoUrl ? `<img src="${esc(absoluteUrl(logoUrl))}" width="120" alt="Hennaa Tique" style="display:block"/>` : `<p style="font-family:Georgia,serif;color:#7A1452;font-size:26px;margin:0">Hennaa Tique</p>`}</td></tr>
     <tr><td style="padding:8px 32px 0"><h1 style="font-family:Georgia,serif;color:#7A1452;font-size:24px;margin:0 0 12px">${esc(title)}</h1></td></tr>
     <tr><td style="padding:0 32px 28px;font-size:15px;line-height:1.6">${body}</td></tr>
     <tr><td style="background:#4A1236;color:#F9E9F0;padding:16px 32px;font-size:12px" align="center">Hennaa Tique · <a href="${SITE}" style="color:#E26C9C">HennaaTique.com</a></td></tr>
@@ -37,7 +38,7 @@ export async function sendEmail(to: string, subject: string, title: string, body
     return;
   }
   try {
-    await t.sendMail({ from: process.env.MAIL_FROM ?? "Hennaa Tique <no-reply@hennaatique.com>", to, subject, html: layout(title, bodyHtml) });
+    await t.sendMail({ from: process.env.MAIL_FROM ?? "Hennaa Tique <no-reply@hennaatique.com>", to, subject, html: layout(title, bodyHtml, (await getSettings()).branding.logoUrl) });
   } catch (e) {
     console.error("[email] failed:", (e as Error).message);
   }

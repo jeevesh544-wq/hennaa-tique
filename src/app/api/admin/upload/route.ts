@@ -16,12 +16,12 @@ function looksLikeImage(buf: Buffer, type: string) {
   return false;
 }
 
-async function uploadToCloudinary(buf: Buffer, type: string) {
+async function uploadToCloudinary(buf: Buffer, type: string, kind: "products" | "branding") {
   const cloud = process.env.CLOUDINARY_CLOUD_NAME!;
   const key = process.env.CLOUDINARY_API_KEY!;
   const secret = process.env.CLOUDINARY_API_SECRET!;
   const timestamp = Math.floor(Date.now() / 1000);
-  const folder = "hennaatique/products";
+  const folder = `hennaatique/${kind}`;
   const signature = crypto.createHash("sha1").update(`folder=${folder}&timestamp=${timestamp}${secret}`).digest("hex");
   const form = new FormData();
   form.append("file", new Blob([new Uint8Array(buf)], { type }));
@@ -35,13 +35,14 @@ async function uploadToCloudinary(buf: Buffer, type: string) {
     throw new HttpError(502, "Image upload failed. Please try again.");
   }
   const data = (await res.json()) as { secure_url: string };
-  return data.secure_url.replace("/upload/", "/upload/f_auto,q_auto,w_1600/");
+  return data.secure_url.replace("/upload/", kind === "branding" ? "/upload/f_auto,q_auto,w_800/" : "/upload/f_auto,q_auto,w_1600/");
 }
 
 export const POST = route(async (req) => {
   await requireAdmin("MANAGER");
   const form = await req.formData();
   const files = form.getAll("files").filter((f): f is File => f instanceof File);
+  const kind = form.get("kind") === "branding" ? "branding" : "products";
   if (!files.length) throw new HttpError(400, "No files received.");
   if (files.length > 10) throw new HttpError(400, "Upload up to 10 images at a time.");
 
@@ -59,7 +60,7 @@ export const POST = route(async (req) => {
     if (!looksLikeImage(buf, file.type)) throw new HttpError(400, `${file.name} doesn't look like a valid image.`);
 
     if (useCloud) {
-      urls.push(await uploadToCloudinary(buf, file.type));
+      urls.push(await uploadToCloudinary(buf, file.type, kind));
     } else {
       const dir = path.join(process.cwd(), "public", "uploads");
       await mkdir(dir, { recursive: true });

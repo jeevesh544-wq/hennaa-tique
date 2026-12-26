@@ -3,17 +3,17 @@ import Image from "next/image";
 import { ArrowRight, Leaf, Gem, Truck, ShieldCheck } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { productsWhere, toCard } from "@/lib/catalog";
-import { getSettings } from "@/lib/settings";
+import { absoluteUrl, DEFAULT_LOGO, getSettings } from "@/lib/settings";
 import { getInstagramPosts } from "@/lib/instagram";
 import { Hero } from "@/components/home/Hero";
 import { CollectionCards, InstagramGrid, Offers, Testimonials } from "@/components/home/Sections";
 import { ProductGrid } from "@/components/product/ProductCard";
 import { Reveal } from "@/components/motion";
-import { SectionHeading } from "@/components/ui";
+import { Logo, SectionHeading } from "@/components/ui";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 
 export default async function HomePage() {
-  const { homepage, store } = await getSettings();
+  const { homepage, store, branding } = await getSettings();
   const now = new Date();
   const [featured, best, fresh, sale, banners, coupons, testimonials, hennaCount, nailsCount, insta] = await Promise.all([
     productsWhere({ isFeatured: true }, 8),
@@ -35,14 +35,14 @@ export default async function HomePage() {
   const handle = "@" + (store.instagram.split("instagram.com/")[1]?.replace(/\/$/, "") || "hennaa_tique");
   const instaPosts =
     insta ??
-    [...featured, ...best].slice(0, 8).map((p) => ({ id: p.id, image: p.images[0]?.url ?? "/brand/logo.png", link: store.instagram, caption: p.name }));
+    [...featured, ...best].slice(0, 8).map((p) => ({ id: p.id, image: p.images[0]?.url ?? branding.logoUrl ?? DEFAULT_LOGO, link: store.instagram, caption: p.name }));
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Hennaa Tique",
     url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://hennaatique.com",
-    logo: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://hennaatique.com"}/brand/logo.png`,
+    ...(branding.logoUrl ? { logo: absoluteUrl(branding.logoUrl) } : {}),
     sameAs: [store.instagram, store.facebook, store.pinterest],
   };
 
@@ -88,7 +88,7 @@ export default async function HomePage() {
           <Reveal className="relative mx-auto aspect-square w-full max-w-md">
             <div className="absolute inset-0 rotate-6 rounded-[3rem] bg-rose/20" />
             <div className="absolute inset-0 -rotate-3 overflow-hidden rounded-[3rem] bg-ivory shadow-luxe">
-              <Image src="/brand/logo.png" alt="Hennaa Tique logo" fill sizes="400px" className="object-contain p-10" />
+              <div className="absolute inset-10"><Logo fill sizes="400px" priority={false} /></div>
             </div>
           </Reveal>
           <Reveal delay={0.15}>
