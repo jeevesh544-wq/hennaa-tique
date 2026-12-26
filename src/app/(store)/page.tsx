@@ -5,7 +5,8 @@ import { prisma } from "@/lib/db";
 import { productsWhere, toCard } from "@/lib/catalog";
 import { absoluteUrl, DEFAULT_LOGO, getSettings } from "@/lib/settings";
 import { getInstagramPosts } from "@/lib/instagram";
-import { Hero } from "@/components/home/Hero";
+import { HomeFilm } from "@/components/home/HomeFilm";
+import { HennaDesigns } from "@/components/home/HennaDesigns";
 import { CollectionCards, InstagramGrid, Offers, Testimonials } from "@/components/home/Sections";
 import { ProductGrid } from "@/components/product/ProductCard";
 import { Reveal } from "@/components/motion";
@@ -49,7 +50,7 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Hero headline={homepage.heroHeadline} subheadline={homepage.heroSubheadline} />
+      <HomeFilm headline={homepage.heroHeadline} subheadline={homepage.heroSubheadline} />
 
       {/* Trust bar */}
       <section className="border-y border-plum/10 bg-ivory">
@@ -101,6 +102,8 @@ export default async function HomePage() {
           </Reveal>
         </div>
       </section>
+
+      <HennaDesigns />
 
       {featured.length > 0 && (
         <section className="container-lux py-20">
